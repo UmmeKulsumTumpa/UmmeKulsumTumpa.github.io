@@ -146,6 +146,8 @@ Layers back to front: `body` background `var(--bg)` → `.bg-image` (`background
 **It stays completely still**: no drift, the content scrolls over it. Portrait screens show the lower-left part of
 the image (`auto 200%`), so the violet glow sits top-left.
 Implementation: `src/styles/components/background.css` + `src/layouts/Base.astro`.
+
+Printing (`src/styles/print.css`): always light, without the dock, footer and buttons, and with every list open.
 Compare against `docs/design/screenshots/v3/home-light-1440-view.jpg` and `home-dark-1440-view.jpg`.
 
 ### 3.3 Dock (navigation)

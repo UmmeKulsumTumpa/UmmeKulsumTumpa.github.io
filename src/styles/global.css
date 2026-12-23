@@ -1,5 +1,5 @@
 /* Entry stylesheet: imported once by src/layouts/Base.astro.
-   Order matters: tokens → base → utilities → components → pages. */
+   Order matters: tokens → base → utilities → components → pages → print. */
 @import './tokens.css';
 @import './base.css';
 @import './utilities.css';
@@ -27,3 +27,5 @@
 @import './pages/projects.css';
 @import './pages/writing.css';
 @import './pages/reading.css';
+
+@import './print.css';
