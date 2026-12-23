@@ -1,9 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 ---
 <Base title="Lost in context" description="Page not found." noindex>
-  <main class="container nf">
-    <a class="nf-home tap-target" href="/"><span aria-hidden="true">←</span> ~/ummekulsumtumpa</a>
-    <h1 class="nf-title"><span class="d1">Lost in context.</span></h1>
+  <main>
+    <PageHead title="Lost in context."><a class="tap-target" href="/">Go to the home page</a></PageHead>
   </main>
 </Base>
