@@ -35,6 +35,10 @@
 .expand-rest > .home-news { margin-top: 0; }
 .expand-rest > .home-honours { margin-top: 14px; }
 
+/* ---------- selected AI projects (SelectedProjects.astro) ---------- */
+.home-projects .item-title { margin-top: 12px; }
+.home-projects .item-title + p { margin-top: 4px; }
+
 @media (max-width: 760px) {
   /* The portrait moves to the left of the name; the text and the icons take the full width below. */
   .home-intro { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: center; }
@@ -46,4 +50,7 @@
   .home-publication { margin-top: 26px; }
   .home-publication-with-thumb { grid-template-columns: minmax(0, 1fr); }
   .home-split { grid-template-columns: minmax(0, 1fr); }
+  /* Titles and text only: the drawings would make the list three screens long. */
+  .home-projects .figure { display: none; }
+  .home-projects .item-title { margin-top: 0; }
 }
