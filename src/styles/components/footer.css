@@ -5,12 +5,13 @@
   border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; color: var(--muted);
 }
 .footer .icon-links { margin-right: -9px; }
-.footer .icon-links li { flex: 0 0 40px; }
+/* A width, not a flex-basis: Safari ignores the basis when it sizes the list, and the icons spill out. */
+.footer .icon-links li { flex: none; width: 40px; }
 .footer .icon-link-tip { top: auto; bottom: calc(100% + 4px); }
 /* The last one would stick out of the page on narrow screens. */
 .footer li:last-child .icon-link-tip { left: auto; right: 0; transform: none; }
 
 @media (max-width: 760px) {
   .footer .icon-links { margin-right: 0; margin-left: -9px; }
-  .footer .icon-links li { flex-basis: 46px; }
+  .footer .icon-links li { width: 46px; }
 }
