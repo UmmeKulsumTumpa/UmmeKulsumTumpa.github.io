@@ -1,14 +1,13 @@
-// Visual check: screenshot the built site so it can be compared with docs/design/screenshots/.
+// Visual check: screenshot the built site so it can be compared with docs/design/screenshots/v3/.
 //
 // Usage:
 //   npm run build && npm run preview      (in one terminal; serves http://localhost:4321)
 //   npm run shots                         (in another; writes to .shots/, which is git-ignored)
 //   npm run shots -- /education/          (only one page)
 //
-// Desktop shots use the same viewport as the design captures (1375x732), so the
-// files can be laid side by side with the matching docs/design/screenshots/*.jpg.
-// Each page is captured top-to-bottom in viewport-sized steps, after the entrance
-// animations have settled.
+// Each page is captured whole, light and dark, at the two widths of the design captures (1440 and 390).
+// A file has the name of its v3 counterpart: .shots/home-light-1440.png next to v3/home-light-1440.jpg.
+// SHOTS_BASE sets another address, e.g. SHOTS_BASE=http://localhost:4816 for a preview on that port.
 
 import { chromium } from 'playwright';
 import { mkdir } from 'node:fs/promises';
@@ -17,16 +16,35 @@ const BASE = process.env.SHOTS_BASE ?? 'http://localhost:4321';
 const OUT = '.shots';
 const PAGES = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : ['/', '/education/', '/experience/', '/research/', '/writing/', '/reading/'];
+  : ['/', '/research/', '/experience/', '/education/', '/projects/', '/writing/', '/reading/'];
 
 const VIEWPORTS = [
-  { name: 'desktop', width: 1375, height: 732 },
-  { name: 'mobile', width: 390, height: 844 },
+  { width: 1440, height: 900 },
+  { width: 390, height: 844 },
 ];
-const THEMES = ['dark', 'light'];
-const SETTLE_MS = 1600; // longest entrance animation + stagger
+const THEMES = ['light', 'dark'];
 
 const slug = (p) => (p === '/' ? 'home' : p.replaceAll('/', '')).replace(/[^a-z0-9-]/gi, '');
+
+// A whole-page capture keeps the viewport at its normal size, so the fixed layers would be drawn once, on the
+// first screen. As in the v3 captures: the background is spread over the whole page (stretched downwards), and the
+// dock and the back-to-top button sit where they are once the page is scrolled to its end.
+const fitToPage = () => {
+  const image = document.querySelector('.bg-image');
+  const cover = getComputedStyle(image).backgroundSize === 'cover';
+  const boxW = innerWidth * 1.08; // .bg-image is 8% larger than the viewport (inset: -4%)
+  const boxH = innerHeight * 1.08;
+  const ratio = 1.6; // the background files are 16:10
+  const height = cover ? Math.max(boxH, boxW / ratio) : boxH * 2; // portrait screens use `auto 200%`
+  const stretch = document.documentElement.scrollHeight / innerHeight;
+  const style = document.createElement('style');
+  style.textContent = `
+    body { position: relative; }
+    .bg, .dock-wrap, .back-to-top { position: absolute; }
+    .bg-image { background-size: ${height * ratio}px ${height * stretch}px; }
+    .back-to-top { animation: none; }`;
+  document.head.append(style);
+};
 
 await mkdir(OUT, { recursive: true });
 // CHROMIUM_PATH lets you reuse an installed Chrome/Chromium instead of `npx playwright install chromium`.
@@ -34,12 +52,9 @@ const browser = await chromium.launch(
   process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
 );
 
-for (const vp of VIEWPORTS) {
+for (const viewport of VIEWPORTS) {
   for (const theme of THEMES) {
-    const context = await browser.newContext({
-      viewport: { width: vp.width, height: vp.height },
-      deviceScaleFactor: 1,
-    });
+    const context = await browser.newContext({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     await context.addInitScript((t) => {
       try { localStorage.setItem('theme', t); } catch {}
     }, theme);
@@ -48,15 +63,10 @@ for (const vp of VIEWPORTS) {
     for (const path of PAGES) {
       await page.goto(BASE + path, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
-      const total = await page.evaluate(() => document.documentElement.scrollHeight);
-      let i = 1;
-      for (let y = 0; y < total; y += vp.height, i++) {
-        await page.evaluate((top) => window.scrollTo(0, top), y);
-        await page.waitForTimeout(SETTLE_MS);
-        const file = `${OUT}/${slug(path)}-${vp.name}-${theme}-${String(i).padStart(2, '0')}.png`;
-        await page.screenshot({ path: file });
-        console.log('saved', file);
-      }
+      await page.evaluate(fitToPage);
+      const file = `${OUT}/${slug(path)}-${theme}-${viewport.width}.png`;
+      await page.screenshot({ path: file, fullPage: true });
+      console.log('saved', file);
     }
     await context.close();
   }
