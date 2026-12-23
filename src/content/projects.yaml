@@ -66,7 +66,7 @@
   section: ai
   title: Banglish to Bangla script
   href: https://github.com/UmmeKulsumTumpa/KC_FEST_preli
-  meta: "2024, KUET CSE Fest, team of three"
+  meta: "2024, KUET CSE Fest 2025, team of three"
   text: "My part: **fine-tuning mBART-50** to transliterate romanised Bangla."
   links:
     - { label: Code, href: "https://github.com/UmmeKulsumTumpa/KC_FEST_preli" }

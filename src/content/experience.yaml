@@ -20,7 +20,7 @@
   when: [October to December]
   title: Data Science Fellow
   org: { name: Fellowship.AI, url: "https://www.linkedin.com/company/fellowship-ai", icon: company, place: professional certificate }
-  summary: "Completed the program with a capstone project, **Causal Competitor Analysis for Retail**."
+  summary: "Completed the programme with a capstone project, **Causal Competitor Analysis for Retail**."
   certificate: fellowship-ai-data-science-fellow
 
 - id: cefalo-associate
