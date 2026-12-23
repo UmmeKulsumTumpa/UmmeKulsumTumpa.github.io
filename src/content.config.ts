@@ -1,6 +1,8 @@
 import { defineCollection } from 'astro:content';
 import { glob, file, type Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { figureNames } from './lib/figures';
+import { iconNames } from './lib/icons';
 
 /* Markdown collections: one file = one entry ------------------------------ */
 
@@ -41,6 +43,9 @@ const reading = defineCollection({
  * Astro stores entries sorted by id, which loses the order of a YAML list. Lists are newest first
  * by their position in the file (SPEC §4), so this wraps file() and records each entry's position
  * as `order`. Read in file order with `.sort((a, b) => a.data.order - b.data.order)`.
+ *
+ * file() only logs a repeated id, a missing id or a YAML mistake, and leaves the entry (or the whole file) out.
+ * A build stops there instead, so nothing disappears from the live site unnoticed. `npm run dev` keeps running.
  */
 function ordered(path: string): Loader {
   const inner = file(path);
@@ -48,53 +53,108 @@ function ordered(path: string): Loader {
     name: 'ordered-file-loader',
     load: (context) => {
       let position = 0;
+      const ids = new Set<string>();
+      const building = !context.watcher;
+      const stop = (message: string): never => {
+        throw new Error(message);
+      };
       return inner.load({
         ...context,
-        parseData: (props) => context.parseData({ ...props, data: { ...props.data, order: position++ } }),
+        logger: building ? Object.assign(Object.create(context.logger), { error: stop }) : context.logger,
+        parseData: (props) => {
+          if (building && ids.has(props.id)) stop(`${path}: two entries have the id "${props.id}". Give each entry its own id.`);
+          ids.add(props.id);
+          return context.parseData({ ...props, data: { ...props.data, order: position++ } });
+        },
       });
     },
   };
 }
 
-const role = z.object({
-  title: z.string(),
-  type: z.string().optional(),
-  start: z.string(),
-  end: z.string().optional(),
-  current: z.boolean().default(false),
-  summary: z.string().optional(),
-  bullets: z.array(z.string()).default([]),
-  link: z.object({ label: z.string(), href: z.string() }).optional(), // shown after the summary
-  details: z.array(z.object({ label: z.string(), value: z.string(), href: z.string().optional() })).default([]),
-  courses: z.array(z.object({ name: z.string(), note: z.string() })).default([]),
-  progress: z.number().min(0).max(100).optional(), // thesis progress in %, shown on the Home education tile
-});
+/** Text fields may use the small markup of src/lib/inline.ts: **bold**, [link](/research/), {keep together}. */
+const link = z.object({ label: z.string(), href: z.string() });
+const order = z.number(); // set by ordered(): position in the YAML file, not written by hand
 
-const org = z.object({
+/** Experience and Education: one step of the timeline (a job, a role, a degree), newest first within its section. */
+const step = z.object({
   id: z.string(),
-  org: z.string(),
-  short: z.string(),
-  url: z.url().optional(),
-  location: z.string(),
-  span: z.string(),
-  roles: z.array(role).min(1),
-  order: z.number(), // set by ordered(): position in the YAML file, not written by hand
+  years: z.string(), // the line beside the dot, e.g. "2025 – 2026"
+  when: z.array(z.string()).min(1), // under it, e.g. ["September to February,", "part-time"]
+  current: z.boolean().default(false), // filled dot, accent years
+  title: z.string(),
+  org: z.object({ name: z.string(), url: z.url().optional(), icon: z.enum(iconNames), place: z.string() }),
+  summary: z.string().optional(),
+  points: z.array(z.string()).default([]),
+  links: z.array(link).default([]),
+  certificate: z.string().optional(), // id in certifications.yaml: adds "See the certificate" after the summary
+  order,
+});
+const experience = defineCollection({
+  loader: ordered('src/content/experience.yaml'),
+  schema: step.extend({ section: z.enum(['research', 'engineering']) }),
+});
+const education = defineCollection({ loader: ordered('src/content/education.yaml'), schema: step });
+
+/** Experience "Skills and tools": one row per entry. */
+const skills = defineCollection({
+  loader: ordered('src/content/skills.yaml'),
+  schema: z.object({ id: z.string(), area: z.string(), text: z.string(), order }),
 });
 
-const experience = defineCollection({ loader: ordered('src/content/experience.yaml'), schema: org });
-const education = defineCollection({ loader: ordered('src/content/education.yaml'), schema: org });
-
-const projects = defineCollection({
-  loader: ordered('src/content/course-projects.yaml'),
+/**
+ * Honours, certificates, hackathons. `group` places an entry on Education (leave it out to show it on Home only);
+ * `home` adds it to the Honours list on Home, with its own shorter wording. Home shows the first five, the rest
+ * open under "More honours".
+ */
+const honours = defineCollection({
+  loader: ordered('src/content/honours.yaml'),
   schema: z.object({
-    id: z.string(), // GitHub repo name
-    title: z.string().optional(), // display title (falls back to the repo name)
-    featured: z.boolean().default(false), // shown among the selected course projects
-    category: z.enum(['spl', 'ai', 'sys', 'fund']),
-    lang: z.string(),
-    desc: z.string(),
-    course: z.string(),
-    order: z.number(), // set by ordered(): position in the YAML file, not written by hand
+    id: z.string(),
+    group: z.enum(['scholarship', 'award', 'certificate', 'activity']).optional(),
+    icon: z.enum(iconNames),
+    title: z.string(),
+    lines: z.array(z.string()).default([]),
+    href: z.string().optional(), // the title links to it
+    certificate: z.string().optional(), // id in certifications.yaml: adds "See the certificate"
+    home: z.object({ position: z.number(), title: z.string().optional(), line: z.string() }).optional(),
+    order,
+  }),
+});
+
+/** Certificate images, opened in a pop-up from Education and Experience. */
+const certifications = defineCollection({
+  loader: ordered('src/content/certifications.yaml'),
+  schema: ({ image }) =>
+    z.object({
+      id: z.string(),
+      title: z.string(),
+      issuer: z.string(),
+      date: z.string(), // shown as written, e.g. "December 2024"
+      image: image(), // path relative to the YAML file, e.g. ../assets/certificates/<file>.jpg
+      alt: z.string(), // describes the certificate image
+      order,
+    }),
+});
+
+/** Projects page, in page order. `home` also shows the project among the selected ones on Home. */
+const projects = defineCollection({
+  loader: ordered('src/content/projects.yaml'),
+  schema: z.object({
+    id: z.string(),
+    section: z.enum(['top', 'ai', 'software']),
+    title: z.string(),
+    href: z.url(), // the title links to it
+    meta: z.string().optional(), // e.g. "2024, team of three"
+    figure: z.enum(figureNames).optional(), // drawing on top projects
+    text: z.string().optional(), // one or two lines, on every card but the top ones
+    points: z.array(z.string()).default([]), // top projects
+    tags: z.array(z.string()).default([]), // top projects: what it is about
+    tools: z.array(z.string()).default([]), // top projects: what it is built with
+    links: z.array(link).default([]), // without links, the title carries the arrow
+    more: z.boolean().default(false), // behind "Show N more"
+    small: z.boolean().default(false), // only a name in the "Smaller ones" row
+    home: z.string().optional(), // text for the Home card
+    order,
   }),
 });
 
@@ -103,69 +163,62 @@ const publications = defineCollection({
   schema: z.object({
     id: z.string(),
     title: z.string(),
-    authors: z.array(z.string()),
+    href: z.url(),
+    authors: z.array(z.string()), // the owner's name is set in bold (src/lib/authors.ts)
     venue: z.string(),
-    year: z.number(),
-    short: z.string().optional(), // shorter title for the Home research tile (falls back to title)
-    venueShort: z.string().optional(), // shorter venue for the Home research tile (falls back to venue)
-    tldr: z.string().optional(),
-    links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
-    order: z.number(), // set by ordered(): position in the YAML file, not written by hand
+    note: z.string().optional(), // tag beside the venue on Research, e.g. "First author"
+    home: z.string(), // the finding, on Home
+    text: z.string(), // the finding, on Research
+    thumb: z.enum(figureNames).optional(), // drawing on Home
+    figure: z.enum(figureNames).optional(), // drawing on Research
+    links: z.array(link).default([]),
+    bibtex: z.string().optional(),
+    order,
   }),
 });
 
-/** Experience "02 · selected projects": a `line` piece is plain text or a link shown inside the line. */
-const selectedProjects = defineCollection({
-  loader: ordered('src/content/selected-projects.yaml'),
+/** Current research, on Home (`home`) and Research (`text`). */
+const research = defineCollection({
+  loader: ordered('src/content/research.yaml'),
   schema: z.object({
     id: z.string(),
     title: z.string(),
-    href: z.string(),
-    meta: z.string().optional(),
-    line: z.array(z.union([z.string(), z.object({ text: z.string(), href: z.string() })])).min(1),
-    stack: z.string(),
-    order: z.number(), // set by ordered(): position in the YAML file, not written by hand
+    figure: z.enum(figureNames).optional(), // a new topic can start without a drawing
+    homeMeta: z.string(),
+    home: z.string(),
+    meta: z.string(),
+    text: z.string(),
+    order,
   }),
 });
-
-/** Experience "03 · toolbox": one entry per column. */
-const toolbox = defineCollection({
-  loader: ordered('src/content/toolbox.yaml'),
+const otherResearch = defineCollection({
+  loader: ordered('src/content/other-research.yaml'),
+  schema: z.object({ id: z.string(), title: z.string(), meta: z.string(), text: z.string(), order }),
+});
+const interests = defineCollection({
+  loader: ordered('src/content/interests.yaml'),
+  schema: z.object({ id: z.string(), icon: z.enum(iconNames), title: z.string(), text: z.string(), order }),
+});
+const people = defineCollection({
+  loader: ordered('src/content/people.yaml'),
   schema: z.object({
     id: z.string(),
     name: z.string(),
-    items: z.array(z.string()).min(1),
-    order: z.number(), // set by ordered(): position in the YAML file, not written by hand
+    initials: z.string().max(3), // in the round avatar
+    href: z.url(),
+    role: z.string(), // e.g. "Co-author"
+    affiliation: z.string(),
+    advisor: z.boolean().default(false), // darker avatar
+    order,
   }),
 });
 
-/** Education "05 · certifications": thumbnail links to the full-size certificate image. */
-const certifications = defineCollection({
-  loader: ordered('src/content/certifications.yaml'),
-  schema: ({ image }) =>
-    z.object({
-      id: z.string(),
-      title: z.string(),
-      issuer: z.string(),
-      date: z.string(), // shown as written, e.g. "Dec 2024"
-      note: z.string().optional(), // one line under the title
-      image: image(), // path relative to the YAML file, e.g. ../assets/certificates/<file>.jpg
-      alt: z.string(), // describes the certificate image
-      url: z.url().optional(), // issuer's verification page, shown as a link
-      order: z.number(), // set by ordered(): position in the YAML file, not written by hand
-    }),
-});
-
-/** Home "news": short dated lines, newest first. */
+/** Home "News": short dated lines, newest first. The first six show, the rest open under "Earlier news". */
 const news = defineCollection({
   loader: ordered('src/content/news.yaml'),
-  schema: z.object({
-    id: z.string(),
-    date: z.string(), // shown as written, e.g. "Jul 2026"
-    text: z.string(),
-    href: z.string().optional(), // the page the line links to
-    order: z.number(), // set by ordered(): position in the YAML file, not written by hand
-  }),
+  schema: z.object({ id: z.string(), date: z.string(), text: z.string(), order }), // date as written, e.g. "Jul 2026"
 });
 
-export const collections = { writing, reading, experience, education, projects, publications, selectedProjects, toolbox, certifications, news };
+export const collections = {
+  writing, reading, experience, education, skills, honours, certifications, projects, publications, research, otherResearch, interests, people, news,
+};

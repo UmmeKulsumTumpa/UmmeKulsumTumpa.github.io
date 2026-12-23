@@ -1,14 +1,23 @@
-# Newest first.
+# Newest first. `home` is the finding on Home, `text` on Research.
+# Text may use **bold**, [link](/research/) and {keep together} (src/lib/inline.ts).
 - id: voices-of-care
   title: "Voices of Care: Actor-Centric LLM-Assisted Analysis of Alzheimer's and Dementia Discourse on Reddit"
+  href: https://doi.org/10.1109/BigData66926.2025.11402577
   authors: [U. K. Tumpa, N. T. Hia, M. S. Fatemi, M. M. A. Joarder, S. Rayana]
-  venue: 2025 IEEE International Conference on Big Data (BigData)
-  year: 2025
-  # Optional shorter wording for the Home research tile (newest paper only).
-  short: "Voices of Care: LLM-assisted analysis of dementia discourse on Reddit"
-  venueShort: IEEE BigData 2025
-  tldr: "A zero-shot LLM pipeline (Qwen-14B, GPT-4o) over 54.5K Reddit posts on Alzheimer's and dementia sorts posts by who is writing, extracts patient details and caregiver motivations, and finds 20 motivation clusters, 7 of them not reported in prior work."
+  venue: "Workshop on Big Data & ML in Healthcare (BDML), IEEE International Conference on Big Data (BigData), 2025"
+  note: First author
+  home: "We sort posts by who is writing and find **20 motivation clusters**. **Seven of them were not reported in prior work.**"
+  text: "Sorting posts by who is writing reveals **20 motivation clusters, 7 of them not reported in prior work**."
+  thumb: paper
+  figure: method
   links:
-    - { label: code, href: "https://github.com/UmmeKulsumTumpa/alzheimers-dementia-reddit-analysis" }
-    - { label: doi, href: "https://doi.org/10.1109/BigData66926.2025.11402577" }
-    - { label: scholar, href: "https://scholar.google.com/citations?user=3iF7aUQAAAAJ&hl=en" }
+    - { label: Paper, href: "https://doi.org/10.1109/BigData66926.2025.11402577" }
+    - { label: Code, href: "https://github.com/UmmeKulsumTumpa/alzheimers-dementia-reddit-analysis" }
+  bibtex: |
+    @inproceedings{tumpa2025voices,
+      title = {Voices of Care: Actor-Centric {LLM}-Assisted Analysis of {Alzheimer's} and Dementia Discourse on {R}eddit},
+      author = {Tumpa, U. K. and Hia, N. T. and Fatemi, M. S. and Joarder, M. M. A. and Rayana, S.},
+      booktitle = {2025 IEEE International Conference on Big Data (BigData)},
+      year = {2025},
+      doi = {10.1109/BigData66926.2025.11402577}
+    }

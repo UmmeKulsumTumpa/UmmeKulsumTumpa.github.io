@@ -1,0 +1,22 @@
+---
+// Top of Home: name and tagline, the portrait beside them, the introduction, and the contact icons under the portrait.
+// On phones the portrait sits left of the name and the rest follows below (styles/pages/home.css).
+import { Image } from 'astro:assets';
+import portrait from '../../assets/portrait.jpg';
+import IconLinks from '../IconLinks.astro';
+import Inline from '../Inline.astro';
+import { site } from '../../data/site';
+---
+
+<section class="container home-intro" aria-labelledby="h-name">
+  <div>
+    <h1 id="h-name" class="page-title">{site.name}</h1>
+    <p class="home-tagline">{site.tagline.map((line, i) => <Fragment>{i > 0 && <br />}{line}</Fragment>)}</p>
+  </div>
+  {/* Drawn 190px wide, 96px on phones: the widths cover both at 1x to 3x. First thing on the page, so no lazy loading. */}
+  <Image class="home-portrait" src={portrait} alt={site.name} width={190} height={237} widths={[190, 288, 380, 570]} sizes="(max-width: 760px) 96px, 190px" priority />
+  <div class="home-bio">
+    {site.intro.map((paragraph) => <p class={paragraph.lead ? 'lead' : undefined}><Inline text={paragraph.text} /></p>)}
+  </div>
+  <IconLinks />
+</section>

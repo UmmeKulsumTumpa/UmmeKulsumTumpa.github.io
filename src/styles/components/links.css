@@ -1,0 +1,33 @@
+/* Links that stand on their own: titles, action rows, organisations, names. Neutral at rest, accent on hover.
+   A small arrow marks the ones with no other sign that they can be clicked. */
+.item-title a, .action-links a, .small a, .org a, .badge-text a { color: inherit; text-decoration-line: none; }
+.item-title a:hover, .action-links a:hover, .small a:hover, .org a:hover, .badge-text a:hover {
+  color: var(--accent); text-decoration-line: underline; text-decoration-thickness: auto;
+}
+
+/* Row of actions under an item: "Paper · Code · Method" (components/ActionLinks.astro). */
+.action-links { display: flex; flex-wrap: wrap; column-gap: 18px; font-family: var(--sans); font-size: 14.5px; line-height: 22px; }
+.action-links a { padding: 10px 0; color: var(--muted); font-weight: 500; }
+.action-links-label { padding: 10px 0; }
+.action-links-icons a { display: inline-flex; align-items: center; gap: 6px; }
+
+.action-links a:not(:has(svg))::after, .small a::after, .org a::after, .badge-text a::after, .link-arrow::after {
+  content: ''; display: inline-block; width: 10px; height: 10px; margin-left: 4px; background: currentColor; opacity: 0.75;
+  -webkit-mask: var(--icon-arrow) center / contain no-repeat; mask: var(--icon-arrow) center / contain no-repeat;
+}
+.action-links-icons a:not(:has(svg))::after { margin-left: -2px; }
+
+/* A button that reads as a link: opens something on this page. */
+.text-button { padding: 0; border: 0; background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
+.text-button:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+p > .text-button { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+p > .text-button:hover { color: var(--text); }
+.badge-text .text-button::after {
+  content: ''; display: inline-block; width: 11px; height: 11px; margin-left: 5px; background: currentColor; opacity: 0.8;
+  -webkit-mask: var(--icon-open) center / contain no-repeat; mask: var(--icon-open) center / contain no-repeat;
+}
+
+:root {
+  --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9 9 3M4.5 3H9v4.5'/%3E%3C/svg%3E");
+  --icon-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 2h3v3M10 2 7 5M5 10H2V7M2 10l3-3'/%3E%3C/svg%3E");
+}

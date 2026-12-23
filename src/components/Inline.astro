@@ -1,0 +1,15 @@
+---
+// Renders one string of content with its small markup (src/lib/inline.ts): **bold**, [link](url), {keep together}.
+import { parseInline, type InlinePart } from '../lib/inline';
+import { clean } from '../lib/placeholder';
+
+type Props = { text: string } | { parts: InlinePart[] }; // `parts`: what is inside bold, rendered by this same component
+const parts = 'parts' in Astro.props ? Astro.props.parts : parseInline(clean(Astro.props.text));
+---
+
+{parts.map((p) => {
+  if (p.kind === 'strong') return <strong><Astro.self parts={p.parts} /></strong>;
+  if (p.kind === 'link') return <a href={p.href}>{p.text}</a>;
+  if (p.kind === 'nowrap') return <span class="nowrap">{p.text}</span>;
+  return p.text;
+})}

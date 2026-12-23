@@ -1,0 +1,4 @@
+# "Interests" on Research. Icons: src/lib/icons.ts.
+- { id: adaptive, icon: layers, title: Adaptive inference, text: "Spending compute where an input needs it, not uniformly." }
+- { id: efficiency, icon: gauge, title: LLM efficiency, text: "Getting more out of a model per token, per second and per dollar." }
+- { id: context, icon: context, title: Context management, text: "What an agent should keep, compress or drop across long tasks." }

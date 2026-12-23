@@ -1,0 +1,26 @@
+/* Round arrow at the bottom right (src/components/BackToTop.astro). */
+.back-to-top {
+  position: fixed; right: 28px; bottom: 31px; z-index: 49; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px;
+  border: 1px solid var(--dock-border); border-radius: 50%; background: var(--dock-bg); color: var(--dock-icon); box-shadow: var(--dock-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.3, 1.4), color 0.15s;
+}
+.back-to-top:hover { transform: translateY(-4px); color: var(--accent); }
+.back-to-top:focus-visible { border-radius: 50%; }
+
+@media (max-width: 760px) {
+  .back-to-top { right: 16px; bottom: 92px; } /* above the dock */
+}
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top { transition: none; }
+  .back-to-top:hover { transform: none; }
+}
+/* Hidden until the page has been scrolled a little, and on pages too short to scroll (no timeline runs there).
+   Browsers without scroll timelines always show it. */
+@supports (animation-timeline: scroll()) {
+  .back-to-top { opacity: 0; visibility: hidden; animation: back-to-top-show linear both; animation-timeline: scroll(root); animation-range: 260px 420px; }
+  @keyframes back-to-top-show {
+    from { opacity: 0; visibility: hidden; }
+    to { opacity: 1; visibility: visible; }
+  }
+}

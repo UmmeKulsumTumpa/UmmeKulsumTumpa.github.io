@@ -1,32 +1,25 @@
-/* Floating macOS-style dock (src/components/Dock.astro + islands/ThemeToggle.tsx).
-   The theme button sits inside Astro's <astro-island> wrapper (display: contents), and
-   Astro may put its loader <style>/<script> just before it, so the Email <-> Theme
-   neighbour rules use ~ instead of +. */
+/* Floating macOS-style dock (src/components/Dock.astro + ThemeButton.astro). */
 .dock-wrap {
   position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; z-index: 50; pointer-events: none;
-  animation: dock-in 1.1s var(--ease) 1.1s backwards;   /* after the hero entrances (prototype) */
 }
 .dock {
   pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 8px; border-radius: 22px;
   background: var(--dock-bg); border: 1px solid var(--dock-border); box-shadow: var(--dock-shadow);
   -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
-  font-family: var(--mono);
 }
 .dock-item {
   position: relative; width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-  color: var(--dock-icon); background: transparent; border: 0; padding: 0; cursor: pointer;
+  color: var(--dock-icon); background: transparent; border: 0; padding: 0; cursor: pointer; text-decoration-line: none;
   transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.3, 1.4); transform-origin: 50% 100%;
 }
-.dock-item:hover { text-decoration: none; }
+.dock-item:hover { color: var(--text); }
 .dock-item:focus-visible { transform: translateY(-6px) scale(1.22); }
 /* Magnify and tooltips only where a pointer really hovers: on touch screens iOS spends the first tap on
    :hover, so a dock link needed two taps. Keyboard focus keeps the effect everywhere. */
 @media (hover: hover) {
   .dock-item:hover { transform: translateY(-6px) scale(1.22); }
   .dock-item:hover + .dock-item,
-  .dock-item:has(+ .dock-item:hover),
-  .dock-email:hover ~ astro-island > .dock-item,
-  .dock-email:has(~ astro-island > .dock-item:hover) { transform: translateY(-2px) scale(1.08); }
+  .dock-item:has(+ .dock-item:hover) { transform: translateY(-2px) scale(1.08); }
   .dock-item:hover .dock-tip { opacity: 1; }
 }
 .dock-item[aria-current='page'] { background: var(--dock-active); }
@@ -34,7 +27,7 @@
 .dock-item[aria-current='page'] .dock-dot { opacity: 1; }
 .dock-tip {
   position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
-  font-size: 12px; padding: 5px 10px; border-radius: 8px; background: var(--dock-tip-bg); color: var(--text);
+  font-family: var(--sans); font-size: 14px; line-height: 18px; padding: 5px 10px; border-radius: 8px; background: var(--dock-tip-bg); color: var(--text);
   border: 1px solid var(--dock-border); opacity: 0; transition: opacity 0.15s;
 }
 .dock-item:focus-visible .dock-tip { opacity: 1; }
@@ -43,23 +36,22 @@
 /* Theme button: show the icon, tooltip word and accessible name for the current theme (set before paint). */
 :root:not([data-theme='light']) .dock-theme-light,
 [data-theme='light'] .dock-theme-dark { display: none; }
-
-@keyframes dock-in {
-  from { opacity: 0; transform: translateY(64px); }
-}
+/* It needs JavaScript: without it (no html[data-js], Base.astro) there is no button instead of a dead one. */
+:root:not([data-js]) .dock button { display: none; }
 
 @media (max-width: 520px) {
-  .dock-wrap { bottom: 18px; animation-delay: 1s; }
+  .dock-wrap { bottom: 18px; }
   .dock { gap: 2px; }
-  .dock-item { width: 42px; height: 42px; }
+  .dock-item { width: min(42px, calc((100vw - 64px) / 8)); height: 42px; } /* eight items fit from 320px */
   .dock-tip, .dock-email { display: none; }
+  :root:not([data-js]) .dock-sep { display: none; } /* nothing is left after the divider */
 }
-/* Touch screens: a small press while an item is tapped (MobileHome.dc.html; #33). Off under reduced motion.
+/* Touch screens: a small press while an item is tapped (#33). Off under reduced motion.
    .dock-wrap .dock raises it to (0,4,0) so it beats the focus rule above. */
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
   .dock-wrap .dock .dock-item:active { transform: scale(0.92); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dock-wrap { animation: none; }
   .dock-item { transition: none; }
+  .dock-wrap .dock .dock-item { transform: none; } /* no jump on hover or focus either */
 }

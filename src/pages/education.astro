@@ -1,28 +1,28 @@
 ---
-// Timeline, course-project archive, awards & activities + hackathons & contests, then certifications.
 import Base from '../layouts/Base.astro';
+import Certificate from '../components/Certificate.astro';
 import PageHead from '../components/PageHead.astro';
-import EducationTimeline from '../components/education/EducationTimeline.astro';
-import CourseArchive from '../components/education/CourseArchive.astro';
-import Activities from '../components/education/Activities.astro';
-import Certifications from '../components/education/Certifications.astro';
+import Section from '../components/Section.astro';
+import Timeline from '../components/Timeline.astro';
+import Honours from '../components/education/Honours.astro';
+import { getOrdered } from '../lib/ordered';
+import { keep } from '../lib/placeholder';
+
 // Page lead: shown under the title and used as the meta description.
-const lead = 'A thesis-based M.Sc. in progress and a B.Sc. in Software Engineering at IIT, University of Dhaka, after SSC and HSC in science.';
+const lead = 'A thesis-based M.Sc. in progress and a B.Sc. in Software Engineering, both at IIT, University of Dhaka.';
+const degrees = keep(await getOrdered('education'), (d) => d.title);
+const honours = (await getOrdered('honours')).filter((h) => h.group); // entries without a group are for Home only
+const certificates = new Set([...degrees, ...honours].flatMap((e) => e.certificate ?? []));
 ---
-<Base
-  title="Education"
-  description={lead}
-  active="education"
->
+<Base title="Education" description={lead} active="education">
   <main>
-    <PageHead slug="education" title="Education">
-      {lead}
-    </PageHead>
-    <div class="container">
-      <EducationTimeline />
-      <CourseArchive />
-      <Activities />
-      <Certifications />
-    </div>
+    <PageHead title="Education">{lead}</PageHead>
+    {degrees.length > 0 && (
+      <Section id="degrees" title="Degrees" gap="first">
+        <Timeline steps={degrees} />
+      </Section>
+    )}
+    <Honours honours={honours} />
+    {[...certificates].map((id) => <Certificate id={id} />)}
   </main>
 </Base>

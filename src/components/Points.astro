@@ -1,0 +1,9 @@
+---
+import Inline from './Inline.astro';
+import { keep } from '../lib/placeholder';
+
+interface Props { items: string[] }
+const items = keep(Astro.props.items, (i) => i);
+---
+
+{items.length > 0 && <ul class="points">{items.map((i) => <li><Inline text={i} /></li>)}</ul>}

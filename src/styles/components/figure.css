@@ -1,0 +1,23 @@
+/* Line drawings (src/components/Figure.astro). Colours come from the --fig-* tokens, so they follow the theme. */
+.figure { display: block; padding: 12px 10px 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--glass); }
+.figure-svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+/* Two drawings of the same idea: the wide one, and a simpler one with larger words for phones. */
+.figure-phone { display: none; }
+
+@media (max-width: 760px) {
+  .figure { max-width: 420px; }
+  .figure-wide { display: none; }
+  .figure-phone { display: block; max-width: 270px; margin: 0 auto; }
+}
+
+/* The paper's method, full width on Research. */
+.figure-method { margin-top: 22px; }
+.figure-method-phone { display: none; }
+@media (max-width: 760px) {
+  .figure-method-phone { display: block; }
+}
+
+/* Windows high contrast: a drawing keeps its own colours and gets a background, or its labels vanish. */
+@media (forced-colors: active) {
+  .figure-svg { forced-color-adjust: none; background: var(--bg); }
+}

@@ -6,8 +6,6 @@ import ReadingStats from '../components/reading/ReadingStats.astro';
 import Library from '../components/reading/Library.astro';
 // Page lead: shown under the title and used as the meta description.
 const lead = "Books, papers and articles I'm reading, have read, or mean to. Each one links to my notes when I have them.";
-// Phones show a one-line lead instead (MobileReading.dc.html).
-const phoneLead = 'Books, papers and articles: reading, read, or next.';
 ---
 <Base
   title="Reading"
@@ -15,9 +13,8 @@ const phoneLead = 'Books, papers and articles: reading, read, or next.';
   active="reading"
 >
   <main>
-    <PageHead slug="reading" title="The library" phoneCrumb>
+    <PageHead title="The library">
       {lead}
-      <Fragment slot="lead-phone">{phoneLead}</Fragment>
       <ReadingStats slot="after" />
     </PageHead>
     <div class="container">

@@ -1,25 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
+import Certificate from '../components/Certificate.astro';
 import PageHead from '../components/PageHead.astro';
-import ExperienceTimeline from '../components/experience/ExperienceTimeline.astro';
-import SelectedProjects from '../components/experience/SelectedProjects.astro';
-import Toolbox from '../components/experience/Toolbox.astro';
+import Section from '../components/Section.astro';
+import Timeline from '../components/Timeline.astro';
+import Skills from '../components/experience/Skills.astro';
+import { getOrdered } from '../lib/ordered';
+import { keep } from '../lib/placeholder';
+
 // Page lead: shown under the title and used as the meta description.
-const lead = 'Three roles at Cefalo Bangladesh, from intern to full-time engineer, a fellowship at Fellowship.AI, and research at BARTA Lab.';
+const lead = 'I do NLP research at BARTA Research Lab and work full-time as a software engineer.';
+const steps = keep(await getOrdered('experience'), (s) => s.title);
+const research = steps.filter((s) => s.section === 'research');
+const engineering = steps.filter((s) => s.section === 'engineering');
+const certificates = new Set(steps.flatMap((s) => s.certificate ?? []));
 ---
-<Base
-  title="Experience"
-  description={lead}
-  active="experience"
->
+<Base title="Experience" description={lead} active="experience">
   <main>
-    <PageHead slug="experience" title="Experience">
-      {lead}
-    </PageHead>
-    <div class="container">
-      <ExperienceTimeline />
-      <SelectedProjects />
-      <Toolbox />
-    </div>
+    <PageHead title="Experience">{lead}</PageHead>
+    {research.length > 0 && (
+      <Section id="research" title="Research and AI" gap="first">
+        <Timeline steps={research} />
+      </Section>
+    )}
+    {engineering.length > 0 && (
+      <Section id="engineering" title="Software engineering" gap="lg">
+        <Timeline steps={engineering} />
+      </Section>
+    )}
+    <Skills />
+    {[...certificates].map((id) => <Certificate id={id} />)}
   </main>
 </Base>

@@ -1,0 +1,5 @@
+# "Advisor and collaborators" on Research.
+- { id: kabir, name: Dr. Ahmedul Kabir, initials: AK, href: "https://iit.du.ac.bd/about_iit/individual_teacher/67", role: Thesis advisor, affiliation: "Associate Professor, IIT, University of Dhaka", advisor: true }
+- { id: rayana, name: Shebuti Rayana, initials: SR, href: "https://scholar.google.com/citations?user=kAKUiukAAAAJ&hl=en", role: Co-author, affiliation: "Assistant Professor, SUNY at Old Westbury" }
+- { id: hia, name: Nazifa Tasnim Hia, initials: NH, href: "https://scholar.google.com/citations?user=JbYe_s4AAAAJ&hl=en", role: Co-author, affiliation: "Scientist, CARS, University of Dhaka" }
+- { id: fatemi, name: Md Shahrar Fatemi, initials: SF, href: "https://scholar.google.com/citations?user=hS6TmN8AAAAJ&hl=en", role: Co-author, affiliation: "PhD student, Stony Brook University" }

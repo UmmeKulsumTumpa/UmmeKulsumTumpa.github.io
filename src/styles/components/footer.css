@@ -1,14 +1,17 @@
-/* Site footer (src/components/Footer.astro), rendered by Base on every page (Main.dc.html).
-   The 150px bottom padding keeps the fixed dock off the last line. */
-/* width: 100% because body is a flex column (base.css), where auto side margins would shrink the footer to its content. */
-.footer {
-  width: 100%; max-width: var(--container); margin: 88px auto 0; padding: 28px var(--gutter) 150px; border-top: 1px solid var(--border);
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-  font-family: var(--mono); font-size: 12px; color: var(--faint);
+/* Page footer (src/components/Footer.astro). The bottom padding keeps it clear of the dock. */
+.footer { padding-top: 56px; padding-bottom: 118px; }
+.footer-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; padding-top: 20px;
+  border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; color: var(--muted);
 }
-.footer-top { color: var(--muted); }
+.footer .icon-links { margin-right: -9px; }
+/* A width, not a flex-basis: Safari ignores the basis when it sizes the list, and the icons spill out. */
+.footer .icon-links li { flex: none; width: 40px; }
+.footer .icon-link-tip { top: auto; bottom: calc(100% + 4px); }
+/* The last one would stick out of the page on narrow screens. */
+.footer li:last-child .icon-link-tip { left: auto; right: 0; transform: none; }
 
-/* Phones (MobileHome.dc.html): inset rule, smaller type. */
-@media (max-width: 640px) {
-  .footer { width: auto; margin: 56px 20px 0; padding: 20px 0 150px; font-size: 11px; }
+@media (max-width: 760px) {
+  .footer .icon-links { margin-right: 0; margin-left: -9px; }
+  .footer .icon-links li { width: 46px; }
 }

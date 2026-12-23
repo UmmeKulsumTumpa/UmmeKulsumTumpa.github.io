@@ -1,0 +1,18 @@
+---
+// Icon, title and lines: one honour, hackathon or certificate. Extra content (a button) goes after the last line.
+import Icon from './Icon.astro';
+import Inline from './Inline.astro';
+import type { IconName } from '../lib/icons';
+
+interface Props { icon: IconName; title: string; href?: string; lines: string[] }
+const { icon, title, href, lines } = Astro.props;
+---
+
+<li class="badge-item">
+  <span class="badge"><Icon name={icon} /></span>
+  <span class="badge-text">
+    <b class="badge-title">{href ? <a href={href}>{title}</a> : title}</b>
+    {lines.map((line, i) => <span><Inline text={line} />{i === lines.length - 1 && Astro.slots.has('default') && <>{' '}<slot /></>}</span>)}
+    {lines.length === 0 && Astro.slots.has('default') && <span><slot /></span>}
+  </span>
+</li>

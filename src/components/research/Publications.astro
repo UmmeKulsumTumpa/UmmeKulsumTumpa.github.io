@@ -1,56 +1,39 @@
 ---
-// "02 · publications" (Research.dc.html; SPEC §5.4) from src/content/publications.yaml, in file order
-// (newest first), grouped by year: year column, then the body: title, authors with "U. K. Tumpa" bold,
-// venue in italic serif, TL;DR (only when visible(): production hides a placeholder TL;DR) and one link pill
-// per entry in `links`. No figure frame: the schema has no figure field. The schema has no paper URL, so the
-// title is plain text (the prototype's href="#" is not carried over); external pills get the ↗ mark.
-import { getCollection } from 'astro:content';
+// Research "Publication": each paper with its finding, method drawing, links and BibTeX.
+import ActionLinks from '../ActionLinks.astro';
+import Figure from '../Figure.astro';
+import Inline from '../Inline.astro';
+import Section from '../Section.astro';
 import { site } from '../../data/site';
-import { visible } from '../../lib/placeholder';
+import { isOwner } from '../../lib/authors';
+import { getOrdered } from '../../lib/ordered';
+import { clean, cleanList, keep, visible } from '../../lib/placeholder';
 
-const SELF = 'U. K. Tumpa';
-const papers = (await getCollection('publications')).sort((a, b) => a.data.order - b.data.order);
-
-const years: { year: number; items: typeof papers }[] = [];
-for (const p of papers) {
-  const last = years.at(-1);
-  if (last && last.year === p.data.year) last.items.push(p);
-  else years.push({ year: p.data.year, items: [p] });
-}
-const external = (href: string) => /^https?:\/\//.test(href);
+const publications = keep(await getOrdered('publications'), (p) => p.title).map((p) => ({ ...p, authors: cleanList(p.authors) }));
+const scholar = { label: 'Google Scholar', href: site.links.scholar };
+// Initials and surname stay on one line.
+const together = (author: string) => author.replaceAll(' ', '\u00a0');
 ---
 
-<section class="res-section res-pub" aria-labelledby="h-pub">
-  <div class="pub-head" data-anim="up">
-    <h2 id="h-pub" class="label res-label">02 · publications</h2>
-    <a class="pub-scholar" href={site.links.scholar}>google scholar&nbsp;<span aria-hidden="true">↗</span></a>
-  </div>
-  {years.map((g) => (
-    <div class="pub-group">
-      <div class="pub-year" data-anim="blur">{g.year}</div>
-      <div class="pub-list">
-        {g.items.map(({ data: p }) => (
-          <article class="pub d1" data-anim="up">
-            <div class="pub-body">
-              <h3 class="pub-title">{p.title}</h3>
-              <p class="pub-authors">
-                {p.authors.map((a, i) => (
-                  <>{i > 0 && ', '}{a === SELF ? <strong class="pub-self">{a}</strong> : a}</>
-                ))}
-              </p>
-              <p class="pub-venue">{p.venue}</p>
-              {visible(p.tldr) && <p class="pub-tldr">{p.tldr}</p>}
-              {p.links.length > 0 && (
-                <ul class="pub-links" role="list">
-                  {p.links.map((l) => (
-                    <li><a class="pub-pill" href={l.href}>{l.label}{external(l.href) && <> <span aria-hidden="true">↗</span></>}</a></li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  ))}
-</section>
+{publications.length > 0 && (
+  <Section id="publication" title={publications.length > 1 ? 'Publications' : 'Publication'} gap="first">
+    {publications.map((p) => (
+      <article class="publication" aria-labelledby={`publication-${p.id}`}>
+        <h3 id={`publication-${p.id}`} class="item-title"><a href={p.href}>{clean(p.title)}</a></h3>
+        <p class="small">
+          {p.authors.map((a, i) => <Fragment>{i > 0 && ', '}{isOwner(a) ? <b>{together(a)}</b> : together(a)}</Fragment>)}{p.authors.length > 0 && <br />}
+          {visible(p.venue) && <i>{clean(p.venue)}</i>}{visible(p.note) && <Fragment>{' '}<span class="publication-note">{clean(p.note)}</span></Fragment>}
+        </p>
+        {visible(p.text) && <p><Inline text={p.text} /></p>}
+        {p.figure && <Figure name={p.figure} />}
+        <ActionLinks links={[...p.links, scholar]} />
+        {visible(p.bibtex) && (
+          <details>
+            <summary class="expand-button">BibTeX</summary>
+            <pre class="publication-bibtex" translate="no">{p.bibtex.trimEnd().split('\n').map((line) => <span>{line}</span>)}</pre>
+          </details>
+        )}
+      </article>
+    ))}
+  </Section>
+)}

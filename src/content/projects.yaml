@@ -1,0 +1,190 @@
+# Projects page, in page order. Sections: top (cards with a drawing), ai, software. `more: true` hides a card behind
+# "Show N more"; `small: true` is only a name in the "Smaller ones" row. `home` also shows the project on Home.
+# Text may use **bold**, [link](/research/) and {keep together} (src/lib/inline.ts). Drawings: src/lib/figures.ts.
+
+- id: caregiver-chatbot
+  section: top
+  title: Caregiver support chatbot
+  href: https://github.com/UmmeKulsumTumpa/CareCompanionWeb
+  meta: "2026, B.Sc. capstone"
+  figure: chatbot
+  home: "**Qwen2.5-3B fine-tuned with QLoRA** on Reddit threads by dementia caregivers, with answers grounded in medical sources."
+  points:
+    - "**Fine-tuned Qwen2.5-3B with QLoRA** on about 20,000 Reddit posts and replies"
+    - "Trained on a **4 GB laptop GPU**"
+    - "**RAG answers** from Mayo Clinic, NIH, PubMed and caregiver groups"
+  tags: [LLM, RAG]
+  tools: [PyTorch, Hugging Face, ChromaDB]
+  links:
+    - { label: App, href: "https://github.com/UmmeKulsumTumpa/CareCompanionWeb" }
+    - { label: Training, href: "https://github.com/UmmeKulsumTumpa/VoicesOfCare-SPL3" }
+    - { label: Model, href: "https://huggingface.co/IAmPilgrim/caregiver-chatbot-qwen25-3b" }
+
+- id: minichess
+  section: top
+  title: MiniChess engine
+  href: https://github.com/UmmeKulsumTumpa/MiniChess
+  meta: "2024, team project (3 members)"
+  figure: chess
+  home: "**I wrote the search:** iterative deepening, minimax and {alpha-beta} pruning."
+  points:
+    - "**I wrote the search**: iterative deepening, minimax and {alpha-beta} pruning"
+    - "Scores a position by **king safety, centre control and mobility**"
+    - "Played in the browser"
+  tags: [Game AI, Search]
+  tools: [Node.js, React]
+  links:
+    - { label: Code, href: "https://github.com/UmmeKulsumTumpa/MiniChess" }
+
+- id: wumpus-quest
+  section: top
+  title: Wumpus Quest
+  href: https://github.com/UmmeKulsumTumpa/Wumpus-Quest
+  meta: "2024, team project (3 members)"
+  figure: wumpus
+  home: "An agent that **infers which cells are safe** from clues and plans its path through them."
+  points:
+    - "A **knowledge-based agent** in a 10×10 world with hidden pits"
+    - "**Infers safe cells** from breeze and stench, then plans a path through them"
+    - "Takes the least risky step when no safe cell is left"
+  tags: [Reasoning, Planning]
+  tools: [Python]
+  links:
+    - { label: Code, href: "https://github.com/UmmeKulsumTumpa/Wumpus-Quest" }
+
+- id: cosmoscope
+  section: ai
+  title: Cosmoscope AI
+  href: https://github.com/UmmeKulsumTumpa/cosmo-scope-ai
+  meta: "2024, NASA Space Apps hackathon"
+  text: "A **3D map of exoplanets** from NASA data, with an AI guide that answers questions."
+  links:
+    - { label: Code, href: "https://github.com/UmmeKulsumTumpa/cosmo-scope-ai" }
+    - { label: Live demo, href: "https://cosmo-scope-ai.vercel.app" }
+
+- id: banglish
+  section: ai
+  title: Banglish to Bangla script
+  href: https://github.com/UmmeKulsumTumpa/KC_FEST_preli
+  meta: "KUET CSE Fest 2025, team project"
+  text: "My part: **fine-tuning mBART-50** to transliterate romanised Bangla."
+  links:
+    - { label: Code, href: "https://github.com/UmmeKulsumTumpa/KC_FEST_preli" }
+
+- id: intrusion-detection
+  section: ai
+  title: Intrusion detection system
+  href: https://github.com/UmmeKulsumTumpa/Intrusion-Detection-System
+  meta: "2024"
+  text: "Flags **network intrusions** from traffic features, live or from a saved capture."
+  links:
+    - { label: Code, href: "https://github.com/UmmeKulsumTumpa/Intrusion-Detection-System" }
+
+- id: text-to-code
+  section: ai
+  title: Text to Python code
+  href: https://github.com/UmmeKulsumTumpa/text2code-seq2seq-assignment
+  meta: "2026, course assignment"
+  text: "RNN, LSTM and LSTM with attention, trained and compared on the same data."
+  more: true
+
+- id: imdb-sentiment
+  section: ai
+  title: IMDB sentiment analysis
+  href: https://github.com/UmmeKulsumTumpa/Sentiment-Analysis-IMDB-Movie-Reviews
+  meta: "2024"
+  text: "TF-IDF and logistic regression on 50,000 reviews, 88% accurate."
+  more: true
+
+- id: nlp-basics
+  section: ai
+  title: NLP basics
+  href: https://github.com/UmmeKulsumTumpa/NLP_Basic_Codes
+  meta: "2023"
+  text: "Preprocessing, text representation and part-of-speech tagging."
+  more: true
+
+- id: ml-labs
+  section: ai
+  title: Machine learning labs
+  href: https://github.com/UmmeKulsumTumpa/Machile-Learning-Course
+  meta: "2025"
+  text: "Linear and logistic regression notebooks."
+  more: true
+
+- id: travel-connect
+  section: software
+  title: Cefalo Travel Connect
+  href: https://github.com/UmmeKulsumTumpa/CefaloTravelConnect/tree/feature/issue-12/code-review
+  meta: "2025, internship project"
+  text: "Colleagues **plan trips together** from shared wishlists. Express, PostgreSQL and React."
+  links:
+    - { label: API, href: "https://github.com/UmmeKulsumTumpa/CefaloTravelConnect/tree/feature/issue-12/code-review" }
+    - { label: Frontend, href: "https://github.com/UmmeKulsumTumpa/ctc-frontend/tree/feature/issue-9/integrated-modules" }
+
+- id: codesphere
+  section: software
+  title: CodeSphere (SPL-2)
+  href: https://github.com/UmmeKulsumTumpa/SPL_02
+  meta: "2024, team project (2 members)"
+  text: "A **coding platform** with contests, a problem bank and discussions."
+  links:
+    - { label: Code, href: "https://github.com/UmmeKulsumTumpa/SPL_02" }
+
+- id: stack-overflow-lite
+  section: software
+  title: Stack Overflow Lite
+  href: https://github.com/UmmeKulsumTumpa/Stack-Overflow-Lite
+  meta: "2024"
+  text: "A **Q&A system** on MERN and MinIO, with notifications."
+  links:
+    - { label: Code, href: "https://github.com/UmmeKulsumTumpa/Stack-Overflow-Lite" }
+    - { label: Microservices, href: "https://github.com/UmmeKulsumTumpa/StackOverFlowLite-micro" }
+
+- id: rate-limiter
+  section: software
+  title: Rate limiter
+  href: https://github.com/UmmeKulsumTumpa/Rate-Limiter-TokenBucketAlgo
+  meta: "2024"
+  text: "Built on the token-bucket algorithm."
+  more: true
+
+- id: code-analyzer
+  section: software
+  title: Code analyzer (SPL-1)
+  href: https://github.com/UmmeKulsumTumpa/SPL-1
+  meta: "2023"
+  text: "C++. Control-flow graphs, cyclomatic complexity and size metrics."
+  more: true
+
+- id: code-review
+  section: software
+  title: Code review practice
+  href: https://github.com/UmmeKulsumTumpa/MCR-Demo-Project
+  meta: "2025"
+  text: "Pull requests, peer review, feedback and merging."
+  more: true
+
+- id: ci-cd
+  section: software
+  title: CI/CD pipeline
+  href: https://github.com/UmmeKulsumTumpa/ci-cd-pipeline
+  small: true
+
+- id: ci-cd-basic
+  section: software
+  title: "CI/CD, basic"
+  href: https://github.com/UmmeKulsumTumpa/CI-CD-Pipeline-Basic
+  small: true
+
+- id: rpc
+  section: software
+  title: RPC
+  href: https://github.com/UmmeKulsumTumpa/RPC
+  small: true
+
+- id: tic-tac-toe
+  section: software
+  title: Tic-tac-toe
+  href: https://github.com/UmmeKulsumTumpa/TicTacToe
+  small: true

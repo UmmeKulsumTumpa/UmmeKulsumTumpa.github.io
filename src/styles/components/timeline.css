@@ -1,72 +1,41 @@
-/* ---------- timeline (src/components/Timeline.astro; Education + Experience) ---------- */
-.tl-section { padding-top: 32px; }
-.tl-section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
-.tl-section-head h2 { font-weight: 400; }
-.tl-hint { font-family: var(--mono); font-size: 12px; color: var(--faint); }
-
-.tl-orgs { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--text); }
-.tl-org { display: flex; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--border); }
-.tl-org:last-child { padding-bottom: 8px; border-bottom: 0; }
-.tl-logo {
-  flex: 0 0 56px; height: 56px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface);
-  display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 22px; color: var(--muted);
+/* Steps of Experience and Education (src/components/Timeline.astro). The date, the dot and the title share one line:
+   the years and the title have the same line height. */
+.timeline { margin: 22px 0 0; padding: 0; list-style: none; }
+.timeline-step {
+  --axis: 204px; /* middle of the line and the dots */
+  position: relative; display: grid; grid-template-columns: 172px minmax(0, 1fr); column-gap: 64px; padding-bottom: 30px;
 }
-.tl-logo-text { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--text); }
-.tl-body { flex: 1 1 auto; min-width: 0; }
-.tl-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
-.tl-org-name { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.15; }
-.tl-meta { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+.timeline-step:last-child { padding-bottom: 0; }
 
-/* Roles: the first sits 14px under the org name (18px when several roles are connected). */
-.tl-role { position: relative; padding-left: 28px; }
-.tl-head + .tl-role { margin-top: 14px; }
-.tl-multi .tl-head + .tl-role { margin-top: 18px; }
-.tl-role:not(:last-child) { padding-bottom: 28px; }
-.tl-dot { position: absolute; left: 0; top: 7px; width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--text); background: var(--bg); }
-.tl-dot-current { border: 0; background: var(--accent); box-shadow: 0 0 0 4px var(--ring); }
-.tl-line { position: absolute; left: 4px; top: 21px; bottom: -5px; width: 2px; border-radius: 1px; background: var(--faint); opacity: 0.55; }
-.tl-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 18px; font-weight: 600; }
-.tl-badge { font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--accent); border: 1px solid var(--border); border-radius: 999px; padding: 1px 10px; }
-.tl-when { margin-top: 2px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.tl-text { margin-top: 8px; max-width: 46em; font-size: 15px; line-height: 1.7; color: var(--muted); }
-.tl-link { color: var(--accent); }
-.tl-bullets { box-sizing: content-box; margin: 10px 0 0; padding-left: 18px; max-width: 46em; font-size: 15px; line-height: 1.7; color: var(--muted); }
-.tl-details { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 10px 32px; font-size: 15px; }
-.tl-details > :only-child { grid-column: 1 / -1; }
-.tl-detail-label { font-family: var(--mono); font-size: 12px; color: var(--faint); }
-.tl-courses { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
-.tl-course { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
-.tl-course-name { font-size: 15px; font-weight: 500; }
-.tl-course-note { margin-top: 2px; font-size: 13px; color: var(--muted); }
-
-/* Date rail (>= 900px): org meta and each role's dates move into a 200px left column; logos and the
-   section-head hint are hidden. A real grid, so the rail and the content column line up row by row. */
-@media (min-width: 900px) {
-  .tl-hint { display: none; }
-  .tl-org { display: block; }
-  .tl-logo { display: none; }
-  .tl-head, .tl-role { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 48px; }
-  .tl-org-name { grid-column: 2; grid-row: 1; }
-  /* contain: size so a two-line meta hangs into the gap below instead of making the org row taller. */
-  .tl-meta { grid-column: 1; grid-row: 1; padding-top: 13px; line-height: 1.6; contain: size; }
-  /* Plain wrapping in the narrow rail: the inherited text-wrap: pretty (base.css, li) starts lines with "→" or "·". */
-  .tl-meta, .tl-when { font-variant-numeric: tabular-nums; text-wrap: wrap; }
-  .tl-role { padding-left: 0; align-items: start; }
-  .tl-title, .tl-text, .tl-bullets, .tl-details, .tl-courses { grid-column: 2; }
-  /* Spans every content row, so a two-line date never pushes the role's text down; its second line may hang
-     into the padding below (negative margin of one line), so a one-line role keeps its height. */
-  .tl-when { grid-column: 1; grid-row: 1 / span 5; margin-top: 5px; margin-bottom: -1.6em; line-height: 1.6; color: var(--faint); }
-  /* Dot and line sit in the gap, 20px before the content column. */
-  .tl-dot { left: 220px; }
-  .tl-line { left: 224px; }
+/* The line runs from the first dot to the last one. */
+.timeline-step::before { content: ''; position: absolute; left: calc(var(--axis) - 1px); top: 0; bottom: 0; width: 2px; background: var(--border); }
+.timeline-step:first-child::before { top: 14px; }
+.timeline-step:last-child::before { bottom: auto; height: 12px; }
+.timeline-step:only-child::before { display: none; }
+.timeline-step::after {
+  content: ''; position: absolute; left: calc(var(--axis) - 7px); top: 5px; width: 14px; height: 14px;
+  border: 2.5px solid var(--ring-past); border-radius: 50%; background: var(--bg);
 }
+.timeline-step-current::after { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
 
-@media (max-width: 640px) {
-  .tl-org { gap: 14px; }
-  .tl-logo { flex-basis: 44px; height: 44px; font-size: 18px; }
-  .tl-logo-text { font-size: 12px; }
-  .tl-org-name { font-size: 24px; }
-  /* 44px touch targets (SPEC §6): inline padding grows the hit area without moving the text. */
-  .tl-org-name a { padding-block: 8px; }
-  .tl-detail-link, .tl-link { padding-block: 13px; }
+.timeline-when { font-size: 14px; line-height: 20px; color: var(--muted); text-align: right; }
+.timeline-years { display: block; font-size: 16px; line-height: 23px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+.timeline-step-current .timeline-years { color: var(--accent); }
+
+.timeline-step .item-title { font-size: 17px; }
+.timeline-step .action-links { margin-top: 2px; }
+
+/* Organisation line: icon, name, "· place". */
+.org { display: flex; align-items: flex-start; gap: 8px; margin-top: 4px; font-family: var(--sans); font-size: 14.5px; line-height: 21px; color: var(--muted); }
+.org svg { flex: none; margin-top: 1px; }
+.org b { font-weight: 500; }
+.org-place::before { content: '·'; margin: 0 7px; }
+.org + p { margin-top: 8px; }
+
+/* Phones: the line moves to the left edge, and the date sits above the title on one line. */
+@media (max-width: 760px) {
+  .timeline-step { --axis: 7px; grid-template-columns: minmax(0, 1fr); row-gap: 1px; padding-left: 30px; }
+  .timeline-when { text-align: left; }
+  .timeline-when br { display: none; }
+  .timeline-years { display: inline; margin-right: 8px; }
 }

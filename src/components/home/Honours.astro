@@ -1,0 +1,28 @@
+---
+// Honours that honours.yaml marks with `home`, in the order of `home.position` and with their shorter Home wording.
+// The first ones show; the rest open under "More honours" in a box that scrolls.
+import Expand from '../Expand.astro';
+import Section from '../Section.astro';
+import HonourList from './HonourList.astro';
+import { getOrdered } from '../../lib/ordered';
+import { clean, cleanList, keep, visible } from '../../lib/placeholder';
+
+const VISIBLE = 5;
+const all = (await getOrdered('honours')).flatMap(({ home, icon, title, href }) =>
+  home ? [{ position: home.position, icon, title: clean(visible(home.title) ? home.title : title), href, lines: cleanList([home.line]) }] : []);
+const honours = keep(all, (h) => h.title).sort((a, b) => a.position - b.position);
+const [first, rest] = [honours.slice(0, VISIBLE), honours.slice(VISIBLE)];
+---
+
+{honours.length > 0 && (
+  <Section id="h-hon" title="Honours" container={false}>
+    {rest.length > 0 ? (
+      <Expand more="More honours" scroll>
+        <HonourList items={first} />
+        <HonourList items={rest} slot="rest" />
+      </Expand>
+    ) : (
+      <HonourList items={first} />
+    )}
+  </Section>
+)}

@@ -1,0 +1,34 @@
+---
+// The newest paper: its drawing (a link to the method on Research) beside the title, authors, venue and finding.
+import ActionLinks from '../ActionLinks.astro';
+import Figure from '../Figure.astro';
+import Inline from '../Inline.astro';
+import Section from '../Section.astro';
+import { isOwner } from '../../lib/authors';
+import { getOrdered } from '../../lib/ordered';
+import { clean, cleanList, keep, visible } from '../../lib/placeholder';
+
+const [paper] = keep(await getOrdered('publications'), (p) => p.title);
+const authors = cleanList(paper?.authors ?? []);
+// What Research adds to this paper; without either there is nothing more to see there.
+const more = [paper?.figure && 'Method', visible(paper?.bibtex) && 'BibTeX'].filter(Boolean).join(' and ');
+---
+
+{paper && (
+  <Section id="h-pub" title="Publication" gap="first">
+    <article class:list={['home-publication', paper.thumb && 'home-publication-with-thumb']}>
+      {paper.thumb && (paper.figure
+        ? <a class="home-publication-thumb" href="/research/" aria-label="See how the method works"><Figure name={paper.thumb} /></a>
+        : <div class="home-publication-thumb"><Figure name={paper.thumb} /></div>)}
+      <div>
+        <h3 class="item-title"><a href={paper.href}>{clean(paper.title)}</a></h3>
+        <p class="small">
+          {authors.map((author, i) => <Fragment>{i > 0 && ', '}{isOwner(author) ? <strong>{author}</strong> : author}</Fragment>)}{authors.length > 0 && <br />}
+          {visible(paper.venue) && <i>{clean(paper.venue)}</i>}
+        </p>
+        {visible(paper.home) && <p><Inline text={paper.home} /></p>}
+        <ActionLinks links={more ? [...paper.links, { label: more, href: '/research/' }] : paper.links} />
+      </div>
+    </article>
+  </Section>
+)}

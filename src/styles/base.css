@@ -2,14 +2,16 @@
 *, *::before, *::after { box-sizing: border-box; }
 /* scroll-padding-bottom: the fixed dock (dock.css) covers the bottom ~88px, so keyboard focus and
    anchor jumps stop above it instead of leaving the target half hidden underneath. */
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; scroll-padding-bottom: 104px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; scroll-padding: 16px 0 112px; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-x: clip;
   isolation: isolate;
   /* Short pages (the 404): main grows so the footer sits at the bottom of the viewport. Taller pages are unchanged. */
@@ -20,14 +22,17 @@ body {
 }
 /* width: 100% so a main that is also a .container (404) keeps its width; auto side margins would shrink it. */
 body > main { flex: 1 0 auto; width: 100%; }
-a { color: inherit; text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 img { max-width: 100%; display: block; }
 h1, h2, h3, p, figure, blockquote, dl, dd { margin: 0; }
-h1, h2, h3 { text-wrap: balance; }
-p, li { text-wrap: pretty; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+p { font-family: var(--serif); font-size: 15px; line-height: 23.5px; color: var(--body); text-wrap: pretty; }
+strong { font-weight: 600; color: var(--text); }
 
-@media (max-width: 640px) {
-  :root { --gutter: 20px; }
+/* A link inside a sentence: accent and underlined, so it can be told from the text around it (WCAG 1.4.1).
+   Links that stand on their own (titles, action rows, names) are neutral: components/links.css. */
+a { color: var(--accent); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--text); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

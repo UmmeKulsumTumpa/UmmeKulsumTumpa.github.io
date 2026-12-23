@@ -1,0 +1,22 @@
+---
+// One list of news lines: the date as written in news.yaml, then the text.
+import Inline from '../Inline.astro';
+import { clean } from '../../lib/placeholder';
+
+interface Props { items: { date: string; text: string }[] }
+const { items } = Astro.props;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/** "Jul 2026" as "2026-07", the form <time datetime> needs. A date written another way gets no attribute. */
+function machineDate(date: string) {
+  const [month = '', year = ''] = date.split(' ');
+  const index = MONTHS.indexOf(month);
+  return index >= 0 && /^\d{4}$/.test(year) ? `${year}-${String(index + 1).padStart(2, '0')}` : undefined;
+}
+---
+
+<ul class="home-news" role="list">
+  {items.map((item) => (
+    <li><time datetime={machineDate(item.date)}>{clean(item.date)}</time><span><Inline text={item.text} /></span></li>
+  ))}
+</ul>

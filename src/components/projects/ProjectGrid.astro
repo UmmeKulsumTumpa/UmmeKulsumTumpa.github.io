@@ -1,0 +1,14 @@
+---
+// Project cards, three in a row.
+import type { CollectionEntry } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props { projects: CollectionEntry<'projects'>['data'][]; top?: boolean }
+const { projects, top = false } = Astro.props;
+---
+
+{projects.length > 0 && (
+  <div class="grid-3">
+    {projects.map((p) => <ProjectCard project={p} top={top} />)}
+  </div>
+)}

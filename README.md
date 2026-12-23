@@ -19,13 +19,19 @@ npm run dev        # http://localhost:4321
 |---|---|
 | Blog post | copy `src/content/writing/_template.md` to a new `.md` file |
 | Book / paper / article | copy `src/content/reading/_template.md` |
-| Job or role | edit `src/content/experience.yaml` (newest first) |
-| Degree | edit `src/content/education.yaml` |
-| Course project | edit `src/content/course-projects.yaml` |
+| Job or role | add a step to `src/content/experience.yaml` (newest first within its section) |
+| Degree | add a step to `src/content/education.yaml` (newest first) |
 | Paper | edit `src/content/publications.yaml` |
-| Selected project (Experience) | edit `src/content/selected-projects.yaml` (newest first) |
-| Toolbox item (Experience) | edit `src/content/toolbox.yaml` |
-| Certificate (Education) | put the image in `src/assets/certificates/`, then edit `src/content/certifications.yaml` (newest first) |
+| Current or other research, interest, collaborator | edit `research.yaml`, `other-research.yaml`, `interests.yaml`, `people.yaml` in `src/content/` |
+| Project | edit `src/content/projects.yaml` (`home:` also shows it on Home) |
+| News line | add it at the top of `src/content/news.yaml` |
+| Honour, award, hackathon | edit `src/content/honours.yaml` (`home:` also lists it on Home) |
+| Certificate | put the image in `src/assets/certificates/`, add it to `src/content/certifications.yaml`, then name its id with `certificate:` in `honours.yaml` or `experience.yaml` |
+| Skill | edit `src/content/skills.yaml` |
+| Introduction on Home, links | edit `src/data/site.ts` |
+| CV | add `public/cv.pdf`; the CV icon then appears by itself |
+
+Each YAML file starts with a comment that explains its fields. A list is shown in the order it is written.
 
 Open a PR into `develop`; the site updates when `develop` is released to `main` (see `docs/GIT-WORKFLOW.md`).
 

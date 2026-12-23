@@ -11,22 +11,26 @@ issue backlog and branch protection.
 flowchart LR
   P0[0 Repo + deploy] --> P1[1 Shell] --> P2[2 Home] --> P3[3 Education + Experience]
   P3 --> P4[4 Research] --> P5[5 Writing + Reading] --> P6[6 SEO, a11y, QA] --> P7[7 Content fill]
-  P6 --> P8[8 Design refresh]
-  P8 -.-> P7
+  P6 --> P8[8 Design refresh] --> P9[9 Redesign]
+  P9 -.-> P7
 ```
 
-Phase 7 (content fill) can run after Phase 8 or alongside it.
+Phase 7 (content fill) can run alongside any later phase. Phases 0 to 6 and 8 are finished and stay here as a record:
+the screenshots, components and content files they name were replaced in Phase 9 (git history has them).
 
 ## Visual check (used by every phase from 1 on)
 
 1. `npm run build && npm run preview` (serves http://localhost:4321).
 2. In a second terminal: `npm run shots -- /<page>/` → `.shots/*.png`.
    First run only: `npx playwright install chromium` (or set `CHROMIUM_PATH` to an installed Chrome).
-3. Read each `.shots/<page>-desktop-dark-NN.png` and the matching `docs/design/screenshots/<page>-desktop-NN.jpg`
-   (index: `docs/design/README.md`). Write down every difference in layout, spacing, type size, colour, alignment
-   or missing element. Fix, re-shoot, repeat until nothing worth naming is left.
-4. Repeat for `mobile` and `light`.
+3. Read each `.shots/<page>-<theme>-<width>.png` and the file of the same name in `docs/design/screenshots/v3/`
+   (index and reading notes: `docs/design/README.md`). Write down every difference in text, wrapping, spacing, type
+   size, colour, alignment or missing element. Fix, re-shoot, repeat until nothing worth naming is left.
+4. Cover light and dark at 1440 and light at 390. Open the expandable lists and the certificate pop-up by hand.
 5. Put the before/after list in the PR description.
+
+Writing, Reading, article pages and the 404 have no v3 capture (SPEC §5.5 to §5.7): check them against the type,
+colour and link rules of SPEC §3.1.
 
 ---
 
@@ -117,7 +121,8 @@ Checks: Lighthouse ≥ 95 in all four categories on Home; no console errors; eve
 
 ## Phase 7: content fill (with the owner)
 
-Walk through SPEC §9 with the owner and replace every `[placeholder]`. Add `public/portrait.jpg` and `public/cv.pdf` when she provides them.
+Walk through SPEC §9 with the owner and replace every `[placeholder]`. Add `public/cv.pdf` when she provides it
+(the CV icon then appears by itself; the portrait is already in `src/assets/`).
 
 ## Phase 8: design refresh (single batch)
 
@@ -136,3 +141,40 @@ Checks (UI check instead of per-PR review):
 - Each refreshed page matches its `docs/design/screenshots/v2/` capture at 1440×900 (dark); the visual check lists every difference until none is worth naming.
 - No console errors, no horizontal overflow and no visible `[placeholder]` text on Home, Education, Experience and Research in the production build.
 - Light theme and phone width checked for anything broken; Writing, Reading and 404 look as before except the page head.
+
+## Phase 9: redesign
+
+Goal: rebuild the site to the redesign the owner approved in December 2026 (SPEC §1 to §6): new type and colours,
+one narrow column, light on a first visit, no entrance motion, the content model in YAML, a Projects page.
+Home, Research, Experience, Education and Projects are rebuilt; Writing, Reading, article pages and the 404 are only
+brought into the new look.
+
+Milestone `Phase 9: redesign`, label `phase:9`. Release `v0.9.0`. Normal feature loop: one issue, one branch, one PR.
+The foundation merges first; the other issues then run in parallel worktrees, since each owns its own files.
+
+| # | Issue | Builds |
+|---|---|---|
+| #128 | Foundation | fonts, tokens, still background, dock with Projects, footer, back-to-top, shared components, content model |
+| #129 | Home | intro, publication, current research, news and honours (expandable), selected AI projects |
+| #130 | Research | publication with method figure and BibTeX, current and other research, interests, people |
+| #131 | Experience and Education | step timelines, skills table, honours and activities, certificate pop-up |
+| #132 | Projects | new page: top projects, more AI and machine learning, software engineering |
+| #138 | Writing, Reading, article pages, 404 | same type scale, hairlines and link rule; structure and features unchanged |
+| #133 | Docs | SPEC, PLAN, design reference (`screenshots/v3/`), CLAUDE.md, README, commands, `public/og.png` |
+
+Checks:
+- `npm run check` and `npm run build` pass.
+- Home, Research, Experience, Education and Projects pass the visual check against `docs/design/screenshots/v3/`
+  at 1440 (light and dark) and 390, lists closed and opened, certificate pop-up opened.
+- Each of those pages gets its text from `src/content/` (or `src/data/site.ts`): adding an entry needs no code change.
+- No console errors, no horizontal overflow, no visible `[placeholder]` text and no dead links in the production build.
+- Keyboard pass: tab order, visible focus, expand buttons, pop-up opens and closes.
+- Old components, styles and content files of the rebuilt pages are gone.
+
+To do after v0.9.0 (the owner asked to leave these for later):
+
+| # | Work |
+|---|---|
+| #134 | One or two small parallax touches: subtle, off under reduced motion, text never fades while it can be read |
+| #136 | Writing section: design and first posts |
+| #135 | Reading section: design and first entries |

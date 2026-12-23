@@ -1,15 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/home/Hero.astro';
-import News from '../components/home/News.astro';
-import SiteIndex from '../components/home/SiteIndex.astro';
-import TokenStrip from '../components/home/TokenStrip.astro';
+import CurrentResearch from '../components/home/CurrentResearch.astro';
+import Intro from '../components/home/Intro.astro';
+import NewsAndHonours from '../components/home/NewsAndHonours.astro';
+import Publication from '../components/home/Publication.astro';
+import SelectedProjects from '../components/home/SelectedProjects.astro';
 ---
 <Base active="home">
   <main>
-    <Hero />
-    <News />
-    <SiteIndex />
-    <TokenStrip />
+    <Intro />
+    <Publication />
+    <CurrentResearch />
+    <NewsAndHonours />
+    <SelectedProjects />
   </main>
 </Base>

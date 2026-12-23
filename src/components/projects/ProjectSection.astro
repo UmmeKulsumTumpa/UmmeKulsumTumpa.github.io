@@ -1,0 +1,43 @@
+---
+// One section of the Projects page, from the `projects` collection. Cards marked `more` and the names of the
+// `small` ones wait behind the button; a section with nothing to hide has no button.
+import type { CollectionEntry } from 'astro:content';
+import ActionLinks from '../ActionLinks.astro';
+import Expand from '../Expand.astro';
+import Section from '../Section.astro';
+import ProjectGrid from './ProjectGrid.astro';
+import { getOrdered } from '../../lib/ordered';
+import { keep } from '../../lib/placeholder';
+
+interface Props {
+  id: string; // id of the section heading
+  title: string;
+  section: CollectionEntry<'projects'>['data']['section'];
+  gap?: 'first' | 'lg';
+}
+const { id, title, section, gap = 'lg' } = Astro.props;
+const all = keep((await getOrdered('projects')).filter((p) => p.section === section), (p) => p.title);
+const top = section === 'top';
+const cards = all.filter((p) => !p.small);
+const shown = cards.filter((p) => !p.more);
+const hidden = cards.filter((p) => p.more);
+const small = all.filter((p) => p.small).map((p) => ({ label: p.title, href: p.href }));
+const count = hidden.length + small.length;
+---
+
+{all.length > 0 && (
+  <Section id={id} title={title} gap={gap}>
+    {/* Expand only leaves its button out when the "rest" slot is not passed at all, so the choice is made here. */}
+    {count > 0 ? (
+      <Expand more={`Show ${count} more`} pill>
+        <ProjectGrid projects={shown} top={top} />
+        <div slot="rest" class="projects-more">
+          <ProjectGrid projects={hidden} top={top} />
+          <ActionLinks label="Smaller ones:" links={small} />
+        </div>
+      </Expand>
+    ) : (
+      <ProjectGrid projects={shown} top={top} />
+    )}
+  </Section>
+)}

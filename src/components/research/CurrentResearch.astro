@@ -1,0 +1,25 @@
+---
+// Research "Current research": a drawing, where the work happens, and the question.
+import Figure from '../Figure.astro';
+import Inline from '../Inline.astro';
+import Section from '../Section.astro';
+import { getOrdered } from '../../lib/ordered';
+import { clean, keep, visible } from '../../lib/placeholder';
+
+const research = keep(await getOrdered('research'), (r) => r.title);
+---
+
+{research.length > 0 && (
+  <Section id="current-research" title="Current research">
+    <div class="grid-2">
+      {research.map((r) => (
+        <article class="research-item">
+          {r.figure && <Figure name={r.figure} />}
+          <h3 class="item-title">{clean(r.title)}</h3>
+          {visible(r.meta) && <p class="small"><Inline text={r.meta} /></p>}
+          {visible(r.text) && <p><Inline text={r.text} /></p>}
+        </article>
+      ))}
+    </div>
+  </Section>
+)}
