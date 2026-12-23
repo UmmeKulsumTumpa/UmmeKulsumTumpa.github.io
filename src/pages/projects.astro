@@ -1,11 +1,16 @@
 ---
+// Top projects with a drawing, then the other AI and software projects. All from src/content/projects.yaml.
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import ProjectSection from '../components/projects/ProjectSection.astro';
 // Page lead: shown under the title and used as the meta description.
 const lead = 'AI systems and web apps I have built, alone and in teams.';
 ---
 <Base title="Projects" description={lead} active="projects">
   <main>
     <PageHead title="Projects">{lead}</PageHead>
+    <ProjectSection id="h-top" title="Top projects" section="top" gap="first" />
+    <ProjectSection id="h-ai" title="More AI and machine learning" section="ai" />
+    <ProjectSection id="h-se" title="Software engineering" section="software" />
   </main>
 </Base>

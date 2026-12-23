@@ -1,1 +1,7 @@
-/* projects: written with its page (Phase 9, #129 to #132). */
+/* Projects page: the cards behind "Show N more" continue the grid above them (same row gap). */
+.projects-more > .grid-3 { margin-top: 30px; }
+.projects-more > .action-links { margin-top: 14px; }
+
+@media (max-width: 760px) {
+  .projects-more > .grid-3 { margin-top: 20px; }
+}

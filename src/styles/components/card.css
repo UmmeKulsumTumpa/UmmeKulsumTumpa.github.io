@@ -1,1 +1,28 @@
-/* card: written with its page (Phase 9, #129 to #132). */
+/* Project card (src/components/projects/ProjectCard.astro). Cards in a row share one height, and the last
+   line of each (chips and links) sits at the bottom. */
+.card {
+  display: flex; flex-direction: column; padding: 14px 16px 8px; border: 1px solid var(--border); border-radius: 14px;
+  background: var(--glass); transition: border-color 0.15s, transform 0.18s;
+}
+.card-top { border-color: color-mix(in srgb, var(--accent) 42%, transparent); }
+.card > :last-child { padding-bottom: 6px; }
+.card-top .item-title { margin-top: 12px; } /* under the drawing */
+.card .small { margin-top: 4px; }
+.card .action-links { margin-top: 4px; }
+.card:not(.card-top) > .action-links { margin-top: auto; padding-top: 4px; }
+
+@media (hover: hover) {
+  .card:hover { border-color: var(--accent); transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: border-color 0.15s; }
+  .card:hover { transform: none; }
+}
+
+/* Chips: what a project is about (strong) and what it is built with. */
+.card-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 0; padding: 14px 0 0; list-style: none; }
+.chip {
+  display: inline-block; padding: 2px 9px; border-radius: 99px; background: var(--field); color: var(--muted);
+  font-family: var(--sans); font-size: 13.5px; line-height: 20px; white-space: nowrap;
+}
+.chip-strong { background: color-mix(in srgb, var(--text) 11%, transparent); color: var(--text); font-weight: 500; }
