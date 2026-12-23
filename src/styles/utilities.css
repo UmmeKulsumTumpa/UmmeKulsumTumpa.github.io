@@ -15,6 +15,7 @@
 :where(div, .badge) + .item-title { margin-top: 12px; }
 :where(.item-title) + p { margin-top: 4px; }
 .group-title { margin-top: 28px; font-size: 15.5px; line-height: 22px; font-weight: 600; color: var(--muted); }
+.item-title, .badge-title { overflow-wrap: anywhere; } /* a word longer than the line breaks instead of leaving the card */
 .lead { font-size: 17.5px; line-height: 25px; font-weight: 500; color: var(--text); }
 .small { margin-top: 3px; font-family: var(--sans); font-size: 14px; line-height: 20px; color: var(--muted); }
 .small + p { margin-top: 7px; }
