@@ -20,7 +20,7 @@ const { title, description = site.description, active, noindex = false, ogType =
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
 // Not on noindex pages: the 404 page has no real URL of its own to point at.
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// Shared social preview card (public/og.png, 1200×630): name + role in the site's look.
+// Shared social preview card (public/og.png, 1200×630): name, tagline and portrait in the site's look.
 const ogImage = new URL('/og.png', Astro.site);
 ---
 
