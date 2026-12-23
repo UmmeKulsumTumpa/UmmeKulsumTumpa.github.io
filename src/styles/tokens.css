@@ -7,7 +7,6 @@
 :root {
   --bg: #0b0c0f;
   --panel: #14161c; /* pop-ups and the paper shapes inside figures */
-  --surface: #121418;
   --text: #ececef;
   --body: #c9cbd3; /* running text: a step softer than --text, so bold stands out */
   --muted: #b1b4be;
@@ -20,7 +19,6 @@
   --field: rgba(255, 255, 255, 0.07); /* badges, chips, avatars, code */
   --ring-past: #7f879b; /* timeline dot of a finished step */
   --scrollbar: #767a8c;
-  --dot: rgba(255, 255, 255, 0.09);
 
   --fig-accent: #b9a6ff;
   --fig-solid: #6a55cc; /* filled labels that carry white text */
@@ -63,7 +61,6 @@
 :root[data-theme='light'] {
   --bg: #f7f7f8;
   --panel: #ffffff;
-  --surface: #eeeef1;
   --text: #131418;
   --body: #393b44;
   --muted: #4b4d56;
@@ -76,7 +73,6 @@
   --field: rgba(40, 30, 90, 0.07);
   --ring-past: #7a8397;
   --scrollbar: #7d8090;
-  --dot: rgba(0, 0, 0, 0.1);
 
   --fig-accent: #5b41c4;
   --fig-solid: #5b41c4;
