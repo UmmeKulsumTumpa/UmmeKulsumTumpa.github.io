@@ -1,0 +1,39 @@
+---
+// Steps of Experience and Education: dates on the left, a dot on the line, then the role or degree.
+// The order is the order of the YAML file (newest first).
+import type { CollectionEntry } from 'astro:content';
+import ActionLinks from './ActionLinks.astro';
+import Icon from './Icon.astro';
+import Inline from './Inline.astro';
+import Points from './Points.astro';
+import { clean, keep, visible } from '../lib/placeholder';
+
+interface Props { steps: CollectionEntry<'experience' | 'education'>['data'][] }
+const steps = keep(Astro.props.steps, (s) => s.title);
+---
+
+<ol class="timeline">
+  {steps.map(({ years, when, current, title, org, summary, points, links, certificate }) => (
+    <li class:list={['timeline-step', current && 'timeline-step-current']}>
+      <div class="timeline-when">
+        <b class="timeline-years">{clean(years)}</b>
+        {when.map((line, i) => <>{i > 0 && <>{' '}<br /></>}{clean(line)}</>)}
+      </div>
+      <div>
+        <h3 class="item-title">{clean(title)}</h3>
+        <p class="org">
+          <Icon name={org.icon} size={17} stroke={1.8} />
+          <span><b>{org.url ? <a href={org.url}>{org.name}</a> : org.name}</b>{visible(org.place) && <span class="org-place">{clean(org.place)}</span>}</span>
+        </p>
+        {(visible(summary) || certificate) && (
+          <p>
+            {summary && visible(summary) && <Inline text={summary} />}
+            {certificate && <>{' '}<button type="button" class="text-button" popovertarget={certificate}>See the certificate</button></>}
+          </p>
+        )}
+        <Points items={points} />
+        <ActionLinks links={links} />
+      </div>
+    </li>
+  ))}
+</ol>

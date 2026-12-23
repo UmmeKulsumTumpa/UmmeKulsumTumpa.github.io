@@ -1,1 +1,41 @@
-/* timeline: written with its page (Phase 9, #129 to #132). */
+/* Steps of Experience and Education (src/components/Timeline.astro). The date, the dot and the title share one line:
+   the years and the title have the same line height. */
+.timeline { margin: 22px 0 0; padding: 0; list-style: none; }
+.timeline-step {
+  --axis: 204px; /* middle of the line and the dots */
+  position: relative; display: grid; grid-template-columns: 172px minmax(0, 1fr); column-gap: 64px; padding-bottom: 30px;
+}
+.timeline-step:last-child { padding-bottom: 0; }
+
+/* The line runs from the first dot to the last one. */
+.timeline-step::before { content: ''; position: absolute; left: calc(var(--axis) - 1px); top: 0; bottom: 0; width: 2px; background: var(--border); }
+.timeline-step:first-child::before { top: 14px; }
+.timeline-step:last-child::before { bottom: auto; height: 12px; }
+.timeline-step:only-child::before { display: none; }
+.timeline-step::after {
+  content: ''; position: absolute; left: calc(var(--axis) - 7px); top: 5px; width: 14px; height: 14px;
+  border: 2.5px solid var(--ring-past); border-radius: 50%; background: var(--bg);
+}
+.timeline-step-current::after { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+
+.timeline-when { font-size: 14px; line-height: 20px; color: var(--muted); text-align: right; }
+.timeline-years { display: block; font-size: 16px; line-height: 23px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
+.timeline-step-current .timeline-years { color: var(--accent); }
+
+.timeline-step .item-title { font-size: 17px; }
+.timeline-step .action-links { margin-top: 2px; }
+
+/* Organisation line: icon, name, "· place". */
+.org { display: flex; align-items: flex-start; gap: 8px; margin-top: 4px; font-family: var(--sans); font-size: 14.5px; line-height: 21px; color: var(--muted); }
+.org svg { flex: none; margin-top: 1px; }
+.org b { font-weight: 500; }
+.org-place::before { content: '·'; margin: 0 7px; }
+.org + p { margin-top: 8px; }
+
+/* Phones: the line moves to the left edge, and the date sits above the title on one line. */
+@media (max-width: 760px) {
+  .timeline-step { --axis: 7px; grid-template-columns: minmax(0, 1fr); row-gap: 1px; padding-left: 30px; }
+  .timeline-when { text-align: left; }
+  .timeline-when br { display: none; }
+  .timeline-years { display: inline; margin-right: 8px; }
+}
