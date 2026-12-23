@@ -1,81 +1,97 @@
 /* =========================================================================
    Design tokens. Change colours, fonts and spacing here only.
-   Dark is the default; [data-theme="light"] overrides.
+   :root holds the dark values; [data-theme="light"] overrides them.
+   Colour rule (SPEC §3.1): bold = important · accent + underline = a link inside a sentence ·
+   accent alone = happening now, the "First author" tag and figures · everything else is neutral.
    ========================================================================= */
 :root {
   --bg: #0b0c0f;
+  --panel: #14161c; /* pop-ups and the paper shapes inside figures */
   --surface: #121418;
-  --border: #22252c;
-  --pill-border: #3c3f48; /* inactive pills and status chips: reads over the background grain (#86) */
   --text: #ececef;
-  --muted: #a3a6b0;
+  --body: #c9cbd3; /* running text: a step softer than --text, so bold stands out */
+  --muted: #b1b4be;
   --faint: #9597a0;
+  --border: rgba(255, 255, 255, 0.13);
+  --pill-border: #3c3f48;
   --accent: #b9a6ff;
-  --ring: rgba(185, 166, 255, 0.18);
+  --accent-soft: #cdbfff; /* accent text on an accent tint */
+  --glass: rgba(255, 255, 255, 0.035); /* cards and figure frames */
+  --field: rgba(255, 255, 255, 0.07); /* badges, chips, avatars, code */
+  --ring-past: #7f879b; /* timeline dot of a finished step */
+  --scrollbar: #767a8c;
   --dot: rgba(255, 255, 255, 0.09);
-  --stroke: rgba(255, 255, 255, 0.1);
-  --tok-a: #121418;
-  --tok-b: #171a1f;
-  --glow-opacity: 0.22;
+
+  --fig-accent: #b9a6ff;
+  --fig-solid: #6a55cc; /* filled labels that carry white text */
+  --fig-on-solid: #ffffff;
+  --fig-tint: #2c2747;
+  --fig-line: #5a5d6c;
+  --fig-fill: #343746;
+  --fig-strong: #7e8294;
+
   --dock-bg: rgba(22, 24, 30, 0.72);
   --dock-border: rgba(255, 255, 255, 0.1);
   --dock-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
   --dock-icon: #d9dae0;
   --dock-active: rgba(255, 255, 255, 0.08);
   --dock-tip-bg: #1a1c22;
-  --cover-1: #16181d; /* reading book covers, cycled (Reading.dc.html) */
+
+  --scrim: rgba(10, 8, 22, 0.62); /* behind the certificate pop-up */
+  --popup-shadow: 0 30px 90px rgba(0, 0, 0, 0.4);
+  --paper: #ffffff; /* certificates are white in both themes */
+
+  --cover-1: #16181d; /* reading book covers, cycled */
   --cover-2: #1b1e24;
   --cover-3: #121418;
   --cover-4: #1f2228;
   --cover-edge-1: #0e0f13; /* cover spine edge, alternating */
   --cover-edge-2: #101216;
 
-  /* Self-hosted by Astro's Fonts API (astro.config.mjs); each variable is the family plus the same fallbacks:
-     Instrument Serif, Georgia, serif · IBM Plex Sans, system-ui, sans-serif · IBM Plex Mono, ui-monospace, monospace. */
-  --serif: var(--font-instrument-serif);
-  --sans: var(--font-plex-sans);
-  --mono: var(--font-plex-mono);
+  /* Self-hosted by Astro's Fonts API (astro.config.mjs); each variable is the family plus its fallbacks. */
+  --sans: var(--font-anek-latin); /* headings, labels, interface */
+  --serif: var(--font-source-serif); /* running text */
 
-  --container: 1280px;
-  --gutter: 32px;
-  /* Spacing scale (4 … 128px) and the gap between page sections (64px on phones, below). */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-  --space-9: 96px;
-  --space-10: 128px;
-  --section-gap: var(--space-9);
-  --radius: 16px;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --container: 948px;
+  --gutter: clamp(20px, 4vw, 24px);
+  --section-gap-first: 30px; /* first section under a page head */
+  --section-gap: 44px;
+  --section-gap-lg: 48px;
   color-scheme: dark;
 }
 
 :root[data-theme='light'] {
   --bg: #f7f7f8;
+  --panel: #ffffff;
   --surface: #eeeef1;
-  --border: #dedee3;
-  --pill-border: #c3c3cb;
   --text: #131418;
+  --body: #393b44;
   --muted: #4b4d56;
   --faint: #5d5f69;
+  --border: rgba(20, 20, 40, 0.15);
+  --pill-border: #c3c3cb;
   --accent: #5b32d6;
-  --ring: rgba(91, 50, 214, 0.14);
+  --accent-soft: #5b32d6;
+  --glass: rgba(255, 255, 255, 0.55);
+  --field: rgba(40, 30, 90, 0.07);
+  --ring-past: #7a8397;
+  --scrollbar: #7d8090;
   --dot: rgba(0, 0, 0, 0.1);
-  --stroke: rgba(0, 0, 0, 0.1);
-  --tok-a: #eeeef1;
-  --tok-b: #e6e6ea;
-  --glow-opacity: 0.13;
+
+  --fig-accent: #5b41c4;
+  --fig-solid: #5b41c4;
+  --fig-tint: #ddd6f6;
+  --fig-line: #c4c5d2;
+  --fig-fill: #deddea;
+  --fig-strong: #8e90a2;
+
   --dock-bg: rgba(255, 255, 255, 0.74);
   --dock-border: rgba(0, 0, 0, 0.09);
   --dock-shadow: 0 10px 40px rgba(20, 20, 30, 0.12);
   --dock-icon: #2a2c33;
   --dock-active: rgba(0, 0, 0, 0.06);
   --dock-tip-bg: #ffffff;
+
   --cover-1: #ececf0;
   --cover-2: #e4e4e9;
   --cover-3: #f1f1f4;
@@ -83,8 +99,4 @@
   --cover-edge-1: #d6d6dc;
   --cover-edge-2: #cfcfd6;
   color-scheme: light;
-}
-
-@media (max-width: 640px) {
-  :root { --section-gap: var(--space-8); }
 }

@@ -26,7 +26,7 @@ export default function ThemeToggle() {
   };
 
   return (
-    <button type="button" className="dock-item tap-target" onClick={toggle}>
+    <button type="button" className="dock-item" onClick={toggle}>
       <span className="visually-hidden dock-theme-dark">Switch to light theme</span>
       <span className="visually-hidden dock-theme-light">Switch to dark theme</span>
       <Icon d={SUN} className="dock-theme-dark" />

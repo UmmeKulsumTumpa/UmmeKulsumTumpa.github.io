@@ -1,38 +1,41 @@
-.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
-.serif { font-family: var(--serif); font-weight: 400; }
-.mono { font-family: var(--mono); }
-.muted { color: var(--muted); }
-.faint { color: var(--faint); }
-.accent { color: var(--accent); }
-.label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--faint); }
-.label-sm { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--faint); }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.chip { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
-.card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-.btn {
-  display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px;
-  border: 1px solid var(--text); border-radius: 14px; font-family: var(--mono); font-size: 15px; color: var(--text);
+/* Layout */
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+.section { padding-top: var(--section-gap); }
+.section-first { padding-top: var(--section-gap-first); }
+.section-lg { padding-top: var(--section-gap-lg); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 40px; margin-top: 18px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 36px; margin-top: 18px; }
+
+/* Type */
+.page-title { font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em; }
+.section-title { padding-bottom: 7px; border-bottom: 1px solid var(--border); font-size: 18.5px; line-height: 25px; font-weight: 600; letter-spacing: -0.01em; }
+.item-title { font-size: 16px; line-height: 23px; font-weight: 600; text-wrap: pretty; }
+.group-title { margin-top: 28px; font-size: 15.5px; line-height: 22px; font-weight: 600; color: var(--muted); }
+.lead { font-size: 17.5px; line-height: 25px; font-weight: 500; color: var(--text); }
+.small { margin-top: 3px; font-family: var(--sans); font-size: 14px; line-height: 20px; color: var(--muted); }
+.small + p { margin-top: 7px; }
+.nowrap { white-space: nowrap; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .grid-3 { gap: 20px; }
+  .page-title { font-size: 26px; line-height: 31px; }
+  .lead { font-size: 18.5px; line-height: 27px; }
 }
-.btn:hover { text-decoration: none; background: var(--surface); }
-/* Links told apart from the text around them by colour only (WCAG 1.4.1, #86): a thin, quiet underline at
-   rest (offset and thickness as the hover underline in base.css); hover brings it to full strength. */
-.link-underline {
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-}
-.link-underline:hover { text-decoration-color: currentColor; }
-.pill-btn {
-  min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--pill-border);
-  background: transparent; color: var(--muted); font-family: var(--mono); font-size: 13px; cursor: pointer;
-}
-.pill-btn[aria-pressed='true'], .pill-btn[aria-selected='true'] { background: var(--text); border-color: var(--text); color: var(--bg); }
 
 /* 44px touch targets on phones (SPEC §6) without changing what is drawn: an invisible pseudo-element,
    centred on the control, grows its hit area to at least 44×44 (it never shrinks a larger one).
-   Keep neighbouring controls ≥ 44px apart centre to centre so the enlarged areas don't overlap.
-   Only for links that stay on one line: on an inline link that wraps, the box spans the whole wrapped
-   block (first line's start to last line's end), so the hit area would cover text that isn't the link. */
+   Only for controls on one line whose neighbours are at least 44px away, centre to centre. */
 @media (max-width: 640px) {
   .tap-target { position: relative; }
   .tap-target::after { content: ''; position: absolute; inset: min(0px, calc(50% - 22px)); }
 }
+
+/* ---------- used by Writing, Reading and article pages ---------- */
+.label { font-size: 14px; line-height: 20px; color: var(--muted); }
+.pill-btn {
+  min-height: 38px; padding: 0 14px; border: 1px solid var(--pill-border); border-radius: 999px;
+  background: transparent; color: var(--muted); font-family: var(--sans); font-size: 14px; cursor: pointer;
+}
+.pill-btn[aria-pressed='true'], .pill-btn[aria-selected='true'] { background: var(--text); border-color: var(--text); color: var(--bg); }

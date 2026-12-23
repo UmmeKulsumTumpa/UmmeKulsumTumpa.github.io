@@ -41,7 +41,7 @@ export default function WritingFilter({ posts, tags, heading }: Props) {
       <ul className="wr-rows" role="list">
         {shown.map((p, i) => (
           <li key={p.id}>
-            <a className={['wr-row', STAGGER[Math.min(i, STAGGER.length - 1)]].filter(Boolean).join(' ')} data-anim={i % 2 ? 'from-right' : 'from-left'} href={p.href}>
+            <a className={['wr-row', STAGGER[Math.min(i, STAGGER.length - 1)]].filter(Boolean).join(' ')} href={p.href}>
               <span className="wr-row-date">{p.date}</span>
               <span className="wr-row-body">
                 <span className="wr-row-title">{p.title}</span>

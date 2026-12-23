@@ -1,35 +1,13 @@
-# Home "milestones": short dated lines, newest first (the order of this file is the order on the page).
-# `id` is any unique slug; date is shown as written; href (optional) links the line to a page.
-# The first six show; older ones sit behind "Show N earlier" (News.astro).
-- id: msc-start
-  date: Jul 2026
-  text: Started the M.Sc. in Software Engineering (thesis) at IIT, University of Dhaka.
-  href: /education/
-- id: cefalo-ase
-  date: Feb 2026
-  text: Joined Cefalo Bangladesh full-time as Associate Software Engineer I.
-  href: /experience/
-- id: bsc-complete
-  date: Feb 2026
-  text: Completed the B.Sc. in Software Engineering at IIT, University of Dhaka.
-  href: /education/
-- id: bigdata-2025
-  date: "2025"
-  text: "My capstone project, Voices of Care, became a first-author paper at IEEE BigData 2025."
-  href: /research/
-- id: cefalo-part-time
-  date: Sep 2025
-  text: Stayed at Cefalo part-time as a Software Engineering Trainee, alongside the B.Sc.
-  href: /experience/
-- id: cefalo-trainee
-  date: Mar 2025
-  text: Joined Cefalo Bangladesh as a Software Engineer Trainee (six-month academic internship).
-  href: /experience/
-- id: fellowship-ai
-  date: Dec 2024
-  text: Completed the Data Science Fellowship at Fellowship.AI.
-  href: /education/
-- id: barta
-  date: Nov 2023
-  text: Joined BARTA Research Lab as a researcher.
-  href: /research/
+# Home "News", newest first. The first six show; older ones open under "Earlier news".
+# Text may use **bold**, [link](/research/) and {keep together} (src/lib/inline.ts).
+- { id: workbench-bangla, date: Oct 2026, text: "The code for our Bangla agent study, [WorkBench-bangla](https://github.com/UmmeKulsumTumpa/WorkBench-bangla), is on GitHub." }
+- { id: secureflag, date: Jul 2026, text: "Earned the **SecureFlag** secure coding certificate in JavaScript." }
+- { id: msc-start, date: Jul 2026, text: "Started my **M.Sc. thesis** on adaptive inference with Dr. Ahmedul Kabir." }
+- { id: cefalo-full-time, date: Feb 2026, text: "Joined **Cefalo Bangladesh** full-time as Associate Software Engineer I." }
+- { id: bsc-complete, date: Feb 2026, text: "Finished my B.Sc. with **CGPA 3.92 / 4.00**." }
+- { id: bigdata-presented, date: Dec 2025, text: "[Voices of Care](/research/) was presented at **IEEE BigData 2025**." }
+- { id: bigdata-accepted, date: Nov 2025, text: "Voices of Care was accepted." }
+- { id: cefalo-part-time, date: Sep 2025, text: "Stayed at Cefalo part-time, alongside the B.Sc." }
+- { id: cefalo-internship, date: Mar 2025, text: "Started a six-month internship at Cefalo Bangladesh." }
+- { id: fellowship-ai, date: Dec 2024, text: "Completed the Data Science Fellowship at Fellowship.AI." }
+- { id: barta, date: Nov 2023, text: "Joined BARTA Research Lab as a researcher." }

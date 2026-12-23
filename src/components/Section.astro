@@ -1,0 +1,17 @@
+---
+// One titled section of a page. `gap` is the space above it: "first" under a page head, "lg" on list-heavy pages.
+interface Props {
+  id: string; // id of the heading; the section is labelled by it
+  title: string;
+  gap?: 'first' | 'md' | 'lg';
+  /** false when the section sits inside a layout that already sets the page width (News and Honours on Home). */
+  container?: boolean;
+}
+const { id, title, gap = 'md', container = true } = Astro.props;
+const gapClass = { first: 'section-first', md: 'section', lg: 'section-lg' }[gap];
+---
+
+<section class={container ? `container ${gapClass}` : undefined} aria-labelledby={id}>
+  <h2 id={id} class="section-title">{title}</h2>
+  <slot />
+</section>

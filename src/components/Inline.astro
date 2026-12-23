@@ -1,0 +1,15 @@
+---
+// Renders one string of content with its small markup (src/lib/inline.ts): **bold**, [link](url), {keep together}.
+import { parseInline } from '../lib/inline';
+import { clean } from '../lib/placeholder';
+
+interface Props { text: string }
+const parts = parseInline(clean(Astro.props.text));
+---
+
+{parts.map((p) => {
+  if (p.kind === 'strong') return <strong>{p.text}</strong>;
+  if (p.kind === 'link') return <a href={p.href}>{p.text}</a>;
+  if (p.kind === 'nowrap') return <span class="nowrap">{p.text}</span>;
+  return p.text;
+})}
