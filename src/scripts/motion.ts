@@ -15,8 +15,10 @@ for (const button of document.querySelectorAll<HTMLElement>('.expand-button')) {
     // Two frames: the list has been shown or hidden, and laid out, by then.
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
-        if (closing) window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' });
-        else makeScrollable(button);
+        if (!closing) return makeScrollable(button);
+        window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' });
+        // Closed with the keyboard, the button may have been below the window already.
+        if (button.getBoundingClientRect().top > innerHeight) button.scrollIntoView({ block: 'nearest', behavior: 'instant' });
       }),
     );
   });

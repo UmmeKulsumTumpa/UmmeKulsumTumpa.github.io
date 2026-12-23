@@ -55,4 +55,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .dock-item { transition: none; }
+  .dock-wrap .dock .dock-item { transform: none; } /* no jump on hover or focus either */
 }
