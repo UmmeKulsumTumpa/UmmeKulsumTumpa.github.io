@@ -1,1 +1,10 @@
-/* education: written with its page (Phase 9, #129 to #132). */
+/* Education: "Honours and activities" (src/components/education/). The timeline is components/timeline.css. */
+.honours-pair .group-title { margin-top: 0; }
+.honour-group .badge-list { margin-top: 14px; gap: 16px; }
+.honour-group-columns .badge-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; }
+.honour-group .badge-text > span > a { white-space: nowrap; } /* "Live demo" stays on one line with its arrow */
+.honour-group .badge-text strong { font-weight: 650; } /* these lines are in the sans font, which has this weight; the serif stops at 600 */
+
+@media (max-width: 760px) {
+  .honour-group-columns .badge-list { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,15 @@
+---
+// "Skills and tools": one row per area, the strongest part in bold (src/content/skills.yaml).
+import Inline from '../Inline.astro';
+import Section from '../Section.astro';
+import { getOrdered } from '../../lib/ordered';
+import { keep } from '../../lib/placeholder';
+
+const skills = keep(await getOrdered('skills'), (s) => s.text);
+---
+
+<Section id="skills" title="Skills and tools" gap="lg">
+  <dl class="skills">
+    {skills.map((s) => <div><dt>{s.area}</dt><dd><Inline text={s.text} /></dd></div>)}
+  </dl>
+</Section>
