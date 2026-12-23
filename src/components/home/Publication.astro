@@ -11,7 +11,7 @@ import { clean, cleanList, keep, visible } from '../../lib/placeholder';
 const [paper] = keep(await getOrdered('publications'), (p) => p.title);
 const authors = cleanList(paper?.authors ?? []);
 // What Research adds to this paper; without either there is nothing more to see there.
-const more = [paper?.figure && 'Method', paper?.bibtex && 'BibTeX'].filter(Boolean).join(' and ');
+const more = [paper?.figure && 'Method', visible(paper?.bibtex) && 'BibTeX'].filter(Boolean).join(' and ');
 ---
 
 {paper && (

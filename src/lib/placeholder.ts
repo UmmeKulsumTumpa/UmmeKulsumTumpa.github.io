@@ -14,6 +14,8 @@ const RUN = `${TOKEN}(?:(?:${SEPARATOR}| )${TOKEN})*`; // "[place], [year]" goes
 // With the bold or {keep together} marks around it, so none are left empty, and the separator on either side, if any.
 const IN_TEXT = new RegExp(String.raw`(${SEPARATOR})?(?:\*\*${RUN}\*\*|\{${RUN}\}|${RUN})(${SEPARATOR})?`, 'g');
 const LINK_TO_COME = /\[([^[\]\n]+)\]\(\[[^[\]\n]+\]\)/g; // "[Code]([url])": the words stay, without a link
+// "[[title]](https://x.org)" or "[[title]]([url])": no words for the link yet, so only the placeholder is left to hide.
+const LINK_WITHOUT_WORDS = /\[(\[[^[\]\n]+\])\]\((?:\[[^[\]\n]+\]|(?:[^()\s]|\([^()\s]*\))+)\)/g;
 
 /**
  * Dev: unchanged. Production: drops every [ ... ] token plus one adjacent separator, then tidies spaces.
@@ -23,6 +25,7 @@ const LINK_TO_COME = /\[([^[\]\n]+)\]\(\[[^[\]\n]+\]\)/g; // "[Code]([url])": th
 export function clean(s: string): string {
   if (SHOW_PLACEHOLDERS) return s;
   let out = s
+    .replace(LINK_WITHOUT_WORDS, '$1')
     .replace(LINK_TO_COME, '$1')
     // Separators on both sides: keep one so the neighbours stay apart ("a · [x] · b" → "a · b").
     .replace(IN_TEXT, (_m, before?: string, after?: string) => (before && after ? after : ''))

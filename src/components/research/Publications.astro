@@ -27,7 +27,7 @@ const together = (author: string) => author.replaceAll(' ', '\u00a0');
         {visible(p.text) && <p><Inline text={p.text} /></p>}
         {p.figure && <Figure name={p.figure} />}
         <ActionLinks links={[...p.links, scholar]} />
-        {p.bibtex && (
+        {visible(p.bibtex) && (
           <details>
             <summary class="expand-button">BibTeX</summary>
             <pre class="publication-bibtex">{p.bibtex.trimEnd().split('\n').map((line) => <span>{line}</span>)}</pre>
