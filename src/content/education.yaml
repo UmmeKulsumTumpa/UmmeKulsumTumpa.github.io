@@ -17,7 +17,7 @@
   when: [completed in February]
   title: B.Sc. in Software Engineering
   org: { name: Institute of Information Technology (IIT), url: "https://iit.du.ac.bd", icon: university, place: University of Dhaka }
-  summary: "**CGPA 3.92 / 4.00.** My capstone, Voices of Care, became a [first-author paper at IEEE BigData 2025](/research/)."
+  summary: "**CGPA 3.92 / 4.00.** My capstone had two parts: the analysis became a [first-author paper at IEEE BigData 2025](/research/), and I built a [caregiver support chatbot](/projects/) on its findings."
 
 - id: hsc
   years: "2020"
