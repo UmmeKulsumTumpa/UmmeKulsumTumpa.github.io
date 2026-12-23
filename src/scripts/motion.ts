@@ -5,6 +5,8 @@
  * - Closing a list removes everything above its button, so the button would jump up and out of sight.
  *   It stays where the reader clicked.
  * - An opened list that scrolls in its own box can be reached with the keyboard (Safari does not do that by itself).
+ *
+ * The certificate pop-up (components/Certificate.astro) needs no script either, except in older browsers: see the end.
  */
 for (const button of document.querySelectorAll<HTMLElement>('.expand-button')) {
   button.addEventListener('click', () => {
@@ -26,4 +28,12 @@ function makeScrollable(button: HTMLElement) {
   box.tabIndex = 0;
   box.setAttribute('role', 'region');
   box.setAttribute('aria-label', button.querySelector('.expand-more')?.textContent ?? '');
+}
+
+// No Popover API (Safari before 17, Firefox before 125): "See the certificate" goes to the image itself.
+if (!('popover' in HTMLElement.prototype)) {
+  for (const button of document.querySelectorAll('[popovertarget]')) {
+    const image = document.getElementById(button.getAttribute('popovertarget') ?? '')?.querySelector('img');
+    if (image) button.addEventListener('click', () => location.assign(image.src));
+  }
 }

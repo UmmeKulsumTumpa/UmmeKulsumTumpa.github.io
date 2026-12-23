@@ -6,6 +6,11 @@
 }
 /* Long lists scroll inside this height instead of making the page longer (News and Honours on Home). */
 .expand-rest-scroll { max-height: 340px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--scrollbar) transparent; }
+/* Without :has() (Safari before 15.4, Firefox before 121) the whole list shows, so there is nothing to open. */
+@supports not selector(:has(a)) {
+  .expand-toggle { display: none; }
+  .expand-rest-scroll { max-height: none; }
+}
 
 .expand-button {
   display: flex; align-items: center; gap: 9px; width: fit-content; margin-left: -9px; padding: 9px; list-style: none;
