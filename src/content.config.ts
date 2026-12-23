@@ -151,7 +151,7 @@ const publications = defineCollection({
     id: z.string(),
     title: z.string(),
     href: z.url(),
-    authors: z.array(z.string()), // "U. K. Tumpa" is set in bold
+    authors: z.array(z.string()), // the owner's name is set in bold (src/lib/authors.ts)
     venue: z.string(),
     note: z.string().optional(), // tag beside the venue on Research, e.g. "First author"
     home: z.string(), // the finding, on Home

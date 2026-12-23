@@ -5,9 +5,9 @@ import Figure from '../Figure.astro';
 import Inline from '../Inline.astro';
 import Section from '../Section.astro';
 import { site } from '../../data/site';
+import { isOwner } from '../../lib/authors';
 import { getOrdered } from '../../lib/ordered';
 
-const OWNER = 'U. K. Tumpa'; // as written in publications.yaml, set in bold
 const publications = await getOrdered('publications');
 const scholar = { label: 'Google Scholar', href: site.links.scholar };
 // Initials and surname stay on one line.
@@ -19,7 +19,7 @@ const together = (author: string) => author.replaceAll(' ', '\u00a0');
     <article class="publication" aria-labelledby={`publication-${p.id}`}>
       <h3 id={`publication-${p.id}`} class="item-title"><a href={p.href}>{p.title}</a></h3>
       <p class="small">
-        {p.authors.map((a, i) => <Fragment>{i > 0 && ', '}{a === OWNER ? <b>{together(a)}</b> : together(a)}</Fragment>)}<br />
+        {p.authors.map((a, i) => <Fragment>{i > 0 && ', '}{isOwner(a) ? <b>{together(a)}</b> : together(a)}</Fragment>)}<br />
         <i>{p.venue}</i>{p.note && <Fragment>{' '}<span class="publication-note">{p.note}</span></Fragment>}
       </p>
       <p><Inline text={p.text} /></p>

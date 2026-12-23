@@ -4,13 +4,10 @@ import ActionLinks from '../ActionLinks.astro';
 import Figure from '../Figure.astro';
 import Inline from '../Inline.astro';
 import Section from '../Section.astro';
-import { site } from '../../data/site';
+import { isOwner } from '../../lib/authors';
 import { getOrdered } from '../../lib/ordered';
 
 const [paper] = await getOrdered('publications');
-// Her name as papers print it ("U. K. Tumpa": initials, then the family name) is set in bold among the authors.
-const names = site.name.split(' ');
-const mine = [site.name, [...names.slice(0, -1).map((name) => `${name[0]}.`), names.at(-1)].join(' ')];
 ---
 
 {paper && (
@@ -20,7 +17,7 @@ const mine = [site.name, [...names.slice(0, -1).map((name) => `${name[0]}.`), na
       <div>
         <h3 class="item-title"><a href={paper.href}>{paper.title}</a></h3>
         <p class="small">
-          {paper.authors.map((author, i) => <Fragment>{i > 0 && ', '}{mine.includes(author) ? <strong>{author}</strong> : author}</Fragment>)}<br />
+          {paper.authors.map((author, i) => <Fragment>{i > 0 && ', '}{isOwner(author) ? <strong>{author}</strong> : author}</Fragment>)}<br />
           <i>{paper.venue}</i>
         </p>
         <p><Inline text={paper.home} /></p>

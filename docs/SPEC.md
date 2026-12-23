@@ -63,8 +63,8 @@ src/
     <page>/     parts used by one page only (research/, projects/, education/, …)
   islands/      *.tsx React components that need client JS; nothing else
   scripts/      motion.ts: browser behaviour; no DOM building
-  lib/          helpers: inline.ts (text markup), ordered.ts (YAML order), placeholder.ts, icons.ts, figures.ts,
-                posts.ts, reading.ts
+  lib/          helpers: inline.ts (text markup), ordered.ts (YAML order), placeholder.ts, authors.ts (the owner's
+                name in author lists), icons.ts, figures.ts, posts.ts, reading.ts
   styles/
     tokens.css         colours, fonts, widths, section gaps (only place colour values live)
     base.css           reset + element defaults, the link rule
