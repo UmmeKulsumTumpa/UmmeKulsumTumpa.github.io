@@ -4,6 +4,7 @@
 // In older browsers the button opens the image instead (motion.ts).
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
+import { clean, cleanList, visible } from '../lib/placeholder';
 
 interface Props { id: string }
 const { id } = Astro.props;
@@ -12,12 +13,13 @@ if (!entry) {
   throw new Error(`"certificate: ${id}" (experience, education or honours YAML) matches no id in src/content/certifications.yaml.`);
 }
 const { title, issuer, date, image, alt } = entry.data;
+const label = visible(title) ? `${clean(title)} certificate` : 'Certificate';
 ---
 
-<div class="certificate" id={id} popover="auto" role="dialog" aria-label={`${title} certificate`}>
-  <Image class="certificate-image" src={image} alt={alt} width={1400} format="webp" />
+<div class="certificate" id={id} popover="auto" role="dialog" aria-label={label}>
+  <Image class="certificate-image" src={image} alt={visible(alt) ? clean(alt) : label} width={1400} format="webp" />
   <div class="certificate-bar">
-    <span>{title}, {issuer}, {date}</span>
+    <span>{cleanList([title, issuer, date]).join(', ')}</span>
     <button type="button" class="text-button" popovertarget={id} popovertargetaction="hide">Close</button>
   </div>
 </div>

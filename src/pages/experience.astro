@@ -6,21 +6,28 @@ import Section from '../components/Section.astro';
 import Timeline from '../components/Timeline.astro';
 import Skills from '../components/experience/Skills.astro';
 import { getOrdered } from '../lib/ordered';
+import { keep } from '../lib/placeholder';
 
 // Page lead: shown under the title and used as the meta description.
 const lead = 'I do NLP research at BARTA Research Lab and work full-time as a software engineer.';
-const steps = await getOrdered('experience');
+const steps = keep(await getOrdered('experience'), (s) => s.title);
+const research = steps.filter((s) => s.section === 'research');
+const engineering = steps.filter((s) => s.section === 'engineering');
 const certificates = new Set(steps.flatMap((s) => s.certificate ?? []));
 ---
 <Base title="Experience" description={lead} active="experience">
   <main>
     <PageHead title="Experience">{lead}</PageHead>
-    <Section id="research" title="Research and AI" gap="first">
-      <Timeline steps={steps.filter((s) => s.section === 'research')} />
-    </Section>
-    <Section id="engineering" title="Software engineering" gap="lg">
-      <Timeline steps={steps.filter((s) => s.section === 'engineering')} />
-    </Section>
+    {research.length > 0 && (
+      <Section id="research" title="Research and AI" gap="first">
+        <Timeline steps={research} />
+      </Section>
+    )}
+    {engineering.length > 0 && (
+      <Section id="engineering" title="Software engineering" gap="lg">
+        <Timeline steps={engineering} />
+      </Section>
+    )}
     <Skills />
     {[...certificates].map((id) => <Certificate id={id} />)}
   </main>

@@ -6,10 +6,10 @@ import ActionLinks from './ActionLinks.astro';
 import Icon from './Icon.astro';
 import Inline from './Inline.astro';
 import Points from './Points.astro';
-import { clean, keep, visible } from '../lib/placeholder';
+import { clean, visible } from '../lib/placeholder';
 
 interface Props { steps: CollectionEntry<'experience' | 'education'>['data'][] }
-const steps = keep(Astro.props.steps, (s) => s.title);
+const { steps } = Astro.props; // the page leaves out the ones without a title
 ---
 
 <ol class="timeline">
@@ -21,10 +21,15 @@ const steps = keep(Astro.props.steps, (s) => s.title);
       </div>
       <div>
         <h3 class="item-title">{clean(title)}</h3>
-        <p class="org">
-          <Icon name={org.icon} size={17} stroke={1.8} />
-          <span><b>{org.url ? <a href={org.url}>{org.name}</a> : org.name}</b>{visible(org.place) && <span class="org-place">{clean(org.place)}</span>}</span>
-        </p>
+        {(visible(org.name) || visible(org.place)) && (
+          <p class="org">
+            <Icon name={org.icon} size={17} stroke={1.8} />
+            <span>
+              {visible(org.name) && <b>{org.url ? <a href={org.url}>{clean(org.name)}</a> : clean(org.name)}</b>}
+              {visible(org.place) && <span class={visible(org.name) ? 'org-place' : undefined}>{clean(org.place)}</span>}
+            </span>
+          </p>
+        )}
         {(visible(summary) || certificate) && (
           <p>
             {summary && visible(summary) && <Inline text={summary} />}
