@@ -5,24 +5,25 @@ import ActionLinks from '../ActionLinks.astro';
 import Figure from '../Figure.astro';
 import Inline from '../Inline.astro';
 import Points from '../Points.astro';
-import { visible } from '../../lib/placeholder';
+import { clean, cleanList, keepLinks, visible } from '../../lib/placeholder';
 
 interface Props { project: CollectionEntry<'projects'>['data']; top?: boolean }
 const { project: p, top = false } = Astro.props;
-const chips = [...p.tags.map((label) => ({ label, strong: true })), ...p.tools.map((label) => ({ label, strong: false }))];
+const links = keepLinks(p.links);
+const chips = [...cleanList(p.tags).map((label) => ({ label, strong: true })), ...cleanList(p.tools).map((label) => ({ label, strong: false }))];
 ---
 
 <article class:list={['card', top && 'card-top']}>
   {top && p.figure && <Figure name={p.figure} bare />}
   {/* Without links below, the arrow on the title is the only sign that the card leads somewhere. */}
-  <h3 class="item-title"><a class={p.links.length === 0 ? 'link-arrow' : undefined} href={p.href}>{p.title}</a></h3>
-  {visible(p.meta) && <p class="small"><Inline text={p.meta!} /></p>}
-  {visible(p.text) && <p><Inline text={p.text!} /></p>}
+  <h3 class="item-title"><a class={links.length === 0 ? 'link-arrow' : undefined} href={p.href}>{clean(p.title)}</a></h3>
+  {visible(p.meta) && <p class="small"><Inline text={p.meta} /></p>}
+  {visible(p.text) && <p><Inline text={p.text} /></p>}
   <Points items={p.points} />
   {chips.length > 0 && (
     <ul class="card-chips">
       {chips.map((c) => <li class:list={['chip', c.strong && 'chip-strong']}>{c.label}</li>)}
     </ul>
   )}
-  <ActionLinks links={p.links} icons />
+  <ActionLinks links={links} icons />
 </article>

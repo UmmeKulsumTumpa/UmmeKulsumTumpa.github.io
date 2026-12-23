@@ -24,7 +24,7 @@
   section: top
   title: MiniChess engine
   href: https://github.com/UmmeKulsumTumpa/MiniChess
-  meta: "2024, team of three"
+  meta: "2024, team project (3 members)"
   figure: chess
   home: "**I wrote the search:** iterative deepening, minimax and {alpha-beta} pruning."
   points:
@@ -40,7 +40,7 @@
   section: top
   title: Wumpus Quest
   href: https://github.com/UmmeKulsumTumpa/Wumpus-Quest
-  meta: "2024, team of three"
+  meta: "2024, team project (3 members)"
   figure: wumpus
   home: "An agent that **infers which cells are safe** from clues and plans its path through them."
   points:
@@ -66,7 +66,7 @@
   section: ai
   title: Banglish to Bangla script
   href: https://github.com/UmmeKulsumTumpa/KC_FEST_preli
-  meta: "2024, KUET CSE Fest, team of three"
+  meta: "KUET CSE Fest 2025, team project"
   text: "My part: **fine-tuning mBART-50** to transliterate romanised Bangla."
   links:
     - { label: Code, href: "https://github.com/UmmeKulsumTumpa/KC_FEST_preli" }
@@ -126,7 +126,7 @@
   section: software
   title: CodeSphere (SPL-2)
   href: https://github.com/UmmeKulsumTumpa/SPL_02
-  meta: "2024, team of two"
+  meta: "2024, team project (2 members)"
   text: "A **coding platform** with contests, a problem bank and discussions."
   links:
     - { label: Code, href: "https://github.com/UmmeKulsumTumpa/SPL_02" }

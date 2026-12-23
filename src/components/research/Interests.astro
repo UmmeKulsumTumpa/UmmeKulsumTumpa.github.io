@@ -4,18 +4,21 @@ import Icon from '../Icon.astro';
 import Inline from '../Inline.astro';
 import Section from '../Section.astro';
 import { getOrdered } from '../../lib/ordered';
+import { clean, keep, visible } from '../../lib/placeholder';
 
-const interests = await getOrdered('interests');
+const interests = keep(await getOrdered('interests'), (i) => i.title);
 ---
 
-<Section id="interests" title="Interests">
-  <div class="grid-3">
-    {interests.map((i) => (
-      <article class="interest">
-        <span class="badge"><Icon name={i.icon} /></span>
-        <h3 class="item-title">{i.title}</h3>
-        <p><Inline text={i.text} /></p>
-      </article>
-    ))}
-  </div>
-</Section>
+{interests.length > 0 && (
+  <Section id="interests" title="Interests">
+    <div class="grid-3">
+      {interests.map((i) => (
+        <article class="interest">
+          <span class="badge"><Icon name={i.icon} /></span>
+          <h3 class="item-title">{clean(i.title)}</h3>
+          {visible(i.text) && <p><Inline text={i.text} /></p>}
+        </article>
+      ))}
+    </div>
+  </Section>
+)}

@@ -36,8 +36,8 @@ a.rd-book:hover .rd-title { color: var(--accent); text-decoration: underline 1px
 .rd-cover-v4 { --rd-shade: var(--cover-4); --rd-edge: var(--cover-edge-2); --rd-rule-at: 0.45; }
 .rd-cover {
   --rd-pad-top: 18px; --rd-pad-bottom: 16px;
-  position: relative; aspect-ratio: 2 / 3; padding: var(--rd-pad-top) 16px var(--rd-pad-bottom) 22px; overflow: hidden;
-  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; aspect-ratio: 2 / 3; padding: var(--rd-pad-top) 16px var(--rd-pad-bottom) 22px; overflow-wrap: anywhere;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 8px; /* a cover grows when its text needs more than 2:3 */
   border: 1px solid var(--border); border-radius: 4px 10px 10px 4px; background: var(--rd-shade); box-shadow: inset 6px 0 0 var(--rd-edge);
   transition: border-color 0.15s;
 }

@@ -3,17 +3,21 @@
 import type { CollectionEntry } from 'astro:content';
 import Section from '../Section.astro';
 import HonourGroup from './HonourGroup.astro';
+import { keep } from '../../lib/placeholder';
 
 type Honour = CollectionEntry<'honours'>['data'];
 interface Props { honours: Honour[] }
-const inGroup = (group: Honour['group']) => Astro.props.honours.filter((h) => h.group === group);
+const honours = keep(Astro.props.honours, (h) => h.title);
+const inGroup = (group: Honour['group']) => honours.filter((h) => h.group === group);
 ---
 
-<Section id="honours" title="Honours and activities" gap="lg">
-  <div class="grid-2 honours-pair">
-    <HonourGroup title="Scholarships" honours={inGroup('scholarship')} />
-    <HonourGroup title="Awards" honours={inGroup('award')} />
-  </div>
-  <HonourGroup title="Certificates" honours={inGroup('certificate')} columns />
-  <HonourGroup title="Hackathons and problem solving" honours={inGroup('activity')} columns />
-</Section>
+{honours.length > 0 && (
+  <Section id="honours" title="Honours and activities" gap="lg">
+    <div class="grid-2 honours-pair">
+      <HonourGroup title="Scholarships" honours={inGroup('scholarship')} />
+      <HonourGroup title="Awards" honours={inGroup('award')} />
+    </div>
+    <HonourGroup title="Certificates" honours={inGroup('certificate')} columns />
+    <HonourGroup title="Hackathons and problem solving" honours={inGroup('activity')} columns />
+  </Section>
+)}

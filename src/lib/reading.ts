@@ -5,7 +5,7 @@ type Entry = CollectionEntry<'reading'>;
 const STATUS_ORDER: Record<Entry['data']['status'], number> = { reading: 0, finished: 1, queued: 2 };
 
 /**
- * Reading entries: reading first, then finished, then queued (as in Reading.dc.html), A–Z by file name
+ * Reading entries: reading first, then finished, then queued, A–Z by file name
  * within each. Drafts are left out of production builds and shown by `npm run dev`, as for posts.
  * Every page or component that reads the collection goes through here, so no draft can leak.
  */

@@ -15,9 +15,10 @@
   .back-to-top { transition: none; }
   .back-to-top:hover { transform: none; }
 }
-/* Hidden until the page has been scrolled a little. Browsers without scroll timelines always show it. */
+/* Hidden until the page has been scrolled a little, and on pages too short to scroll (no timeline runs there).
+   Browsers without scroll timelines always show it. */
 @supports (animation-timeline: scroll()) {
-  .back-to-top { animation: back-to-top-show linear both; animation-timeline: scroll(root); animation-range: 260px 420px; }
+  .back-to-top { opacity: 0; visibility: hidden; animation: back-to-top-show linear both; animation-timeline: scroll(root); animation-range: 260px 420px; }
   @keyframes back-to-top-show {
     from { opacity: 0; visibility: hidden; }
     to { opacity: 1; visibility: visible; }

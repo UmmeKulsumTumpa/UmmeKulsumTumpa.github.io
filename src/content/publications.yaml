@@ -4,7 +4,7 @@
   title: "Voices of Care: Actor-Centric LLM-Assisted Analysis of Alzheimer's and Dementia Discourse on Reddit"
   href: https://doi.org/10.1109/BigData66926.2025.11402577
   authors: [U. K. Tumpa, N. T. Hia, M. S. Fatemi, M. M. A. Joarder, S. Rayana]
-  venue: "IEEE International Conference on Big Data (BigData), 2025"
+  venue: "Workshop on Big Data & ML in Healthcare (BDML), IEEE International Conference on Big Data (BigData), 2025"
   note: First author
   home: "We sort posts by who is writing and find **20 motivation clusters**. **Seven of them were not reported in prior work.**"
   text: "Sorting posts by who is writing reveals **20 motivation clusters, 7 of them not reported in prior work**."

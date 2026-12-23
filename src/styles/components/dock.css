@@ -15,7 +15,7 @@
   color: var(--dock-icon); background: transparent; border: 0; padding: 0; cursor: pointer; text-decoration-line: none;
   transition: transform 0.18s cubic-bezier(0.2, 0.7, 0.3, 1.4); transform-origin: 50% 100%;
 }
-.dock-item:hover { color: var(--dock-icon); }
+.dock-item:hover { color: var(--text); }
 .dock-item:focus-visible { transform: translateY(-6px) scale(1.22); }
 /* Magnify and tooltips only where a pointer really hovers: on touch screens iOS spends the first tap on
    :hover, so a dock link needed two taps. Keyboard focus keeps the effect everywhere. */
@@ -55,4 +55,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .dock-item { transition: none; }
+  .dock-wrap .dock .dock-item { transform: none; } /* no jump on hover or focus either */
 }

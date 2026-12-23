@@ -4,9 +4,9 @@ import Figure from '../Figure.astro';
 import Inline from '../Inline.astro';
 import Section from '../Section.astro';
 import { getOrdered } from '../../lib/ordered';
-import { visible } from '../../lib/placeholder';
+import { clean, visible } from '../../lib/placeholder';
 
-const projects = (await getOrdered('projects')).flatMap((p) => (p.home && visible(p.home) ? [{ ...p, home: p.home }] : []));
+const projects = (await getOrdered('projects')).flatMap((p) => (visible(p.title) && visible(p.home) ? [{ ...p, home: p.home }] : []));
 ---
 
 {projects.length > 0 && (
@@ -15,7 +15,7 @@ const projects = (await getOrdered('projects')).flatMap((p) => (p.home && visibl
       {projects.map((project) => (
         <article>
           {project.figure && <Figure name={project.figure} />}
-          <h3 class="item-title"><a class="link-arrow" href={project.href}>{project.title}</a></h3>
+          <h3 class="item-title"><a class="link-arrow" href={project.href}>{clean(project.title)}</a></h3>
           <p><Inline text={project.home} /></p>
         </article>
       ))}

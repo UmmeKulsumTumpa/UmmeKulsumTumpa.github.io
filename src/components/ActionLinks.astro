@@ -1,16 +1,18 @@
 ---
 // Row of links under an item ("Paper · Code · Method"). `icons` puts the GitHub mark on GitHub links (project cards).
 import Icon from './Icon.astro';
+import { clean, keepLinks } from '../lib/placeholder';
 
 interface Props { links: { label: string; href: string }[]; label?: string; icons?: boolean }
-const { links, label, icons = false } = Astro.props;
+const { label, icons = false } = Astro.props;
+const links = keepLinks(Astro.props.links);
 ---
 
 {links.length > 0 && (
   <p class:list={['action-links', icons && 'action-links-icons']}>
     {label && <span class="action-links-label">{label}</span>}
     {links.map((l) => (
-      <a href={l.href}>{icons && l.href.startsWith('https://github.com/') && <Icon name="github" size={16} stroke={1.8} />}{l.label}</a>
+      <a href={l.href}>{icons && l.href.startsWith('https://github.com/') && <Icon name="github" size={16} stroke={1.8} />}{clean(l.label)}</a>
     ))}
   </p>
 )}

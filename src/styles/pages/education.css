@@ -2,7 +2,7 @@
 .honours-pair .group-title { margin-top: 0; }
 .honour-group .badge-list { margin-top: 14px; gap: 16px; }
 .honour-group-columns .badge-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; }
-.honour-group .badge-text > span > a { white-space: nowrap; } /* "Live demo" stays on one line with its arrow */
+.honour-group .badge-text > span > a { display: inline-block; } /* a short link ("Live demo") moves to the next line as a whole, a long one wraps */
 .honour-group .badge-text strong { font-weight: 650; } /* these lines are in the sans font, which has this weight; the serif stops at 600 */
 
 @media (max-width: 760px) {

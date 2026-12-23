@@ -43,6 +43,9 @@ const reading = defineCollection({
  * Astro stores entries sorted by id, which loses the order of a YAML list. Lists are newest first
  * by their position in the file (SPEC §4), so this wraps file() and records each entry's position
  * as `order`. Read in file order with `.sort((a, b) => a.data.order - b.data.order)`.
+ *
+ * file() only logs a repeated id, a missing id or a YAML mistake, and leaves the entry (or the whole file) out.
+ * A build stops there instead, so nothing disappears from the live site unnoticed. `npm run dev` keeps running.
  */
 function ordered(path: string): Loader {
   const inner = file(path);
@@ -50,9 +53,19 @@ function ordered(path: string): Loader {
     name: 'ordered-file-loader',
     load: (context) => {
       let position = 0;
+      const ids = new Set<string>();
+      const building = !context.watcher;
+      const stop = (message: string): never => {
+        throw new Error(message);
+      };
       return inner.load({
         ...context,
-        parseData: (props) => context.parseData({ ...props, data: { ...props.data, order: position++ } }),
+        logger: building ? Object.assign(Object.create(context.logger), { error: stop }) : context.logger,
+        parseData: (props) => {
+          if (building && ids.has(props.id)) stop(`${path}: two entries have the id "${props.id}". Give each entry its own id.`);
+          ids.add(props.id);
+          return context.parseData({ ...props, data: { ...props.data, order: position++ } });
+        },
       });
     },
   };
@@ -151,7 +164,7 @@ const publications = defineCollection({
     id: z.string(),
     title: z.string(),
     href: z.url(),
-    authors: z.array(z.string()), // "U. K. Tumpa" is set in bold
+    authors: z.array(z.string()), // the owner's name is set in bold (src/lib/authors.ts)
     venue: z.string(),
     note: z.string().optional(), // tag beside the venue on Research, e.g. "First author"
     home: z.string(), // the finding, on Home
@@ -170,7 +183,7 @@ const research = defineCollection({
   schema: z.object({
     id: z.string(),
     title: z.string(),
-    figure: z.enum(figureNames),
+    figure: z.enum(figureNames).optional(), // a new topic can start without a drawing
     homeMeta: z.string(),
     home: z.string(),
     meta: z.string(),

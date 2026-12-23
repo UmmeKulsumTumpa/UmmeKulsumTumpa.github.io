@@ -6,6 +6,11 @@
 }
 /* Long lists scroll inside this height instead of making the page longer (News and Honours on Home). */
 .expand-rest-scroll { max-height: 340px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--scrollbar) transparent; }
+/* Without :has() (Safari before 15.4, Firefox before 121) the whole list shows, so there is nothing to open. */
+@supports not selector(:has(a)) {
+  .expand-toggle { display: none; }
+  .expand-rest-scroll { max-height: none; }
+}
 
 .expand-button {
   display: flex; align-items: center; gap: 9px; width: fit-content; margin-left: -9px; padding: 9px; list-style: none;
@@ -31,6 +36,7 @@
 /* Fade the last line of the scroll box until its end is reached. */
 @supports (animation-timeline: scroll()) {
   .expand-rest-scroll { animation: expand-fade linear; animation-timeline: scroll(self); }
+  .expand-rest-scroll:focus-visible { animation: none; } /* the mask would hide the focus ring, which sits outside the box */
   @keyframes expand-fade {
     0%, 96% { -webkit-mask-image: linear-gradient(black calc(100% - 30px), transparent); mask-image: linear-gradient(black calc(100% - 30px), transparent); }
     100% { -webkit-mask-image: none; mask-image: none; }

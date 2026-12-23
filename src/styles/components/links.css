@@ -2,7 +2,7 @@
    A small arrow marks the ones with no other sign that they can be clicked. */
 .item-title a, .action-links a, .small a, .org a, .badge-text a { color: inherit; text-decoration-line: none; }
 .item-title a:hover, .action-links a:hover, .small a:hover, .org a:hover, .badge-text a:hover {
-  color: var(--accent); text-decoration-line: underline;
+  color: var(--accent); text-decoration-line: underline; text-decoration-thickness: auto;
 }
 
 /* Row of actions under an item: "Paper · Code · Method" (components/ActionLinks.astro). */

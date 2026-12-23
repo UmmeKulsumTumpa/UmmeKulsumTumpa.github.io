@@ -2,7 +2,7 @@
 // One titled group of "Honours and activities". `columns` lays its entries out in two columns.
 import type { CollectionEntry } from 'astro:content';
 import BadgeItem from '../BadgeItem.astro';
-import { keep } from '../../lib/placeholder';
+import { clean, cleanList, keep } from '../../lib/placeholder';
 
 interface Props { title: string; honours: CollectionEntry<'honours'>['data'][]; columns?: boolean }
 const { title, columns = false } = Astro.props;
@@ -14,7 +14,7 @@ const honours = keep(Astro.props.honours, (h) => h.title);
     <h3 class="group-title">{title}</h3>
     <ul class="badge-list">
       {honours.map((h) => (
-        <BadgeItem icon={h.icon} title={h.title} href={h.href} lines={h.lines}>
+        <BadgeItem icon={h.icon} title={clean(h.title)} href={h.href} lines={cleanList(h.lines)}>
           {h.certificate && <button type="button" class="text-button" popovertarget={h.certificate}>See the certificate</button>}
         </BadgeItem>
       ))}

@@ -1,0 +1,18 @@
+/* Printing and "Save as PDF". Imported last; the colours are in tokens.css. */
+@media print {
+  /* The fixed dock would cover text on every sheet; buttons do nothing on paper. The footer (year and icons) often lands alone on a last sheet. */
+  .bg, .dock-wrap, .back-to-top, .footer, .expand-toggle, details:not([open]), [popovertarget] { display: none; }
+  .certificate:popover-open { display: none; } /* left open, it would cover every sheet */
+
+  /* Block instead of flex: pages break between sections. Small backgrounds (bullets, dots, arrows, chips) are kept. */
+  body { display: block; min-height: 0; background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Lists print in full. */
+  .expand-rest { display: block; }
+  .expand-rest-scroll { max-height: none; overflow: visible; animation: none; }
+
+  .card .figure-svg { max-width: 320px; } /* paper gets the one-column layout, where these would fill half a sheet */
+
+  h1, h2, h3, .group-title { break-after: avoid; }
+  article, .figure, .timeline-step, .badge-item, .person, .skills > div, .home-news li { break-inside: avoid; }
+}

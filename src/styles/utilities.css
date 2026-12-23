@@ -10,7 +10,12 @@
 .page-title { font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em; }
 .section-title { padding-bottom: 7px; border-bottom: 1px solid var(--border); font-size: 18.5px; line-height: 25px; font-weight: 600; letter-spacing: -0.01em; }
 .item-title { font-size: 16px; line-height: 23px; font-weight: 600; text-wrap: pretty; }
+/* Space above a title that follows a drawing (a div) or an icon, and between a title and its text.
+   :where() adds no weight, so .small, .org and .action-links keep their own space under a title. */
+:where(div, .badge) + .item-title { margin-top: 12px; }
+:where(.item-title) + p { margin-top: 4px; }
 .group-title { margin-top: 28px; font-size: 15.5px; line-height: 22px; font-weight: 600; color: var(--muted); }
+.item-title, .badge-title { overflow-wrap: anywhere; } /* a word longer than the line breaks instead of leaving the card */
 .lead { font-size: 17.5px; line-height: 25px; font-weight: 500; color: var(--text); }
 .small { margin-top: 3px; font-family: var(--sans); font-size: 14px; line-height: 20px; color: var(--muted); }
 .small + p { margin-top: 7px; }
@@ -37,4 +42,4 @@
   min-height: 38px; padding: 0 14px; border: 1px solid var(--pill-border); border-radius: 999px;
   background: transparent; color: var(--muted); font-family: var(--sans); font-size: 14px; cursor: pointer;
 }
-.pill-btn[aria-pressed='true'], .pill-btn[aria-selected='true'] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.pill-btn[aria-pressed='true'] { background: var(--text); border-color: var(--text); color: var(--bg); }

@@ -6,19 +6,22 @@ import Section from '../components/Section.astro';
 import Timeline from '../components/Timeline.astro';
 import Honours from '../components/education/Honours.astro';
 import { getOrdered } from '../lib/ordered';
+import { keep } from '../lib/placeholder';
 
 // Page lead: shown under the title and used as the meta description.
 const lead = 'A thesis-based M.Sc. in progress and a B.Sc. in Software Engineering, both at IIT, University of Dhaka.';
-const degrees = await getOrdered('education');
+const degrees = keep(await getOrdered('education'), (d) => d.title);
 const honours = (await getOrdered('honours')).filter((h) => h.group); // entries without a group are for Home only
 const certificates = new Set([...degrees, ...honours].flatMap((e) => e.certificate ?? []));
 ---
 <Base title="Education" description={lead} active="education">
   <main>
     <PageHead title="Education">{lead}</PageHead>
-    <Section id="degrees" title="Degrees" gap="first">
-      <Timeline steps={degrees} />
-    </Section>
+    {degrees.length > 0 && (
+      <Section id="degrees" title="Degrees" gap="first">
+        <Timeline steps={degrees} />
+      </Section>
+    )}
     <Honours honours={honours} />
     {[...certificates].map((id) => <Certificate id={id} />)}
   </main>
