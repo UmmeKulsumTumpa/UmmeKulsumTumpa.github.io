@@ -1,0 +1,24 @@
+---
+// The projects that projects.yaml gives a `home` text, in file order: drawing on top, title (a link), one or two lines.
+import Figure from '../Figure.astro';
+import Inline from '../Inline.astro';
+import Section from '../Section.astro';
+import { getOrdered } from '../../lib/ordered';
+import { visible } from '../../lib/placeholder';
+
+const projects = (await getOrdered('projects')).flatMap((p) => (p.home && visible(p.home) ? [{ ...p, home: p.home }] : []));
+---
+
+{projects.length > 0 && (
+  <Section id="h-sel" title="Selected AI projects">
+    <div class="grid-3 home-projects">
+      {projects.map((project) => (
+        <article>
+          {project.figure && <Figure name={project.figure} />}
+          <h3 class="item-title"><a class="link-arrow" href={project.href}>{project.title}</a></h3>
+          <p><Inline text={project.home} /></p>
+        </article>
+      ))}
+    </div>
+  </Section>
+)}

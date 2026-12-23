@@ -1,0 +1,25 @@
+---
+// Short dated lines, newest first. The newest ones show; older ones open under "Earlier news" in a box that scrolls.
+import Expand from '../Expand.astro';
+import Section from '../Section.astro';
+import NewsList from './NewsList.astro';
+import { getOrdered } from '../../lib/ordered';
+import { keep } from '../../lib/placeholder';
+
+const VISIBLE = 6;
+const news = keep(await getOrdered('news'), (item) => item.text);
+const [recent, earlier] = [news.slice(0, VISIBLE), news.slice(VISIBLE)];
+---
+
+{news.length > 0 && (
+  <Section id="h-news" title="News" container={false}>
+    {earlier.length > 0 ? (
+      <Expand more="Earlier news" scroll>
+        <NewsList items={recent} />
+        <NewsList items={earlier} slot="rest" />
+      </Expand>
+    ) : (
+      <NewsList items={recent} />
+    )}
+  </Section>
+)}
