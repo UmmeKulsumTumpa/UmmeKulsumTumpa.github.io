@@ -23,6 +23,18 @@
 .home-research .figure + .item-title { margin-top: 12px; }
 .home-research .small + p { margin-top: 5px; }
 
+/* ---------- news beside honours (NewsAndHonours.astro, News.astro, Honours.astro) ---------- */
+.home-split { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); gap: 40px 48px; padding-top: 40px; }
+.home-news { margin: 12px 0 0; padding: 0; list-style: none; }
+.home-news li {
+  display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 12px; padding: 5px 0;
+  font-family: var(--serif); font-size: 15px; line-height: 23px; color: var(--body); text-wrap: pretty;
+}
+.home-news time { font-family: var(--sans); font-size: 14px; color: var(--muted); }
+/* The opened part continues the list above it. */
+.expand-rest > .home-news { margin-top: 0; }
+.expand-rest > .home-honours { margin-top: 14px; }
+
 @media (max-width: 760px) {
   /* The portrait moves to the left of the name; the text and the icons take the full width below. */
   .home-intro { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: center; }
@@ -33,4 +45,5 @@
 
   .home-publication { margin-top: 26px; }
   .home-publication-with-thumb { grid-template-columns: minmax(0, 1fr); }
+  .home-split { grid-template-columns: minmax(0, 1fr); }
 }
