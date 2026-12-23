@@ -16,3 +16,8 @@
 @media (max-width: 760px) {
   .figure-method-phone { display: block; }
 }
+
+/* Windows high contrast: a drawing keeps its own colours and gets a background, or its labels vanish. */
+@media (forced-colors: active) {
+  .figure-svg { forced-color-adjust: none; background: var(--bg); }
+}

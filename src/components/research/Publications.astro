@@ -30,7 +30,7 @@ const together = (author: string) => author.replaceAll(' ', '\u00a0');
         {visible(p.bibtex) && (
           <details>
             <summary class="expand-button">BibTeX</summary>
-            <pre class="publication-bibtex">{p.bibtex.trimEnd().split('\n').map((line) => <span>{line}</span>)}</pre>
+            <pre class="publication-bibtex" translate="no">{p.bibtex.trimEnd().split('\n').map((line) => <span>{line}</span>)}</pre>
           </details>
         )}
       </article>
