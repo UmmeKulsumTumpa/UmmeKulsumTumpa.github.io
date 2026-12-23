@@ -198,6 +198,7 @@ Content is fully visible with JavaScript disabled.
 - Text fields may use the small markup of `src/lib/inline.ts`: `**bold**`, `[words](/research/)`, `{keep together}`.
   A bold link has the bold outside: `**[words](/research/)**`.
 - `icon` and `figure` take names from `src/lib/icons.ts` and `src/lib/figures.ts`; an unknown name fails the build.
+  So do an `id` used twice in one file, an entry without an `id` and a YAML mistake.
 - `[Bracketed text]` is placeholder content the owner will fill in. Keep it in the content files and never invent
   replacements. **Production builds hide placeholders; `npm run dev` shows them** (`src/lib/placeholder.ts`; no ad-hoc
   regexes): an item with no words left without its placeholders is not rendered, a placeholder inside a string is removed
