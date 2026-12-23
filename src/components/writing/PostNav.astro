@@ -13,15 +13,15 @@ const { previous, next } = Astro.props;
 {(previous || next) && (
   <nav class="wr-nav" aria-label="More posts">
     {previous && (
-      <a class="wr-nav-link wr-nav-prev" href={postHref(previous)} rel="prev">
-        <span class="wr-nav-label"><span class="wr-arrow" aria-hidden="true">←</span> previous</span>
-        <span class="wr-nav-title">{previous.data.title}</span>
+      <a class="wr-nav-link" href={postHref(previous)} rel="prev">
+        <span class="small"><span aria-hidden="true">←</span> Previous</span>
+        <span class="item-title wr-title">{previous.data.title}</span>
       </a>
     )}
     {next && (
-      <a class="wr-nav-link wr-nav-next d1" href={postHref(next)} rel="next">
-        <span class="wr-nav-label">next <span class="wr-arrow" aria-hidden="true">→</span></span>
-        <span class="wr-nav-title">{next.data.title}</span>
+      <a class="wr-nav-link wr-nav-next" href={postHref(next)} rel="next">
+        <span class="small">Next <span aria-hidden="true">→</span></span>
+        <span class="item-title wr-title">{next.data.title}</span>
       </a>
     )}
   </nav>

@@ -18,11 +18,7 @@ const posts = (await getPosts()).map((p) => ({
 ) : (
   // Empty state (SPEC §5.5): nothing to filter yet, so no pills and no island JS.
   <section class="wr-all" aria-labelledby="h-all">
-    <div class="wr-all-head">
-      <h2 id="h-all" class="label wr-all-label">all posts · 0</h2>
-    </div>
-    <ul class="wr-rows" role="list">
-      <li class="wr-empty d1">first post coming soon</li>
-    </ul>
+    <h2 id="h-all" class="section-title">All posts</h2>
+    <p class="wr-empty">First post coming soon.</p>
   </section>
 )}
