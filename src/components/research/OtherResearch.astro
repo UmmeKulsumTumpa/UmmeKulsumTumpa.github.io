@@ -1,0 +1,20 @@
+---
+// Research "Other research": smaller studies, text only.
+import Inline from '../Inline.astro';
+import Section from '../Section.astro';
+import { getOrdered } from '../../lib/ordered';
+
+const research = await getOrdered('otherResearch');
+---
+
+<Section id="other-research" title="Other research">
+  <div class="grid-2">
+    {research.map((r) => (
+      <article class="research-item">
+        <h3 class="item-title">{r.title}</h3>
+        <p class="small"><Inline text={r.meta} /></p>
+        <p><Inline text={r.text} /></p>
+      </article>
+    ))}
+  </div>
+</Section>

@@ -1,11 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Publications from '../components/research/Publications.astro';
+import CurrentResearch from '../components/research/CurrentResearch.astro';
+import OtherResearch from '../components/research/OtherResearch.astro';
+import Interests from '../components/research/Interests.astro';
+import People from '../components/research/People.astro';
 // Page lead: shown under the title and used as the meta description.
 const lead = 'I study efficient LLM inference and how well LLM agents work in Bangla.';
 ---
 <Base title="Research" description={lead} active="research">
   <main>
     <PageHead title="Research">{lead}</PageHead>
+    <Publications />
+    <CurrentResearch />
+    <OtherResearch />
+    <Interests />
+    <People />
   </main>
 </Base>

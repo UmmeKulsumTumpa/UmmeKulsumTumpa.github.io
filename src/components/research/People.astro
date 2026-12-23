@@ -1,0 +1,22 @@
+---
+// Research "Advisor and collaborators": initials, name, role and affiliation.
+import Section from '../Section.astro';
+import { getOrdered } from '../../lib/ordered';
+
+const people = await getOrdered('people');
+---
+
+<Section id="people" title="Advisor and collaborators">
+  <ul class="people" role="list">
+    {people.map((p) => (
+      <li class="person">
+        <span class:list={['person-avatar', p.advisor && 'person-avatar-advisor']} aria-hidden="true">{p.initials}</span>
+        <span class="badge-text">
+          <b class="badge-title"><a href={p.href}>{p.name}</a></b>
+          <span>{p.role}</span>
+          <span>{p.affiliation}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+</Section>

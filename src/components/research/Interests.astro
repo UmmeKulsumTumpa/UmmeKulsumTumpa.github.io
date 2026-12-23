@@ -1,0 +1,21 @@
+---
+// Research "Interests": icon, topic and one line each.
+import Icon from '../Icon.astro';
+import Inline from '../Inline.astro';
+import Section from '../Section.astro';
+import { getOrdered } from '../../lib/ordered';
+
+const interests = await getOrdered('interests');
+---
+
+<Section id="interests" title="Interests">
+  <div class="grid-3">
+    {interests.map((i) => (
+      <article class="interest">
+        <span class="badge"><Icon name={i.icon} /></span>
+        <h3 class="item-title">{i.title}</h3>
+        <p><Inline text={i.text} /></p>
+      </article>
+    ))}
+  </div>
+</Section>

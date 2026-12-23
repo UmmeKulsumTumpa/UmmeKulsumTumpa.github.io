@@ -1,1 +1,42 @@
-/* research: written with its page (Phase 9, #129 to #132). */
+/* Research (src/pages/research.astro, src/components/research/). */
+
+/* Publication */
+.publication { margin-top: 17px; }
+.publication + .publication { margin-top: 36px; }
+.publication .item-title { font-size: 17.5px; line-height: 25px; }
+.publication .small b { font-weight: 600; color: var(--text); }
+.publication-note {
+  display: inline-block; margin-left: 6px; padding: 2px 9px; border-radius: 99px; white-space: nowrap;
+  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-soft); font-size: 13.5px; line-height: 20px;
+}
+.publication .action-links { margin-top: 6px; }
+/* This button opens its own box below it, right under the row of links. */
+.publication .expand-button { padding-block: 0; }
+/* One click selects the whole entry, ready to copy. */
+.publication-bibtex {
+  min-width: 0; margin: 10px 0 0; padding: 14px 18px; border-radius: 6px; background: var(--field);
+  font-family: var(--sans); font-size: 14px; line-height: 21px; white-space: pre-wrap; overflow-wrap: anywhere;
+  -webkit-user-select: all; user-select: all;
+}
+/* A line that wraps continues further in, so each field stays easy to find. */
+.publication-bibtex span { display: block; padding-left: 32px; text-indent: -32px; }
+
+/* Current and other research */
+.research-item .figure + .item-title { margin-top: 12px; }
+.research-item .small + p { margin-top: 5px; }
+
+/* Interests */
+.interest .item-title { margin-top: 12px; }
+.interest .item-title + p { margin-top: 4px; }
+
+/* Advisor and collaborators */
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; margin: 20px 0 0; padding: 0; list-style: none; }
+.person { display: flex; align-items: flex-start; gap: 12px; }
+.person-avatar {
+  flex: none; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--field); color: var(--muted); font-size: 16px; line-height: normal; font-weight: 600; letter-spacing: 0.02em;
+}
+.person-avatar-advisor { background: var(--border); color: var(--text); }
+@media (max-width: 760px) {
+  .people { grid-template-columns: minmax(0, 1fr); }
+}
