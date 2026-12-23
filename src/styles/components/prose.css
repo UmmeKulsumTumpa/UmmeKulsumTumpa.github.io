@@ -11,9 +11,10 @@
 .prose { max-width: 42rem; margin-top: 26px; font-family: var(--serif); font-size: 17px; line-height: 1.65; color: var(--body); }
 .prose > * + * { margin-top: 1em; }
 .prose p { font-size: inherit; line-height: inherit; color: inherit; }
-.prose h2, .prose h3 { font-family: var(--sans); font-weight: 600; color: var(--text); text-wrap: balance; }
+.prose h2, .prose h3, .prose h4, .prose h5, .prose h6 { margin-bottom: 0; font-family: var(--sans); font-weight: 600; color: var(--text); text-wrap: balance; }
 .prose h2 { margin-top: 1.7em; font-size: 20px; line-height: 27px; letter-spacing: -0.01em; }
 .prose h3 { margin-top: 1.5em; font-size: 17px; line-height: 24px; }
+.prose h4, .prose h5, .prose h6 { margin-top: 1.4em; font-size: 15.5px; line-height: 22px; }
 .prose ul, .prose ol { margin-bottom: 0; padding-left: 1.4em; }
 .prose li + li { margin-top: 0.3em; }
 .prose li::marker { color: var(--faint); }
