@@ -6,8 +6,10 @@ import Inline from '../Inline.astro';
 import Section from '../Section.astro';
 import { isOwner } from '../../lib/authors';
 import { getOrdered } from '../../lib/ordered';
+import { clean, cleanList, keep, visible } from '../../lib/placeholder';
 
-const [paper] = await getOrdered('publications');
+const [paper] = keep(await getOrdered('publications'), (p) => p.title);
+const authors = cleanList(paper?.authors ?? []);
 ---
 
 {paper && (
@@ -15,12 +17,12 @@ const [paper] = await getOrdered('publications');
     <article class:list={['home-publication', paper.thumb && 'home-publication-with-thumb']}>
       {paper.thumb && <a class="home-publication-thumb" href="/research/" aria-label="See how the method works"><Figure name={paper.thumb} /></a>}
       <div>
-        <h3 class="item-title"><a href={paper.href}>{paper.title}</a></h3>
+        <h3 class="item-title"><a href={paper.href}>{clean(paper.title)}</a></h3>
         <p class="small">
-          {paper.authors.map((author, i) => <Fragment>{i > 0 && ', '}{isOwner(author) ? <strong>{author}</strong> : author}</Fragment>)}<br />
-          <i>{paper.venue}</i>
+          {authors.map((author, i) => <Fragment>{i > 0 && ', '}{isOwner(author) ? <strong>{author}</strong> : author}</Fragment>)}{authors.length > 0 && <br />}
+          {visible(paper.venue) && <i>{clean(paper.venue)}</i>}
         </p>
-        <p><Inline text={paper.home} /></p>
+        {visible(paper.home) && <p><Inline text={paper.home} /></p>}
         <ActionLinks links={[...paper.links, { label: 'Method and BibTeX', href: '/research/' }]} />
       </div>
     </article>

@@ -5,11 +5,12 @@ import Expand from '../Expand.astro';
 import Section from '../Section.astro';
 import HonourList from './HonourList.astro';
 import { getOrdered } from '../../lib/ordered';
+import { clean, cleanList, keep, visible } from '../../lib/placeholder';
 
 const VISIBLE = 5;
-const honours = (await getOrdered('honours'))
-  .flatMap((h) => (h.home ? [{ position: h.home.position, icon: h.icon, title: h.home.title ?? h.title, href: h.href, lines: [h.home.line] }] : []))
-  .sort((a, b) => a.position - b.position);
+const all = (await getOrdered('honours')).flatMap(({ home, icon, title, href }) =>
+  home ? [{ position: home.position, icon, title: clean(visible(home.title) ? home.title : title), href, lines: cleanList([home.line]) }] : []);
+const honours = keep(all, (h) => h.title).sort((a, b) => a.position - b.position);
 const [first, rest] = [honours.slice(0, VISIBLE), honours.slice(VISIBLE)];
 ---
 

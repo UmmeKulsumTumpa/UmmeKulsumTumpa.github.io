@@ -4,9 +4,9 @@ import Figure from '../Figure.astro';
 import Inline from '../Inline.astro';
 import Section from '../Section.astro';
 import { getOrdered } from '../../lib/ordered';
-import { keep } from '../../lib/placeholder';
+import { clean, keep, visible } from '../../lib/placeholder';
 
-const topics = keep(await getOrdered('research'), (topic) => topic.home);
+const topics = keep(await getOrdered('research'), (topic) => topic.home).filter((topic) => visible(topic.title));
 ---
 
 {topics.length > 0 && (
@@ -15,8 +15,8 @@ const topics = keep(await getOrdered('research'), (topic) => topic.home);
       {topics.map((topic) => (
         <article>
           <Figure name={topic.figure} />
-          <h3 class="item-title">{topic.title}</h3>
-          <p class="small"><Inline text={topic.homeMeta} /></p>
+          <h3 class="item-title">{clean(topic.title)}</h3>
+          {visible(topic.homeMeta) && <p class="small"><Inline text={topic.homeMeta} /></p>}
           <p><Inline text={topic.home} /></p>
         </article>
       ))}

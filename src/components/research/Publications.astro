@@ -7,30 +7,33 @@ import Section from '../Section.astro';
 import { site } from '../../data/site';
 import { isOwner } from '../../lib/authors';
 import { getOrdered } from '../../lib/ordered';
+import { clean, cleanList, keep, visible } from '../../lib/placeholder';
 
-const publications = await getOrdered('publications');
+const publications = keep(await getOrdered('publications'), (p) => p.title).map((p) => ({ ...p, authors: cleanList(p.authors) }));
 const scholar = { label: 'Google Scholar', href: site.links.scholar };
 // Initials and surname stay on one line.
 const together = (author: string) => author.replaceAll(' ', '\u00a0');
 ---
 
-<Section id="publication" title={publications.length > 1 ? 'Publications' : 'Publication'} gap="first">
-  {publications.map((p) => (
-    <article class="publication" aria-labelledby={`publication-${p.id}`}>
-      <h3 id={`publication-${p.id}`} class="item-title"><a href={p.href}>{p.title}</a></h3>
-      <p class="small">
-        {p.authors.map((a, i) => <Fragment>{i > 0 && ', '}{isOwner(a) ? <b>{together(a)}</b> : together(a)}</Fragment>)}<br />
-        <i>{p.venue}</i>{p.note && <Fragment>{' '}<span class="publication-note">{p.note}</span></Fragment>}
-      </p>
-      <p><Inline text={p.text} /></p>
-      {p.figure && <Figure name={p.figure} />}
-      <ActionLinks links={[...p.links, scholar]} />
-      {p.bibtex && (
-        <details>
-          <summary class="expand-button">BibTeX</summary>
-          <pre class="publication-bibtex">{p.bibtex.trimEnd().split('\n').map((line) => <span>{line}</span>)}</pre>
-        </details>
-      )}
-    </article>
-  ))}
-</Section>
+{publications.length > 0 && (
+  <Section id="publication" title={publications.length > 1 ? 'Publications' : 'Publication'} gap="first">
+    {publications.map((p) => (
+      <article class="publication" aria-labelledby={`publication-${p.id}`}>
+        <h3 id={`publication-${p.id}`} class="item-title"><a href={p.href}>{clean(p.title)}</a></h3>
+        <p class="small">
+          {p.authors.map((a, i) => <Fragment>{i > 0 && ', '}{isOwner(a) ? <b>{together(a)}</b> : together(a)}</Fragment>)}{p.authors.length > 0 && <br />}
+          {visible(p.venue) && <i>{clean(p.venue)}</i>}{visible(p.note) && <Fragment>{' '}<span class="publication-note">{clean(p.note)}</span></Fragment>}
+        </p>
+        {visible(p.text) && <p><Inline text={p.text} /></p>}
+        {p.figure && <Figure name={p.figure} />}
+        <ActionLinks links={[...p.links, scholar]} />
+        {p.bibtex && (
+          <details>
+            <summary class="expand-button">BibTeX</summary>
+            <pre class="publication-bibtex">{p.bibtex.trimEnd().split('\n').map((line) => <span>{line}</span>)}</pre>
+          </details>
+        )}
+      </article>
+    ))}
+  </Section>
+)}

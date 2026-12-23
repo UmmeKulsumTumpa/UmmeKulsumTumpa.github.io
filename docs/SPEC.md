@@ -200,8 +200,9 @@ Content is fully visible with JavaScript disabled.
 - `icon` and `figure` take names from `src/lib/icons.ts` and `src/lib/figures.ts`; an unknown name fails the build.
 - `[Bracketed text]` is placeholder content the owner will fill in. Keep it in the content files and never invent
   replacements. **Production builds hide placeholders; `npm run dev` shows them** (`src/lib/placeholder.ts`; no ad-hoc
-  regexes): an item whose whole text is a placeholder is not rendered, a placeholder inside a string is removed with
-  its neighbouring separator, and a section whose items are all placeholders is not rendered.
+  regexes): an item with no words left without its placeholders is not rendered, a placeholder inside a string is removed
+  with one neighbouring separator (", ", " · " or " → "), a link whose words or address are a placeholder is not a
+  link, and a section whose items are all placeholders is not rendered.
 
 ## 5. Pages
 
