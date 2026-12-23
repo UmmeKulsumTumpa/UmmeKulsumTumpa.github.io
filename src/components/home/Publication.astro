@@ -1,0 +1,31 @@
+---
+// The newest paper: its drawing (a link to the method on Research) beside the title, authors, venue and finding.
+import ActionLinks from '../ActionLinks.astro';
+import Figure from '../Figure.astro';
+import Inline from '../Inline.astro';
+import Section from '../Section.astro';
+import { site } from '../../data/site';
+import { getOrdered } from '../../lib/ordered';
+
+const [paper] = await getOrdered('publications');
+// Her name as papers print it ("U. K. Tumpa": initials, then the family name) is set in bold among the authors.
+const names = site.name.split(' ');
+const mine = [site.name, [...names.slice(0, -1).map((name) => `${name[0]}.`), names.at(-1)].join(' ')];
+---
+
+{paper && (
+  <Section id="h-pub" title="Publication" gap="first">
+    <article class:list={['home-publication', paper.thumb && 'home-publication-with-thumb']}>
+      {paper.thumb && <a class="home-publication-thumb" href="/research/" aria-label="See how the method works"><Figure name={paper.thumb} /></a>}
+      <div>
+        <h3 class="item-title"><a href={paper.href}>{paper.title}</a></h3>
+        <p class="small">
+          {paper.authors.map((author, i) => <Fragment>{i > 0 && ', '}{mine.includes(author) ? <strong>{author}</strong> : author}</Fragment>)}<br />
+          <i>{paper.venue}</i>
+        </p>
+        <p><Inline text={paper.home} /></p>
+        <ActionLinks links={[...paper.links, { label: 'Method and BibTeX', href: '/research/' }]} />
+      </div>
+    </article>
+  </Section>
+)}
