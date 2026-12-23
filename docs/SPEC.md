@@ -3,20 +3,15 @@
 Owner: Umme Kulsum Tumpa · Repo: `UmmeKulsumTumpa.github.io` · Live URL: https://ummekulsumtumpa.github.io
 
 This is the source of truth for what to build. `docs/PLAN.md` says in what order.
-The approved visual design lives in two places:
+The approved visual design (the December 2026 redesign, Phase 9) lives in two places:
 
-- **Interactive prototype (canonical):** the "Personal Website" Design artifact on claude.ai
-  (https://claude.ai/artifact/MesRiVNsMdLZuuYKj2LPCa — private to the owner; open it in Play to see motion).
-- **Screenshots (in repo, open these first):** `docs/design/screenshots/*.jpg` — 36 captures of the
-  approved prototype at 1375×732 (desktop) and phone width, dark and light. Index and notes:
-  `docs/design/README.md`. **The built site must match these screenshots** (layout, spacing, type
-  scale, colour); use them as the visual acceptance test for every page.
-- **v2 screenshots (Phase 8 design refresh):** `docs/design/screenshots/v2/*.jpg`, 1440×900, dark. They replace the v1
-  captures for Home, Education, Experience and Research. v1 still applies to Writing, Reading, 404, phones and the light theme.
-- **Prototype source (in repo):** `docs/design/*.dc.html` — one file per page. They run on the
-  prototype runtime, so read them as markup/style reference (exact text, sizes, colours), not as code to copy verbatim.
+- **Screenshots (in repo, open these first):** `docs/design/screenshots/v3/*.jpg`, captures of the approved prototype
+  at 1440 and 390 wide, light and dark. Index and notes: `docs/design/README.md`. **Home, Research, Experience,
+  Education and Projects must match these screenshots** (text, wrapping, spacing, type scale, colour); they are the
+  visual acceptance test for those pages.
+- **Interactive prototype:** a Design artifact on claude.ai, private to the owner. The repo does not hold its source.
 
-If this spec and the prototype disagree, **this spec wins**; ask the owner when unsure.
+If this spec and the screenshots disagree, **this spec wins**; ask the owner when unsure.
 
 ---
 
@@ -24,9 +19,9 @@ If this spec and the prototype disagree, **this spec wins**; ask the owner when 
 
 | Goal | Measure |
 |---|---|
-| Show who she is in one glance (engineer + LLM researcher, personality) | Home answers "who / what / where to look next" above the fold |
-| A lifetime CV she keeps adding to | New post / job / book = one Markdown or YAML file, no layout edits |
-| Minimal, calm, professional; motion like slide entrances | No bright colours; motion is subtle and respects reduced-motion |
+| A professor reading a PhD application sees who she is and what she studies in one screen | Home at 1440×900 shows name, role, the research line and the paper without scrolling |
+| A lifetime CV she keeps adding to | New post / job / paper / project / book = one Markdown file or YAML entry, no layout edits |
+| Plain and professional, like the homepages of PhD students | One narrow column, small headings, one accent colour, hairlines between sections, no entrance motion |
 | Free hosting | GitHub Pages via Actions |
 | Fast & accessible | Lighthouse ≥ 95 (perf, a11y, best practices, SEO) on Home |
 
@@ -37,10 +32,10 @@ Non-goals: CMS, comments, analytics (can be added later), server code.
 | Layer | Choice | Notes |
 |---|---|---|
 | Framework | **Astro 7** (static output) | Node ≥ 22.23.4 (CI uses 24) |
-| Interactivity | **React 19 islands** via `@astrojs/react` | Only for: theme toggle, local clock, list filters/tabs |
+| Interactivity | **React 19 islands** via `@astrojs/react` | Only for: theme toggle, Writing tag filter, Reading tabs and status pills |
 | Language | TypeScript (strict) | |
 | Content | Astro content collections (`src/content.config.ts`) | Markdown for prose, YAML for lists |
-| Motion | `src/scripts/motion.ts` (IntersectionObserver) + `src/styles/motion.css` | No animation library needed; `motion` (motion.dev) allowed later |
+| Script | `src/scripts/motion.ts` | The only script outside the islands; today it keeps an expand button in place when its list closes (§5) |
 | Hosting | GitHub Pages, `.github/workflows/deploy.yml` | Pages source must be "GitHub Actions" |
 
 ```mermaid
@@ -60,50 +55,77 @@ flowchart LR
 ```
 src/
   pages/        routes only; compose components; no <style>, no inline style=""
-  layouts/      Base.astro: <head>, background, dock, motion script
+  layouts/      Base.astro: <head>, background, footer, back-to-top, dock, script
   components/   *.astro, markup only (props in, HTML out); no inline styles/scripts
-    home/       Hero, News, SiteIndex, IconLinks, TokenStrip
+                shared: Section, PageHead, Timeline, Expand, BadgeItem, Points, ActionLinks, Certificate, Figure,
+                Inline, Icon, IconLinks, Dock, Footer, BackToTop, ProseArticle
+    figures/    the line drawings (inline SVG) that Figure.astro picks by name
+    <page>/     parts used by one page only (research/, projects/, education/, …)
   islands/      *.tsx React components that need client JS; nothing else
-  scripts/      *.ts browser behaviour (motion.ts); no DOM building
+  scripts/      motion.ts: browser behaviour; no DOM building
+  lib/          helpers: inline.ts (text markup), ordered.ts (YAML order), placeholder.ts, icons.ts, figures.ts,
+                posts.ts, reading.ts
   styles/
-    tokens.css         colours, fonts, spacing, radii (only place hex values live)
-    base.css           reset + element defaults
-    utilities.css      .container .label .chip .card .btn .pill-btn …
-    motion.css         [data-anim] states, stagger classes .d1–.d8
-    components/*.css   one file per component (dock.css, timeline.css, …)
+    tokens.css         colours, fonts, widths, section gaps (only place colour values live)
+    base.css           reset + element defaults, the link rule
+    utilities.css      .container .section .grid-2 .grid-3 .page-title .section-title .item-title .lead .small …
+    components/*.css   one file per component (dock.css, expand.css, timeline.css, card.css, …)
     pages/*.css        one file per page (home.css, education.css, …)
     global.css         @import manifest only
   content/      all text & data (see §4)
-  data/site.ts  name, links, nav order
-public/         bg/ (background images), grain.webp, favicon.svg, cv.pdf, og image (portrait: src/assets/portrait.jpg)
+  data/site.ts  name, role lines, Home introduction, links, dock order
+  assets/       portrait.jpg, certificates/ (through Astro <Image>)
+public/         bg/ (background images), grain.webp, favicon.svg, og.png, robots.txt, cv.pdf (when the owner adds it)
 docs/           SPEC.md, PLAN.md, GIT-WORKFLOW.md, design/
 ```
 
-Rules: class names are kebab-case and scoped by component prefix (`.tl-*`, `.dock-*`, `.about-*`).
+Rules: class names are kebab-case and scoped by component prefix (`.dock-*`, `.expand-*`, `.badge-*`).
 No colour literals outside `tokens.css`.
 No `!important`. No CSS-in-JS. Islands use the same global classes.
-
-The draft components written during design (formerly `docs/reference/`) were moved into `src/` in Phase 1 and removed
-after Phase 6; `src/` is the implementation.
+Page text lives in `src/content/` and `src/data/site.ts`; a page holds its one-line lead, components only section titles and button labels.
 
 ## 3. Design system
 
-### 3.1 Tokens (already in `src/styles/tokens.css`)
+### 3.1 Tokens (`src/styles/tokens.css`)
 
-| Token | Dark (default) | Light |
+| Token | Light (first visit) | Dark | Use |
+|---|---|---|---|
+| `--bg` | `#f7f7f8` | `#0b0c0f` | page colour under the background image |
+| `--text` | `#131418` | `#ececef` | headings, bold, the lead |
+| `--body` | `#393b44` | `#c9cbd3` | running text, a step softer so bold stands out |
+| `--muted` | `#4b4d56` | `#b1b4be` | small lines, dates, icons, neutral links |
+| `--border` | `rgba(20, 20, 40, 0.15)` | `rgba(255, 255, 255, 0.13)` | hairlines, card and figure borders |
+| `--accent` | `#5b32d6` | `#b9a6ff` | the one accent (see the rule below) |
+| `--glass` | `rgba(255, 255, 255, 0.55)` | `rgba(255, 255, 255, 0.035)` | cards and figure frames |
+| `--field` | `rgba(40, 30, 90, 0.07)` | `rgba(255, 255, 255, 0.07)` | badges, chips, avatars, code |
+| `--panel` | `#ffffff` | `#14161c` | pop-ups, paper shapes in figures |
+
+The `--fig-*` tokens colour the drawings, `--dock-*` the dock, tooltips and the back-to-top button.
+
+**One colour and link rule, everywhere:**
+
+| Looks like | Means |
+|---|---|
+| **Bold** (`<strong>`, weight 600, `--text`) | important |
+| Accent with underline | a link inside a sentence |
+| Accent alone | happening now (years and dot of a current timeline step), the "First author" tag, figures |
+| Neutral, accent on hover | everything else: titles, action links, organisations, names. A small arrow marks an outside link with no other sign that it can be clicked |
+
+Fonts (self-hosted with Astro's Fonts API, Google Fonts files): **Anek Latin** (`--sans`: headings, labels, interface)
+and **Source Serif 4** (`--serif`: running text). No monospace, no capital labels.
+
+| Text | Size / line | Font |
 |---|---|---|
-| `--bg` | `#0b0c0f` | `#f7f7f8` |
-| `--surface` | `#121418` | `#eeeef1` |
-| `--border` | `#22252c` | `#dedee3` |
-| `--pill-border` | `#3c3f48` (inactive pills and status chips) | `#c3c3cb` |
-| `--text` | `#ececef` | `#131418` |
-| `--muted` | `#a3a6b0` | `#4b4d56` |
-| `--faint` | `#9597a0` (6.7:1 on bg) | `#5d5f69` (5.9:1) |
-| `--accent` | `#b9a6ff` | `#5b32d6` |
+| Page title (`.page-title`) | 30/36, weight 600 (26/31 at ≤ 760px) | sans |
+| Section title (`.section-title`) | 18.5/25, weight 600, hairline under it | sans |
+| Item title (`.item-title`) | 16/23, weight 600 (17/23 in timelines, 17.5/25 for the paper on Research) | sans |
+| Lead (`.lead`) | 17.5/25, weight 500 (18.5/27 at ≤ 760px) | serif |
+| Running text, list points | 15/23.5 | serif |
+| Small lines (`.small`), badges, action links | 14 to 14.5 / 20 to 22, `--muted` | sans |
 
-Fonts (self-hosted with Astro's Fonts API, Google Fonts files): **Instrument Serif** (display: name, page titles, section titles, big numbers),
-**IBM Plex Sans** (body), **IBM Plex Mono** (labels, meta, code). Labels are mono 11–12px, letter-spacing 0.08em.
-Container max-width 1280px, gutter 32px (20px under 640px). Card radius 16px; tiles 14–22px.
+One column: `.container` is 948px wide at most with a gutter of `clamp(20px, 4vw, 24px)`, so text runs 900px.
+Space above a section: 30px under a page head, 44px on Home and Research, 48px on Experience, Education and Projects.
+Cards and figure frames: 1px `--border`, radius 14px and 10px, `--glass` fill.
 
 ### 3.2 Background (same on every page)
 
@@ -119,181 +141,191 @@ Fixed layer behind all content, built from pre-rendered high-resolution images (
 | `public/bg/background-light-1920.webp` | 1920×1200 | light theme, ≤1100px |
 | `public/grain.webp` | 128px tile, lossless | film grain overlay, opacity 0.6, both themes |
 
-The images bake in the three glows of the prototype (violet `#7c6bff` top-left, slate `#3e5c8f` right,
-deep violet `#5b4fa8` bottom; dark opacity ≈ 0.30, light ≈ 0.16) on the page colour, so no CSS blur is needed.
-Layers back to front: `body` background `var(--bg)` → `.bg-image` (`background-size: cover`, `image-set()` AVIF→WebP,
-slow 40s drift of 2% translate + 4% scale) → `.grain`. Drift stops under `prefers-reduced-motion`.
+The images bake in three glows (violet top-left, slate right, deep violet bottom) on the page colour, so no CSS blur is needed.
+Layers back to front: `body` background `var(--bg)` → `.bg-image` (`background-size: cover`, `image-set()` AVIF→WebP) → `.grain`.
+**It stays completely still**: no drift, the content scrolls over it. Portrait screens show the lower-left part of
+the image (`auto 200%`), so the violet glow sits top-left.
 Implementation: `src/styles/components/background.css` + `src/layouts/Base.astro`.
-Compare against `docs/design/screenshots/home-desktop-01.jpg` (dark) and `home-light-01.jpg` (light).
+Compare against `docs/design/screenshots/v3/home-light-1440-view.jpg` and `home-dark-1440-view.jpg`.
 
 ### 3.3 Dock (navigation)
 
-Floating glass pill, bottom-centre, fixed. Order: **Home, Education, Experience, Research, Writing, Reading** | Email, Theme.
+Floating glass pill, bottom-centre, fixed. Order: **Home, Education, Experience, Research, Projects, Writing, Reading** | Email, Theme.
 macOS-style hover magnification (hovered 1.22×, neighbours 1.08×), tooltip label above, active page gets a dot + tint, `aria-current="page"`.
 Hover effects apply only on devices that hover (`@media (hover: hover)`), so one tap navigates on touch screens; keyboard focus keeps them.
-Under 520px: 42px items, no tooltips, Email hidden. On touch screens an item shrinks to 0.92× while pressed (off under reduced motion). Slides up on load. No top nav bar anywhere.
+Under 520px: 42px items, no tooltips, Email hidden. On touch screens an item shrinks to 0.92× while pressed (off under reduced motion). No top nav bar anywhere.
 
-### 3.4 Motion vocabulary
+**Back to top:** a round button in the same glass, fixed bottom right (above the dock at ≤ 760px), a link to `#top`.
+It fades in between 260px and 420px of scrolling; browsers without scroll timelines always show it.
 
-Slide-style entrances when elements enter the viewport: `up`, `from-left`, `from-right`,
-`zoom`, `blur`, `mask` (line wipe for big headings), on every page: page heads, section heads, timeline orgs and roles,
-list rows, cards. Entrances replay in both scroll directions:
+### 3.4 Motion
 
-- Scrolling down, an element that comes in at the bottom of the viewport enters from below (as on first load).
-- Scrolling up, an element that comes in at the top enters from above: the vertical offset of `up`, `blur` and the
-  `mask` wipe is mirrored. `from-left`, `from-right` and `zoom` look the same either way.
-- An element enters once about 12% of it is visible and resets to hidden only when it is fully out of the viewport
-  (hysteresis, so nothing flickers at the edge). The reset jumps without a transition, so it plays again the next time
-  it enters, from whichever side that is.
+**No entrance, scroll or parallax motion.** The prototype's rising sections and the line that draws down a timeline
+are left out on purpose; one or two small parallax touches are planned (#134) and will go in `src/scripts/motion.ts`.
 
-First-screen content enters from below on load. Stagger with `.d1`–`.d8`. Light parallax (`data-parallax`) only on
-elements that carry it; the ghost words and the hero dot grid are gone. Hydrated island copies of entered elements carry
-on without replaying. Everything off under reduced motion; content must be fully visible with JS disabled (the hidden
-state only applies once `html[data-anim-ready]` is set, and the head script in `Base.astro` shows everything if
-`motion.ts` never starts).
+What moves today: hover and focus transitions (dock, cards lift 3px, icon links, back-to-top), smooth scrolling
+to anchors, and the certificate pop-up fading in over 0.18s. Reduced motion: §6.
+Content is fully visible with JavaScript disabled.
 
 ### 3.5 Theme
 
-Dark default. Toggle in dock (React island) sets `html[data-theme]` and saves to `localStorage`; an inline head
-script applies the saved theme before paint (no flash).
+**Light on a first visit** (`<html data-theme="light">` in the markup). Toggle in dock (React island) sets
+`html[data-theme]` and saves to `localStorage`; an inline head script applies the saved theme before paint (no flash).
 
-## 4. Content model (already defined in `src/content.config.ts`)
+## 4. Content model (`src/content.config.ts`)
 
 | Collection | Source | Shape |
 |---|---|---|
 | `writing` | `src/content/writing/*.md` | title, date, summary, tags[llm/engineering/notes/essays], featured, draft |
-| `reading` | `src/content/reading/*.md` | title, author, kind[book/paper/article], status[reading/finished/queued], topic?, year?, finished? (date), url?, why? (+ Markdown notes) |
-| `experience` | `src/content/experience.yaml` | org entries with `roles[]` (title, type, start, end, current, summary, bullets) |
-| `education` | `src/content/education.yaml` | same shape; roles = degrees (+ details[], courses[], progress? = thesis progress in % for the Home education tile) |
-| `projects` | `src/content/course-projects.yaml` | id = GitHub repo name, category[spl/ai/sys/fund], lang, desc, course, featured (default false; shown as a card on Education), title? (display title; else the id) |
-| `news` | `src/content/news.yaml` | Home "milestones" list, newest first: id, date (as shown, e.g. "Jul 2026"), text, href? (page the row links to) |
-| `publications` | `src/content/publications.yaml` | title, authors[], venue, year, tldr, links[], short?, venueShort? (shorter title and venue for the Home research tile) |
-| `selectedProjects` | `src/content/selected-projects.yaml` | Experience project cards: id, title, href, meta?, line[] (text, or { text, href } links inside the line), stack |
-| `toolbox` | `src/content/toolbox.yaml` | Experience toolbox columns, in page order: id, name, items[] |
-| `certifications` | `src/content/certifications.yaml` | Education certifications: id, title, issuer, date (as shown, e.g. "Dec 2024"), note?, image (certificate in `src/assets/certificates/`), alt, url? (verification page) |
+| `reading` | `src/content/reading/*.md` | title, author, kind[book/paper/article], status[reading/finished/queued], topic?, year?, finished? (date), url?, why?, draft (+ Markdown notes) |
+| `experience` | `src/content/experience.yaml` | one **step** per job or role: id, section[research/engineering], years, when[], current, title, org { name, url?, icon, place }, summary?, points[], links[], certificate? |
+| `education` | `src/content/education.yaml` | the same step shape without `section`; one step per degree |
+| `skills` | `src/content/skills.yaml` | Experience "Skills and tools" rows: id, area, text |
+| `honours` | `src/content/honours.yaml` | id, group?[scholarship/award/certificate/activity] (its place on Education), icon, title, lines[], href?, certificate?, home? { position, title?, line } (lists it on Home) |
+| `certifications` | `src/content/certifications.yaml` | certificate images for the pop-up: id, title, issuer, date (as shown), image (in `src/assets/certificates/`), alt |
+| `projects` | `src/content/projects.yaml` | id, section[top/ai/software], title, href, meta?, figure?, text?, points[], tags[], tools[], links[], more (behind "Show N more"), small (a name in "Smaller ones"), home? (text of the Home card) |
+| `publications` | `src/content/publications.yaml` | id, title, href, authors[], venue, note? (e.g. "First author"), home (finding on Home), text (finding on Research), thumb?, figure?, links[], bibtex? |
+| `research` | `src/content/research.yaml` | current research: id, title, figure, homeMeta, home (Home), meta, text (Research) |
+| `otherResearch` | `src/content/other-research.yaml` | id, title, meta, text |
+| `interests` | `src/content/interests.yaml` | id, icon, title, text |
+| `people` | `src/content/people.yaml` | advisor and collaborators: id, name, initials, href, role, affiliation, advisor |
+| `news` | `src/content/news.yaml` | Home "News": id, date (as shown, e.g. "Jul 2026"), text |
 
-Files starting with `_` are templates and are ignored. YAML lists are **newest first**; the first role inside an
-org is the newest. `[Bracketed text]` is placeholder content the owner will fill in. Keep it in the content files and never
-invent replacements. **Production builds hide placeholders; `npm run dev` shows them**, so the owner can see what is missing:
-
-- an item whose whole text is a placeholder is not rendered;
-- a placeholder inside a string is removed together with its neighbouring separator (` · `, ` → `);
-- a section whose items are all placeholders is not rendered.
-
-One frame stays on purpose, without its bracket text in production: the project screenshot frame on Experience.
-Components use the helper in `src/lib/placeholder.ts`; no ad-hoc regexes.
+- Files starting with `_` are templates and are ignored.
+- **A YAML file is shown in the order it is written** (`getOrdered()` in `src/lib/ordered.ts`). Timelines, news and
+  publications are newest first; a timeline is newest first within each section. Each step names its own
+  organisation, so two roles at one company are two entries.
+- Text fields may use the small markup of `src/lib/inline.ts`: `**bold**`, `[words](/research/)`, `{keep together}`.
+- `icon` and `figure` take names from `src/lib/icons.ts` and `src/lib/figures.ts`; an unknown name fails the build.
+- `[Bracketed text]` is placeholder content the owner will fill in. Keep it in the content files and never invent
+  replacements. **Production builds hide placeholders; `npm run dev` shows them** (`src/lib/placeholder.ts`; no ad-hoc
+  regexes): an item whose whole text is a placeholder is not rendered, a placeholder inside a string is removed with
+  its neighbouring separator, and a section whose items are all placeholders is not rendered.
 
 ## 5. Pages
 
-All pages: `Base` layout, shared background, dock, footer (© year · last updated · "hosted on GitHub Pages" · top ↑),
-bottom padding ≥ 150px so the dock never covers the last line. On pages shorter than the viewport (the 404) the footer
-sits at the bottom of the viewport.
+All pages: `Base` layout, shared background, dock, back-to-top button and footer. The footer is one line under a
+hairline: "© year name" on the left, the icon links on the right, with 118px below it so the dock never covers it.
+On pages shorter than the viewport (the 404) the footer sits at the bottom of the viewport.
 
-Page heads (every page but Home): terminal breadcrumb `~/ummekulsumtumpa/<page>` (mono 12px, `--faint`), serif title
-`clamp(48px, 7vw, 72px)`, lead. No ghost word and no `§ <slug>` label. At 1440×900 the head is about 240px tall.
+Page heads (every page but Home): the title as `h1` and a one-sentence lead, which is also the meta description.
+Nothing else: no breadcrumb, label or large word.
 
-### 5.1 Home `/` (screenshots `v2/home-after-view`, `v2/home-after-full`; phones and light theme: `mobile-home-01…04`, `home-light-01`)
+Shared pieces:
 
-Order: Hero → Milestones → "around the site" → Token strip. No About, off-the-clock tiles, quote, bento or "Say hello." section
-(the hero's icon links and the dock's email cover contact).
+- **Icon links** (`IconLinks.astro`): Email, CV, Google Scholar, GitHub, LinkedIn, each with an `aria-label` and a
+  tooltip. Under the portrait on Home and in every footer. **The CV icon appears only when `public/cv.pdf` exists.**
+- **Expandable lists** (`Expand.astro`): the first items, then the rest, then the button. **The button sits below
+  the full list**, so opening adds items above it and closing brings it back up; `motion.ts` keeps it where the
+  reader clicked. It is a `<details>`, so it works without JavaScript. With `scroll`, the extra items open in a box
+  at most 340px tall that scrolls by itself (News and Honours), so a long list does not make the page longer.
+- **Certificates** (`Certificate.astro`) open in a pop-up over the page ("See the certificate"): the image from
+  `src/assets/certificates/`, a caption (title, issuer, date) and Close. Esc or a click outside closes it too.
+  Nothing links to an outside site for a certificate.
+- **Figures** (`Figure.astro`): line drawings in theme colours; some have a simpler version for phones.
 
-1. **Hero:** top line `~/ummekulsumtumpa` + "Dhaka, BD · HH:MM (UTC+6)" live clock island (12px); "hello, I'm" (mono, accent);
-   **name on one line**, Instrument Serif, `clamp(52px, 7.2vw, 104px)`, blinking accent caret; "SOFTWARE ENGINEER · RESEARCHER"
-   tracked mono; bio (`site.bio`, named entities in `--text`); italic serif statement; icon links (Google Scholar
-   first and accented, then email, GitHub, LinkedIn, CV), each with an `aria-label` and a dock-style tooltip on hover/focus (none on touch).
-   **Portrait** on the right (no label above it; 4:5, `src/assets/portrait.jpg` through Astro `<Image>`, caption "Umme Kulsum Tumpa · Dhaka, 2026").
-   No ghost word, no dot grid, no "currently" block. On phones (≤640px) the top line keeps the full `~/ummekulsumtumpa`
-   (like the other pages' breadcrumb) with "Dhaka · HH:MM".
-2. **Milestones:** from `news.yaml`, newest first, written as one career sequence. Label `milestones` in the left rail; rows of
-   date (mono) and text; a row links to `href` when set. The newest 6 show; older ones sit in a no-JS `<details>` ("+ Show N earlier").
-3. **Around the site:** an index list, one row per page in dock order (Education, Experience, Research, Writing, Reading).
-   Row = number, serif title, one live line, arrow; the whole row is one link. Live lines:
-   Education "M.Sc. in Software Engineering, in progress" + thesis progress bar (value from `progress` in `education.yaml`);
-   Experience the current role · org from `experience.yaml`; Research "Newest: " + newest `publications.yaml` entry
-   (`short` / `venueShort` when set, else title / venue); Writing the latest post or "First post coming soon";
-   Reading the current read (first book with `status: reading`, else the first entry of any kind with it) or "What's on my desk".
-4. **Token strip:** "fig. 0 — me, tokenized": two rows of tokenizer-style chips sliding in opposite directions; keywords in accent.
+### 5.1 Home `/` (screenshots `v3/home-*`)
 
-Phones: the same order in a single column (name on two lines, portrait after the icon links, the index as a numbered list).
+1. **Intro:** name (`h1`), the two role lines (`site.tagline`), the introduction (`site.intro`, one paragraph per
+   entry, the `lead` one larger) and, on the right, the portrait (190×237, `src/assets/portrait.jpg` through Astro
+   `<Image>`) with the icon links under it. Phones: a 96×120 portrait left of the name, then the text, then the icons.
+2. **Publication:** from `publications.yaml`: thumbnail drawing on the left; title (links to the paper), authors with
+   "U. K. Tumpa" bold, venue in italics, the `home` finding, action links (its `links`, then "Method and BibTeX" to Research).
+3. **Current research:** `research.yaml` in two columns: drawing, title, `homeMeta`, `home`.
+4. **News** (wider) beside **Honours:** News shows the first six lines of `news.yaml` (date, text), the rest under
+   "Earlier news". Honours shows the `honours.yaml` entries that have `home`, by `position`: the first five, the rest
+   under "More honours". Both use the scroll box.
+5. **Selected AI projects:** the projects that have `home`, three columns: drawing, title (links to the code), text.
+   Phones leave out these drawings.
 
-### 5.2 Education `/education/` (screenshots `v2/edu-after-full`, `v2/edu-after-arc`, `v2/edu-after-open`)
+### 5.2 Education `/education/` (screenshots `v3/education-*`)
 
-Page head (§5 intro). **Timeline, newest first, connected dots for the same institution:**
-IIT DU [M.Sc. (current, thesis, supervisor, semester-1 course cards) → B.Sc. (CGPA, capstone, link to the course projects)] → HSC → SSC.
-At ≥ 900px the timeline has a **date rail**: a ~200px left column with the dates and org meta; org logos are hidden at that width.
-Below 900px the timeline keeps its single-column layout.
-Then **course projects** (static, no island, no filter pills): head "Selected course projects" with the counts
-(computed from the collection, e.g. "6 selected of 19"); the `featured` projects as cards (3 columns × 2 rows desktop, 2 at ≤ 900px, 1 on phones),
-each linking to `https://github.com/UmmeKulsumTumpa/<id>`; under them a `<details>` "Show all N course projects" with every
-project grouped by category (project lab, AI & ML, systems & SE, fundamentals), and an "all repositories on GitHub ↗" link.
-Then hackathons & contests (Code Samurai 2024, Cosmo Scope AI, KC Fest; links in prototype) and awards & activities;
-a section whose items are all placeholders is hidden (§4), and the other section takes the full row.
-Then **05 · certifications**, a full-width list in the same row style: per certificate a thumbnail (Astro `<Image>`)
-that links to the full-size image, title · issuer, an optional one-line note, and the date in the meta column.
+**Degrees:** a timeline of `education.yaml`, newest first. A step has the years in bold (accent when `current`) with
+the `when` lines under them in a right-aligned column, a dot on a vertical line (filled accent with a ring when
+current, hollow otherwise), then the title, the organisation line (icon, name, place), summary and points.
+On phones the line moves to the left edge and years and `when` share one line above the title.
 
-### 5.3 Experience `/experience/` (screenshots `v2/exp-after-view`, `v2/exp-after-full`)
+**Honours and activities:** `honours.yaml` by `group`: Scholarships and Awards side by side, then Certificates, then
+Hackathons and problem solving, each as badge items (icon, title, lines) in two columns. An entry with `certificate`
+ends with "See the certificate".
 
-Page head (§5 intro). Timeline newest first, with the same date rail as Education (§5.2): Cefalo [Associate Software Engineer I (current, full-time) → Software Engineering Trainee (part-time) → Software Engineer Trainee (academic internship)], Fellowship.AI, BARTA Research Lab.
-Then selected projects (image cards with zoom) and toolbox (Web, Mobile, Research, Practice). Projects whose title is a
-placeholder are hidden (§4); toolbox items that are placeholders are dropped, and an empty column with them.
-**Known prototype glitch:** in `experience-desktop-04-projects-GLITCH.jpg` the Cefalo Travel Connect text floats in the right column with
-stray boxes. Do not copy that. With two or more projects, every project card is one card: screenshot (fixed 240px tall, as in `Experience.dc.html`) on top, then meta line, title ↗, one line, stack;
-two cards per row on desktop, one on phones. **A single project renders as one wide card**: media left (screenshot frame, 240px),
-text right, vertically centred; on phones it stacks with the media on top.
+### 5.3 Experience `/experience/` (screenshots `v3/experience-*`, `v3/experience-light-1440-certificate`)
 
-### 5.4 Research `/research/` (screenshot `v2/res-after-full`)
+Two timelines in the same style as Education, from `experience.yaml` by `section`: **Research and AI**, then
+**Software engineering**. A step may also have action links and a certificate link after its summary.
+Then **Skills and tools:** `skills.yaml` as rows of area (bold, 200px column) and text, with hairlines between.
 
-Page head (§5 intro). Interests (3 columns; the `asking:` line hidden while it is a placeholder), publications from collection
-(year column + body: title, authors with "U. K. Tumpa" bold, venue italic serif, TL;DR, link pills for the links that exist).
-No figure frame until a figure exists; TL;DR hidden while it is a placeholder. In progress (thesis; Bangla agents + WorkBench-bangla link),
-talks & posters (hidden while every talk is a placeholder; collaborators then take the full row), collaborators (from Scholar co-authors).
+### 5.4 Research `/research/` (screenshots `v3/research-*`)
 
-### 5.5 Writing `/writing/` and `/writing/<slug>/` (`Writing.dc.html`; screenshots `writing-desktop-01…03`)
+**Publication** ("Publications" once there are two): title (links to the paper), authors with "U. K. Tumpa" bold, venue in italics with the `note` tag
+("First author"), the `text` finding, the method figure at full width (a thumbnail on phones), action links (its
+`links`, then Google Scholar) and the BibTeX entry in a closed `<details>`.
+**Current research:** two columns: drawing, title, `meta`, `text`. **Other research:** `other-research.yaml`, two
+columns. **Interests:** three columns: icon badge, title, one line. **Advisor and collaborators:** `people.yaml` in two
+columns: round avatar with initials (darker for the advisor), name (links out), role, affiliation.
 
-List: featured post card (first `featured: true`), tag filter pills (React island; on phones one horizontally scrolling row), rows with date, title, summary, tag, reading
-time (words / 220, rounded up). Drafts are hidden in production builds. Empty state when no posts. Post page uses `.prose`
-styles, back link, date, tags, reading time, previous/next. Add `/rss.xml` (`@astrojs/rss`).
+### 5.5 Writing `/writing/` and `/writing/<slug>/`
 
-### 5.6 Reading `/reading/` (`Reading.dc.html`, mobile: `MobileReading.dc.html`; screenshots `reading-desktop-01…04`, `reading-light-01-papers`, `mobile-reading-light-01…02`)
+Only restyled for now (shared type, colours and link rule; #138); its own design comes with #136.
+Page head with an RSS link. Featured post card (the newest `featured: true` post; none without one), then "All posts"
+with tag filter pills (React island) over rows of date, title, summary, tags and reading time (words / 220, rounded
+up). Drafts are hidden in production builds. "First post coming soon." when there are no posts. Post page: back link,
+date, tags, reading time, `.prose` styles, previous/next. `/rss.xml` (`@astrojs/rss`).
 
-Page head (§5 intro), counts (books in <year>, papers read, notes written, all computed; "books in <year>" counts books whose
-`finished` date is in the current year). React island: tabs Books / Papers / Articles, status pills all / reading / finished / queued.
-Books render as covers (2:3, spine edge, rule below the title, accent on "reading"); papers/articles as rows with year, title
-(links to the entry's `url` when it has one), source, italic "why", status, "notes →" (links to `/reading/<slug>/` when
-the entry has a body).
-On phones (≤640px) the head follows `MobileReading.dc.html`: crumb "← ~/reading", the one-line lead "Books, papers and articles:
-reading, read, or next." and two counters (no "notes written"). Other pages keep their desktop head copy on phones.
+### 5.6 Reading `/reading/` and `/reading/<slug>/`
+
+Only restyled for now (#138); its own design comes with #135.
+Page head with one line of counts (books in <year>, papers read, notes written, all computed; "books in <year>" counts
+books whose `finished` date is in the current year). React island: tabs Books / Papers / Articles, status pills all /
+reading / finished / queued. Books render as 2:3 covers; papers and articles as rows with year, title (links to the
+entry's `url` when it has one), author, "why", status, and a Notes link to `/reading/<slug>/` when the entry has a body.
 
 ### 5.7 404
 
-On-brand: serif "Lost in context.", link home, dock.
+A page head: "Lost in context." and a link to the home page. Restyled with Writing and Reading (#138).
+
+### 5.8 Projects `/projects/` (screenshots `v3/projects-*`)
+
+Its own page and dock item, from `projects.yaml` by `section`, three cards per row (one per row on phones).
+
+- **Top projects:** cards with an accent-tinted border: drawing, title, `meta`, points, chips (`tags` stronger than
+  `tools`), action links with the GitHub mark on GitHub links.
+- **More AI and machine learning** and **Software engineering:** plain cards: title, `meta`, text, action links.
+  Entries with `more` open under a centred "Show N more" button (N is counted). Entries with `small` are only names
+  in a "Smaller ones:" row at the end of the opened part.
+
+A card lifts 3px on hover. A card without action links carries the outside-link arrow on its title.
 
 ## 6. Responsive & accessibility
 
-- Breakpoints by content, mainly 520 / 640 / 900 / 1280. Mobile reference: `docs/design/MobileHome.dc.html`, `MobileReading.dc.html`.
-- Name stays one line on desktop and never overflows its column (capped at 104px); two lines allowed on phones.
-- Section gaps come from one token, `--section-gap`: 96px on desktop, 64px on phones (< 640px).
+- One layout breakpoint for the redesigned pages: **760px**. Below it every grid is one column, timelines move
+  their line to the left edge and figures switch to their phone version. Also: 520px (dock), 1100px (smaller
+  background file). Writing, Reading and article pages also use 640px until they are redesigned.
 - Semantic landmarks (`header`, `main`, `nav`, `section` with `aria-labelledby`, `footer`), one `h1` per page.
-- Contrast AA in both themes; visible focus ring; all interactive controls are real `<a>`/`<button>`; touch targets ≥ 44px on mobile.
-- `prefers-reduced-motion`: no entrance motion, no parallax, no background drift, no caret blink.
+- Contrast AA in both themes; a link inside a sentence is underlined, so colour is never the only sign (WCAG 1.4.1).
+- Visible focus ring (3px accent); all interactive controls are real `<a>`/`<button>`/`<summary>`.
+- Touch targets on phones: icon links 48px, dock items 42px, action links 42px, expand buttons 40px.
+- Only the theme toggle and the Writing and Reading filters need JavaScript. Lists open with `<details>`, the
+  certificate pop-up is the native Popover API, and without scripts Writing and Reading show every entry.
+- `prefers-reduced-motion`: no smooth scrolling, no dock or back-to-top transition, no card lift, no pop-up animation.
 
 ## 7. Performance & SEO
 
 - Ship zero JS except islands + `motion.ts`; islands use `client:visible` / `client:idle` (theme toggle `client:load`).
-- Fonts: self-hosted with Astro's Fonts API (Google Fonts files), `display: swap`, preloaded. Images: Astro `<Image>` for portrait/screenshots.
-- `<title>`, meta description, canonical, Open Graph per page; `@astrojs/sitemap`; `robots.txt`; favicon.svg.
+- Fonts: self-hosted with Astro's Fonts API (Google Fonts files), `display: swap`, preloaded. Images: Astro `<Image>` for the portrait and the certificates.
+- `<title>`, meta description, canonical, Open Graph per page; one shared preview card, `public/og.png` (1200×630, the Home intro in the light theme); `@astrojs/sitemap`; `robots.txt`; favicon.svg.
 
 ## 8. Acceptance (whole site)
 
-- `npm run build` passes with no type or content-schema errors.
-- Every page matches the prototype layout at 1440, 1024 and 390 widths in both themes. Check by taking Playwright screenshots
-  at 1375×732 and 390×844 and comparing them side by side with `docs/design/screenshots/` (see `docs/PLAN.md` → Visual check).
-  Home, Education, Experience and Research compare at 1440×900 against `docs/design/screenshots/v2/`; their phone and
-  light-theme checks still use the v1 captures.
-- Adding `src/content/writing/my-post.md` and pushing to `main` publishes it with no code changes.
+- `npm run check` and `npm run build` pass with no type or content-schema errors.
+- Home, Research, Experience, Education and Projects match `docs/design/screenshots/v3/` at 1440 (light and dark)
+  and 390 (light): same text, wrapping, spacing, type and colour. Check with `npm run shots`, which writes files with
+  the same names (see `docs/PLAN.md` → Visual check), and open the expandable lists and the certificate pop-up by hand.
+- No console errors, no horizontal overflow and no visible `[placeholder]` text in the production build.
+- Adding an entry to a YAML file, or `src/content/writing/my-post.md`, and releasing it publishes it with no code changes.
 - Lighthouse ≥ 95 on Home (mobile).
 
-## 9. Open content (owner to fill)
+## 9. Open (owner to fill or decide)
 
-cv.pdf (a personal CV, owner to prepare), Fellowship.AI location, interest one-liners, paper PDF, course names and
-one-liners per repo, awards & activities, current book, first posts and reading list.
+`public/cv.pdf` (the CV icon appears once it is there), first posts and the Writing design (#136), reading list and
+the Reading design (#135), a small parallax effect (#134).
