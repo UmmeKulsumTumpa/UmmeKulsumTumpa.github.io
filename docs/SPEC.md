@@ -196,6 +196,7 @@ Content is fully visible with JavaScript disabled.
   publications are newest first; a timeline is newest first within each section. Each step names its own
   organisation, so two roles at one company are two entries.
 - Text fields may use the small markup of `src/lib/inline.ts`: `**bold**`, `[words](/research/)`, `{keep together}`.
+  A bold link has the bold outside: `**[words](/research/)**`.
 - `icon` and `figure` take names from `src/lib/icons.ts` and `src/lib/figures.ts`; an unknown name fails the build.
 - `[Bracketed text]` is placeholder content the owner will fill in. Keep it in the content files and never invent
   replacements. **Production builds hide placeholders; `npm run dev` shows them** (`src/lib/placeholder.ts`; no ad-hoc
