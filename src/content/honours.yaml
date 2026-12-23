@@ -44,7 +44,7 @@
   group: certificate
   icon: chart
   title: Data Science Fellow, Fellowship.AI
-  lines: ["December 2024. "]
+  lines: [December 2024.]
   certificate: fellowship-ai-data-science-fellow
   home: { position: 8, title: Data Science Fellow certificate, line: "Fellowship.AI, December 2024" }
 

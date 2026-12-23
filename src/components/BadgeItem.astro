@@ -12,7 +12,7 @@ const { icon, title, href, lines } = Astro.props;
   <span class="badge"><Icon name={icon} /></span>
   <span class="badge-text">
     <b class="badge-title">{href ? <a href={href}>{title}</a> : title}</b>
-    {lines.map((line, i) => <span><Inline text={line} />{i === lines.length - 1 && <slot />}</span>)}
+    {lines.map((line, i) => <span><Inline text={line} />{i === lines.length - 1 && Astro.slots.has('default') && <>{' '}<slot /></>}</span>)}
     {lines.length === 0 && Astro.slots.has('default') && <span><slot /></span>}
   </span>
 </li>
