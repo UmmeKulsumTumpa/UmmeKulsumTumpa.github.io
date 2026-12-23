@@ -185,7 +185,7 @@ Content is fully visible with JavaScript disabled.
 | `certifications` | `src/content/certifications.yaml` | certificate images for the pop-up: id, title, issuer, date (as shown), image (in `src/assets/certificates/`), alt |
 | `projects` | `src/content/projects.yaml` | id, section[top/ai/software], title, href, meta?, figure?, text?, points[], tags[], tools[], links[], more (behind "Show N more"), small (a name in "Smaller ones"), home? (text of the Home card) |
 | `publications` | `src/content/publications.yaml` | id, title, href, authors[], venue, note? (e.g. "First author"), home (finding on Home), text (finding on Research), thumb?, figure?, links[], bibtex? |
-| `research` | `src/content/research.yaml` | current research: id, title, figure, homeMeta, home (Home), meta, text (Research) |
+| `research` | `src/content/research.yaml` | current research: id, title, figure?, homeMeta, home (Home), meta, text (Research) |
 | `otherResearch` | `src/content/other-research.yaml` | id, title, meta, text |
 | `interests` | `src/content/interests.yaml` | id, icon, title, text |
 | `people` | `src/content/people.yaml` | advisor and collaborators: id, name, initials, href, role, affiliation, advisor |
@@ -232,7 +232,8 @@ Shared pieces:
    entry, the `lead` one larger) and, on the right, the portrait (190×237, `src/assets/portrait.jpg` through Astro
    `<Image>`) with the icon links under it. Phones: a 96×120 portrait left of the name, then the text, then the icons.
 2. **Publication:** from `publications.yaml`: thumbnail drawing on the left; title (links to the paper), authors with
-   "U. K. Tumpa" bold, venue in italics, the `home` finding, action links (its `links`, then "Method and BibTeX" to Research).
+   "U. K. Tumpa" bold, venue in italics, the `home` finding, action links (its `links`, then "Method and BibTeX" to Research,
+   naming only what the paper has there).
 3. **Current research:** `research.yaml` in two columns: drawing, title, `homeMeta`, `home`.
 4. **News** (wider) beside **Honours:** News shows the first six lines of `news.yaml` (date, text), the rest under
    "Earlier news". Honours shows the `honours.yaml` entries that have `home`, by `position`: the first five, the rest

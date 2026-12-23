@@ -14,7 +14,7 @@ const research = keep(await getOrdered('research'), (r) => r.title);
     <div class="grid-2">
       {research.map((r) => (
         <article class="research-item">
-          <Figure name={r.figure} />
+          {r.figure && <Figure name={r.figure} />}
           <h3 class="item-title">{clean(r.title)}</h3>
           {visible(r.meta) && <p class="small"><Inline text={r.meta} /></p>}
           {visible(r.text) && <p><Inline text={r.text} /></p>}

@@ -10,12 +10,16 @@ import { clean, cleanList, keep, visible } from '../../lib/placeholder';
 
 const [paper] = keep(await getOrdered('publications'), (p) => p.title);
 const authors = cleanList(paper?.authors ?? []);
+// What Research adds to this paper; without either there is nothing more to see there.
+const more = [paper?.figure && 'Method', paper?.bibtex && 'BibTeX'].filter(Boolean).join(' and ');
 ---
 
 {paper && (
   <Section id="h-pub" title="Publication" gap="first">
     <article class:list={['home-publication', paper.thumb && 'home-publication-with-thumb']}>
-      {paper.thumb && <a class="home-publication-thumb" href="/research/" aria-label="See how the method works"><Figure name={paper.thumb} /></a>}
+      {paper.thumb && (paper.figure
+        ? <a class="home-publication-thumb" href="/research/" aria-label="See how the method works"><Figure name={paper.thumb} /></a>
+        : <div class="home-publication-thumb"><Figure name={paper.thumb} /></div>)}
       <div>
         <h3 class="item-title"><a href={paper.href}>{clean(paper.title)}</a></h3>
         <p class="small">
@@ -23,7 +27,7 @@ const authors = cleanList(paper?.authors ?? []);
           {visible(paper.venue) && <i>{clean(paper.venue)}</i>}
         </p>
         {visible(paper.home) && <p><Inline text={paper.home} /></p>}
-        <ActionLinks links={[...paper.links, { label: 'Method and BibTeX', href: '/research/' }]} />
+        <ActionLinks links={more ? [...paper.links, { label: more, href: '/research/' }] : paper.links} />
       </div>
     </article>
   </Section>

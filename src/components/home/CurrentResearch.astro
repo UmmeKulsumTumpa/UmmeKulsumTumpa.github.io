@@ -14,7 +14,7 @@ const topics = keep(await getOrdered('research'), (topic) => topic.home).filter(
     <div class="grid-2 home-research">
       {topics.map((topic) => (
         <article>
-          <Figure name={topic.figure} />
+          {topic.figure && <Figure name={topic.figure} />}
           <h3 class="item-title">{clean(topic.title)}</h3>
           {visible(topic.homeMeta) && <p class="small"><Inline text={topic.homeMeta} /></p>}
           <p><Inline text={topic.home} /></p>

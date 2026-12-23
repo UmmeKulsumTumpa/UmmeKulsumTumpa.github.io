@@ -170,7 +170,7 @@ const research = defineCollection({
   schema: z.object({
     id: z.string(),
     title: z.string(),
-    figure: z.enum(figureNames),
+    figure: z.enum(figureNames).optional(), // a new topic can start without a drawing
     homeMeta: z.string(),
     home: z.string(),
     meta: z.string(),
