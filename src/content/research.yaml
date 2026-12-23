@@ -1,0 +1,16 @@
+# Current research: `home` and `homeMeta` show on Home, `text` and `meta` on Research. Figures: src/lib/figures.ts.
+# Text may use **bold**, [link](/research/) and {keep together} (src/lib/inline.ts).
+- id: adaptive-inference
+  title: Adaptive inference for efficient LLMs
+  figure: adaptive
+  homeMeta: M.Sc. thesis, since July 2026
+  home: "A standard model runs every token through all of its layers, easy or hard. I study how to **spend that compute where an input needs it**."
+  meta: "M.Sc. thesis with [Dr. Ahmedul Kabir](https://iit.du.ac.bd/about_iit/individual_teacher/67), since July 2026"
+  text: "A standard language model runs every token through all of its layers, whether the token is easy or hard. I study how to **spend that compute where an input needs it**, not uniformly."
+- id: bangla-agents
+  title: LLM agents in Bangla
+  figure: agent
+  homeMeta: BARTA Research Lab, in preparation
+  home: "**Do agents fail more when instructed in Bangla?** We compare the same [WorkBench](https://github.com/olly-styles/WorkBench) tasks (COLM 2024) in both languages."
+  meta: "[BARTA Research Lab](https://barta-research-lab.github.io/), in preparation"
+  text: "**Do agents fail more when instructed in Bangla?** An agent gets the same office tasks, from [WorkBench](https://github.com/olly-styles/WorkBench) (COLM 2024), in both languages. **Pilot runs are done** on two open models, 90 tasks each. [Code](https://github.com/UmmeKulsumTumpa/WorkBench-bangla)"

@@ -57,7 +57,7 @@ function Books({ list }: { list: Item[] }) {
           </>
         );
         return (
-          <li key={b.href} className={cx('rd-book-item', `rd-is-${b.status}`, BOOK_STAGGER[i % 4])} data-anim="up">
+          <li key={b.href} className={cx('rd-book-item', `rd-is-${b.status}`, BOOK_STAGGER[i % 4])}>
             {b.notes ? <a className="rd-book" href={b.href}>{inner}</a> : <div className="rd-book">{inner}</div>}
           </li>
         );
@@ -71,7 +71,7 @@ function Rows({ list }: { list: Item[] }) {
   return (
     <ul className="rd-rows">
       {list.map((r, i) => (
-        <li key={r.href} className={cx('rd-row', ROW_STAGGER[Math.min(i, ROW_STAGGER.length - 1)])} data-anim="from-right">
+        <li key={r.href} className={cx('rd-row', ROW_STAGGER[Math.min(i, ROW_STAGGER.length - 1)])}>
           <span className="rd-row-year">{r.year}</span>
           <span className="rd-row-main">
             <span className="rd-row-title">

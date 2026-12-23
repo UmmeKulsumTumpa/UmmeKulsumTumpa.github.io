@@ -7,7 +7,7 @@ const meta = post && ['featured', ...post.data.tags, `${readingTime(post)} min`]
 ---
 
 {post && (
-  <section class="wr-featured" data-anim="zoom" aria-labelledby="h-featured">
+  <section class="wr-featured" aria-labelledby="h-featured">
     <a class="wr-card" href={postHref(post)}>
       <div class="wr-card-text">
         <div class="wr-card-meta">{meta}</div>

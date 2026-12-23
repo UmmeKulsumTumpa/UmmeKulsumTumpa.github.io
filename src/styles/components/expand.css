@@ -1,0 +1,38 @@
+/* A list with more to show (src/components/Expand.astro). The extra items continue the list, and the button sits
+   below everything. No JS needed: the button is a <details>, and :has() shows the items before it. */
+@supports selector(:has(a)) {
+  .expand-rest { display: none; }
+  .expand:has(> .expand-toggle[open]) > .expand-rest { display: block; }
+}
+/* Long lists scroll inside this height instead of making the page longer (News and Honours on Home). */
+.expand-rest-scroll { max-height: 340px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--scrollbar) transparent; }
+
+.expand-button {
+  display: flex; align-items: center; gap: 9px; width: fit-content; margin-left: -9px; padding: 9px; list-style: none;
+  font-size: 14.5px; line-height: 22px; color: var(--muted); cursor: pointer;
+}
+.expand-button::-webkit-details-marker { display: none; }
+.expand-button:hover { color: var(--accent); }
+.expand-button:focus-visible { outline-width: 2px; outline-offset: -2px; }
+.expand-button::after {
+  content: ''; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+[open] > .expand-button::after { margin-top: 4px; transform: rotate(225deg); }
+.expand-less, .expand-toggle[open] .expand-more { display: none; }
+.expand-toggle[open] .expand-less { display: inline; }
+
+/* Centred pill, for lists of cards. */
+.expand-button-pill {
+  display: block; margin: 24px auto 0; padding: 10px 20px; border: 1px solid var(--border); border-radius: 99px; background: var(--glass); font-weight: 500;
+}
+.expand-button-pill::after { display: inline-block; margin: 0 2px 3px 10px; }
+[open] > .expand-button-pill::after { margin: 0 2px -1px 10px; }
+
+/* Fade the last line of the scroll box until its end is reached. */
+@supports (animation-timeline: scroll()) {
+  .expand-rest-scroll { animation: expand-fade linear; animation-timeline: scroll(self); }
+  @keyframes expand-fade {
+    0%, 96% { -webkit-mask-image: linear-gradient(black calc(100% - 30px), transparent); mask-image: linear-gradient(black calc(100% - 30px), transparent); }
+    100% { -webkit-mask-image: none; mask-image: none; }
+  }
+}

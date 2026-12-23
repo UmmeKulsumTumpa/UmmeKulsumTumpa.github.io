@@ -1,0 +1,35 @@
+---
+// Email, CV, Google Scholar, GitHub, LinkedIn as icons with a tooltip: under the portrait and in the footer.
+// The CV shows as soon as public/cv.pdf exists; until then a link to it would be a dead end.
+import { existsSync } from 'node:fs';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const hasCv = existsSync('public/cv.pdf');
+---
+
+<ul class="icon-links" role="list">
+  <li>
+    <a class="icon-link" href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={22} stroke={1.6} /><span class="icon-link-tip" aria-hidden="true">Email</span></a>
+  </li>
+  {hasCv && (
+    <li>
+      <a class="icon-link" href={site.links.cv} aria-label="CV (PDF)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5zM14.5 2v5.5H20" /><text class="icon-link-cv" x="12" y="18">CV</text>
+        </svg><span class="icon-link-tip" aria-hidden="true">CV</span>
+      </a>
+    </li>
+  )}
+  <li>
+    <a class="icon-link" href={site.links.scholar} aria-label="Google Scholar">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" /></svg><span class="icon-link-tip" aria-hidden="true">Google Scholar</span>
+    </a>
+  </li>
+  <li>
+    <a class="icon-link" href={site.links.github} aria-label="GitHub"><Icon name="github" size={22} stroke={1.6} /><span class="icon-link-tip" aria-hidden="true">GitHub</span></a>
+  </li>
+  <li>
+    <a class="icon-link" href={site.links.linkedin} aria-label="LinkedIn"><Icon name="linkedin" size={22} stroke={1.6} /><span class="icon-link-tip" aria-hidden="true">LinkedIn</span></a>
+  </li>
+</ul>

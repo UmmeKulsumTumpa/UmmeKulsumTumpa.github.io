@@ -8,9 +8,9 @@
  */
 export const SHOW_PLACEHOLDERS: boolean = import.meta.env.DEV;
 
-const TOKEN = /\[[^[\]\n]+\]/;
+const TOKEN = /\[[^[\]\n]+\](?!\()/; // not a [link](url), see inline.ts
 // A token with the separator on either side of it, if any.
-const TOKEN_IN_TEXT = /( · | → )?\[[^[\]\n]+\]( · | → )?/g;
+const TOKEN_IN_TEXT = /( · | → )?\[[^[\]\n]+\](?!\()( · | → )?/g;
 
 /** True when the whole (trimmed) string is one [ ... ] token. */
 export function isPlaceholder(s?: string): boolean {

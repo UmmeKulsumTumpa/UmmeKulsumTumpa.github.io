@@ -1,0 +1,7 @@
+# "Skills and tools" on Experience, one row per entry. The bold part is what she is strongest in.
+- { id: llm, area: LLMs and NLP, text: "**Fine-tuning (QLoRA), RAG and agent evaluation** with PyTorch, Hugging Face, ChromaDB, scikit-learn and pandas" }
+- { id: languages, area: Languages, text: "**Python and TypeScript**, also JavaScript, Dart, SQL, Java and C++" }
+- { id: backend, area: Backend, text: "**Node.js and Express**, with PostgreSQL, Knex, FastAPI and Stripe" }
+- { id: frontend, area: Frontend, text: "**React and Next.js**, with Tailwind CSS and Ant Design" }
+- { id: mobile, area: Mobile, text: "**Flutter**, with Firebase" }
+- { id: practice, area: Practice, text: "**Spec-driven and agent-assisted development** with Claude Code skills and hooks, and code review" }

@@ -1,7 +1,7 @@
 /* Reading page (src/pages/reading.astro). Counters in the head; phones per MobileReading.dc.html. */
 .reading-stats { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 24px 56px; }
 .reading-stat-n { font-family: var(--serif); font-size: 48px; line-height: 1; }
-.reading-stat-label { margin-top: 6px; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+.reading-stat-label { margin-top: 6px; font-family: var(--sans); font-size: 12px; color: var(--faint); }
 
 @media (max-width: 640px) {
   /* Phones drop the § label on this page only (MobileReading.dc.html); the title takes its place. */
@@ -24,17 +24,17 @@
 .rd-tabs { display: inline-flex; padding: 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
 .rd-tab {
   min-height: 40px; padding: 0 18px; border: 0; border-radius: 9px; background: transparent;
-  color: var(--muted); font-family: var(--mono); font-size: 13px; cursor: pointer;
+  color: var(--muted); font-family: var(--sans); font-size: 13px; cursor: pointer;
 }
 .rd-tab[aria-selected='true'] { background: var(--bg); color: var(--text); }
 .rd-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .rd-pill { min-height: 36px; }
-.rd-empty { margin-top: 40px; font-family: var(--mono); font-size: 13px; color: var(--faint); }
+.rd-empty { margin-top: 40px; font-family: var(--sans); font-size: 13px; color: var(--faint); }
 /* without JS every kind is stacked under its own heading */
 .rd-kind-label { margin-top: 40px; font-weight: 400; }
 
 /* status: pill on desktop, plain coloured text on phones */
-.rd-status { font-family: var(--mono); font-size: 11px; border: 1px solid var(--pill-border); border-radius: 999px; padding: 2px 10px; }
+.rd-status { font-family: var(--sans); font-size: 11px; border: 1px solid var(--pill-border); border-radius: 999px; padding: 2px 10px; }
 .rd-status-reading { color: var(--accent); }
 .rd-status-finished { color: var(--text); }
 .rd-status-queued { color: var(--muted); }
@@ -66,20 +66,20 @@ a.rd-book:focus-visible .rd-cover { outline: 2px solid var(--accent); outline-of
 .rd-cover-rule { margin-top: auto; height: 1px; background: var(--border); }
 .rd-is-reading .rd-cover-rule { background: var(--accent); }
 .rd-cover-title { font-family: var(--serif); font-size: 24px; line-height: 1.1; }
-.rd-cover-author { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.rd-cover-author { font-family: var(--sans); font-size: 11px; color: var(--muted); }
 .rd-book-meta { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.rd-book-topic { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+.rd-book-topic { font-family: var(--sans); font-size: 12px; color: var(--faint); }
 
 /* papers / articles: rows */
 .rd-rows { margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
 .rd-row { display: flex; flex-wrap: wrap; gap: 6px 28px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--border); }
-.rd-row-year { flex: 0 0 64px; font-family: var(--mono); font-size: 13px; color: var(--faint); }
+.rd-row-year { flex: 0 0 64px; font-family: var(--sans); font-size: 13px; color: var(--faint); }
 .rd-row-main { flex: 1 1 460px; min-width: 0; }
 .rd-row-title { display: block; font-size: 18px; font-weight: 500; }
 .rd-row-source { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
 .rd-row-why { display: block; margin-top: 8px; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--muted); }
 .rd-row-side { flex: 0 0 auto; display: flex; gap: 14px; align-items: center; }
-.rd-notes { font-family: var(--mono); font-size: 12px; color: var(--text); }
+.rd-notes { font-family: var(--sans); font-size: 12px; color: var(--text); }
 
 /* phones (MobileReading.dc.html); pills grow to 44px touch targets, tabs get a 44px hit area from .tap-target (SPEC §6) */
 @media (max-width: 640px) {

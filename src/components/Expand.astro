@@ -1,0 +1,28 @@
+---
+// A list that shows its first items, with a button below for the rest (styles: expand.css, behaviour: motion.ts).
+// Put the first items in the default slot and the others in the "rest" slot; the rest continues the same list.
+interface Props {
+  more: string; // button text while closed, e.g. "Earlier news"
+  less?: string;
+  /** Long lists: the extra items scroll in a box of fixed height instead of making the page longer. */
+  scroll?: boolean;
+  /** Centred pill button, for lists of cards. */
+  pill?: boolean;
+}
+const { more, less = 'Show less', scroll = false, pill = false } = Astro.props;
+const hasRest = Astro.slots.has('rest');
+---
+
+{hasRest ? (
+  <div class="expand">
+    <slot />
+    <div class:list={['expand-rest', scroll && 'expand-rest-scroll']}><slot name="rest" /></div>
+    <details class="expand-toggle">
+      <summary class:list={['expand-button', pill && 'expand-button-pill']}>
+        <span class="expand-more">{more}</span><span class="expand-less">{less}</span>
+      </summary>
+    </details>
+  </div>
+) : (
+  <slot />
+)}

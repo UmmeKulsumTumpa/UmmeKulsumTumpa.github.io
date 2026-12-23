@@ -1,53 +1,59 @@
-# Newest first. Same organisation = one entry with several roles (shown as connected dots).
-# The first role inside an entry is the newest. Mark the role you hold now with `current: true`.
-
-- id: cefalo
-  org: Cefalo Bangladesh
-  short: C
-  url: https://cefalo.com
-  location: Dhaka
-  span: "2025 → now"
-  roles:
-    - title: Associate Software Engineer I
-      type: full-time
-      start: "Feb 2026"
-      current: true
-      bullets:
-        - "Full-stack developer (backend, frontend and mobile) on a client's booking platform live in several European countries: group bookings with partial-failure recovery, saved payment methods charged later with Stripe, and a token-authenticated API for a partner system."
-        - "Spec-driven, agent-assisted development: Claude Code skills that standardise how backend functions and their tests are generated, saving about 20% of the time on repetitive backend work."
-    - title: Software Engineering Trainee
-      type: part-time, alongside the B.Sc.
-      start: "Sep 2025"
-      end: "Feb 2026"
-      bullets:
-        - "Cefalo's company-wide HR platform: five production modules built in Next.js from Figma designs, a layered frontend architecture, and role-based access control for HR, managers and employees."
-        - "An in-house applicant tracking system: a redesigned UI system with Ant Design theming, large data tables that stay usable on every screen size, and fixes to state and data-loading bugs."
-    - title: Software Engineer Trainee
-      type: academic internship
-      start: "Mar 2025"
-      end: "Aug 2025"
-      summary: "Six-month academic internship: technologies and industry practice, teamwork and self-management."
+# Experience timeline. Newest first within each section (research | engineering); one entry = one step.
+# A new job: add an entry at the top of its section, set `current: true`, and give the old one an end.
+# Text may use **bold**, [link](/research/) and {keep together} (src/lib/inline.ts).
+- id: barta-researcher
+  section: research
+  years: "2023 – now"
+  when: [since November]
+  current: true
+  title: Researcher
+  org: { name: BARTA Research Lab, url: "https://barta-research-lab.github.io/", icon: lab, place: "IIT, University of Dhaka" }
+  points:
+    - "**First-author paper at IEEE BigData 2025**: an LLM-based analysis of 54.5K Reddit posts on Alzheimer's and dementia."
+    - "**LLM agents in Bangla**: do agents fail more when instructed in Bangla than in English? In preparation."
+    - "**RAG and LLM fine-tuning** for Bangla NLP tasks."
+    - "Contributed to a survey of **stemming across 11 languages**."
 
 - id: fellowship-ai
-  org: Fellowship.AI
-  short: F
-  location: "[remote]"
-  span: "2024"
-  roles:
-    - title: Data Science Fellow
-      type: professional certificate
-      start: "Oct 2024"
-      end: "Dec 2024"
-      summary: "Capstone project: Causal Competitor Analysis for Retail. Completed the program and earned the certification."
+  section: research
+  years: "2024"
+  when: [October to December]
+  title: Data Science Fellow
+  org: { name: Fellowship.AI, url: "https://www.linkedin.com/company/fellowship-ai", icon: company, place: professional certificate }
+  summary: "Completed the program with a capstone project, **Causal Competitor Analysis for Retail**."
+  certificate: fellowship-ai-data-science-fellow
 
-- id: barta
-  org: BARTA Research Lab, IIT, University of Dhaka
-  short: BARTA
-  location: Dhaka
-  span: "2023 → now"
-  roles:
-    - title: Researcher
-      start: "Nov 2023"
-      current: true
-      summary: "NLP, LLMs and AI agents: LLM-based analysis of health discussions on social media (first author, IEEE BigData 2025), cross-lingual evaluation of LLM agents in Bangla, and RAG and LLM fine-tuning for Bangla NLP tasks. Also contributed to a survey of stemming approaches across 11 languages."
-      link: { label: "see research →", href: /research/ }
+- id: cefalo-associate
+  section: engineering
+  years: "2026 – now"
+  when: ["since February,", full-time]
+  current: true
+  title: Associate Software Engineer I
+  org: { name: Cefalo Bangladesh, url: "https://cefalo.com", icon: company, place: Dhaka }
+  summary: "Backend, frontend and mobile work for Cefalo's client [EAGL](https://eagl.app), a golf cart booking platform **live in several European countries**."
+  points:
+    - "**Group bookings** that recover when part of the booking fails."
+    - "**Saved payment methods** charged later with Stripe."
+    - "**Partner API** with token authentication."
+    - "**About 20% less time on repetitive backend work**, with Claude Code skills that standardise functions and their tests."
+
+- id: cefalo-trainee
+  section: engineering
+  years: "2025 – 2026"
+  when: ["September to February,", part-time]
+  title: Software Engineering Trainee
+  org: { name: Cefalo Bangladesh, url: "https://cefalo.com", icon: company, place: "Dhaka, alongside the B.Sc." }
+  points:
+    - "**Five production modules** of a company-wide HR platform in Next.js, with role-based access for HR, managers and employees."
+    - "**Redesigned UI system** for an in-house applicant tracking system, with large data tables that stay usable on every screen size."
+
+- id: cefalo-intern
+  section: engineering
+  years: "2025"
+  when: ["March to August,", internship]
+  title: Software Engineer Trainee
+  org: { name: Cefalo Bangladesh, url: "https://cefalo.com", icon: company, place: Dhaka }
+  summary: "Six-month academic internship, where I built **Cefalo Travel Connect**, a web app that helps colleagues plan trips together. They keep wishlists of places, see where their wishlists overlap and turn them into shared travel plans. The API uses Express, TypeScript, Knex and PostgreSQL; the frontend uses React and Tailwind."
+  links:
+    - { label: API code, href: "https://github.com/UmmeKulsumTumpa/CefaloTravelConnect/tree/feature/issue-12/code-review" }
+    - { label: Frontend code, href: "https://github.com/UmmeKulsumTumpa/ctc-frontend/tree/feature/issue-9/integrated-modules" }

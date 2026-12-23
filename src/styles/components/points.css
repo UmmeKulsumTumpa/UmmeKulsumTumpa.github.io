@@ -1,0 +1,5 @@
+/* Short bullet list (src/components/Points.astro). */
+.points { margin: 7px 0 0; padding: 0; list-style: none; }
+.points li { position: relative; padding-left: 16px; font-family: var(--serif); font-size: 15px; line-height: 23.5px; color: var(--body); text-wrap: pretty; }
+.points li + li { margin-top: 3px; }
+.points li::before { content: ''; position: absolute; left: 1px; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--fig-strong); }

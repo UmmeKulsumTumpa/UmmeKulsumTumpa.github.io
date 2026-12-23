@@ -1,0 +1,5 @@
+# "Other research" on Research.
+- { id: rag, title: RAG and fine-tuning for Bangla, meta: BARTA Research Lab, text: "Retrieval-augmented generation and LLM fine-tuning for Bangla NLP tasks." }
+- { id: stemming, title: Stemming across 11 languages, meta: BARTA Research Lab, text: "I contributed to a survey of stemming approaches." }
+- { id: cross-lingual, title: Cross-lingual LLM agents, meta: "M.Sc., Research Methodology", text: "A systematic review of the field." }
+- { id: prompt-injection, title: Prompt-injection robustness, meta: "M.Sc., Software Security", text: "How well coding agents resist injected instructions." }

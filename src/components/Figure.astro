@@ -1,0 +1,34 @@
+---
+// A line drawing by name (content files choose it with `figure:`), in its frame. Some have a simpler phone version.
+import AdaptivePhone from './figures/AdaptivePhone.astro';
+import AdaptiveWide from './figures/AdaptiveWide.astro';
+import AgentPhone from './figures/AgentPhone.astro';
+import AgentWide from './figures/AgentWide.astro';
+import Chatbot from './figures/Chatbot.astro';
+import ChessSearch from './figures/ChessSearch.astro';
+import MethodWide from './figures/MethodWide.astro';
+import PaperThumb from './figures/PaperThumb.astro';
+import WumpusWorld from './figures/WumpusWorld.astro';
+import type { FigureName } from '../lib/figures';
+
+interface Props {
+  name: FigureName;
+  /** Without the frame, for drawings inside a card. */
+  bare?: boolean;
+}
+const { name, bare = false } = Astro.props;
+---
+
+{name === 'adaptive' && (
+  <div class="figure"><div class="figure-wide"><AdaptiveWide /></div><div class="figure-phone"><AdaptivePhone /></div></div>
+)}
+{name === 'agent' && (
+  <div class="figure"><div class="figure-wide"><AgentWide /></div><div class="figure-phone"><AgentPhone /></div></div>
+)}
+{name === 'paper' && <div class="figure"><PaperThumb /></div>}
+{name === 'method' && (
+  <figure class="figure-method"><div class="figure figure-wide"><MethodWide /></div><div class="figure figure-method-phone"><PaperThumb /></div></figure>
+)}
+{name === 'chatbot' && <div class={bare ? undefined : 'figure'}><Chatbot /></div>}
+{name === 'chess' && <div class={bare ? undefined : 'figure'}><ChessSearch /></div>}
+{name === 'wumpus' && <div class={bare ? undefined : 'figure'}><WumpusWorld /></div>}

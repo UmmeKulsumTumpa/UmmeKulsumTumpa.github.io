@@ -1,0 +1,20 @@
+/* Email, CV, Scholar, GitHub, LinkedIn (src/components/IconLinks.astro): under the portrait and in the footer. */
+.icon-links { display: flex; margin: 0; padding: 0; list-style: none; }
+.icon-links li { flex: 1 1 0; }
+.icon-link {
+  position: relative; display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 10px;
+  color: var(--muted); text-decoration-line: none; transition: color 0.15s, background 0.15s;
+}
+.icon-link:hover, .icon-link:focus-visible { color: var(--accent); background: var(--field); }
+.icon-link-cv { font-size: 8.6px; font-weight: 700; text-anchor: middle; fill: currentColor; stroke: none; }
+.icon-link-tip {
+  position: absolute; z-index: 3; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); padding: 5px 10px;
+  border: 1px solid var(--dock-border); border-radius: 8px; background: var(--dock-tip-bg); color: var(--text);
+  font-size: 14px; line-height: 18px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.15s;
+}
+.icon-link:hover .icon-link-tip, .icon-link:focus-visible .icon-link-tip { opacity: 1; }
+
+@media (max-width: 760px) {
+  .icon-link { height: 48px; }
+  .icon-link-tip { display: none; }
+}

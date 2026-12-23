@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+// Page lead: shown under the title and used as the meta description.
+const lead = 'AI systems and web apps I have built, alone and in teams.';
+---
+<Base title="Projects" description={lead} active="projects">
+  <main>
+    <PageHead title="Projects">{lead}</PageHead>
+  </main>
+</Base>

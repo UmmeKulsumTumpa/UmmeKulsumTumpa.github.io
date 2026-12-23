@@ -1,49 +1,34 @@
-# Newest first. Same institution = one entry with several degrees (connected dots).
+# Education timeline, newest first; one entry = one degree.
+# Text may use **bold**, [link](/research/) and {keep together} (src/lib/inline.ts).
+- id: msc
+  years: "2026 – now"
+  when: [since July]
+  current: true
+  title: M.Sc. in Software Engineering (thesis)
+  org: { name: Institute of Information Technology (IIT), url: "https://iit.du.ac.bd", icon: university, place: University of Dhaka }
+  summary: "Thesis on [adaptive inference for efficient LLMs](/research/), advised by **Dr. Ahmedul Kabir**. Course research:"
+  points:
+    - "**Cross-lingual LLM agents**, a systematic review (Research Methodology)."
+    - "**Prompt-injection robustness** of coding agents (Software Security)."
+    - "**Modelling with Alloy** (Formal Methods)."
 
-- id: iit-du
-  org: Institute of Information Technology, University of Dhaka
-  short: IIT
-  url: https://iit.du.ac.bd
-  location: Dhaka
-  span: "2022 → now"
-  roles:
-    - title: M.Sc. in Software Engineering (thesis)
-      start: "Jul 2026"
-      current: true
-      type: "supervised by Dr. Ahmedul Kabir"
-      details:
-        - { label: thesis, value: Adaptive inference for efficient LLMs }
-      courses:
-        - { name: Research Methodology, note: Systematic review of cross-lingual LLM agents }
-        - { name: Software Security, note: Prompt-injection robustness of coding agents }
-        - { name: Formal Methods, note: Modelling with Alloy }
-      # Thesis progress in % (0-100): the bar on the Home education tile.
-      progress: 20
-    - title: B.Sc. in Software Engineering
-      start: "2022"
-      end: Feb 2026
-      type: "CGPA 3.92 / 4.00"
-      details:
-        - { label: capstone (SPL-3), value: Voices of Care }
-        # {projects} is replaced with the number of entries in course-projects.yaml.
-        - { label: course projects, value: "{projects} on GitHub ↓", href: "#course-projects" }
+- id: bsc
+  years: "2022 – 2026"
+  when: [completed in February]
+  title: B.Sc. in Software Engineering
+  org: { name: Institute of Information Technology (IIT), url: "https://iit.du.ac.bd", icon: university, place: University of Dhaka }
+  summary: "**CGPA 3.92 / 4.00.** My capstone, Voices of Care, became a [first-author paper at IEEE BigData 2025](/research/)."
 
-- id: college
-  org: BPATC School & College
-  short: C
-  location: Dhaka
-  span: "2020"
-  roles:
-    - title: Higher Secondary Certificate (HSC) · Science
-      start: "2020"
-      type: "GPA 5.00 / 5.00 · Dhaka board"
+- id: hsc
+  years: "2020"
+  when: [completed]
+  title: Higher Secondary Certificate (HSC), Science
+  org: { name: BPATC School & College, icon: university, place: Dhaka board }
+  summary: "**GPA 5.00 / 5.00.**"
 
-- id: school
-  org: Dhamrai Hardinge Govt. High School & College
-  short: S
-  location: Dhaka
-  span: "2018"
-  roles:
-    - title: Secondary School Certificate (SSC) · Science
-      start: "2018"
-      type: "GPA 5.00 / 5.00 · Dhaka board"
+- id: ssc
+  years: "2018"
+  when: [completed]
+  title: Secondary School Certificate (SSC), Science
+  org: { name: Dhamrai Hardinge Govt. High School & College, icon: university, place: Dhaka board }
+  summary: "**GPA 5.00 / 5.00.**"

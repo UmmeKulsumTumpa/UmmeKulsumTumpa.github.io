@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { Font } from 'astro:assets';
+import BackToTop from '../components/BackToTop.astro';
 import Dock from '../components/Dock.astro';
 import Footer from '../components/Footer.astro';
 import { site, type NavId } from '../data/site';
@@ -19,17 +20,17 @@ const { title, description = site.description, active, noindex = false, ogType =
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
 // Not on noindex pages: the 404 page has no real URL of its own to point at.
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// Shared social preview card (public/og.png, 1200×630): name + role on the dark background.
+// Shared social preview card (public/og.png, 1200×630): name + role in the site's look.
 const ogImage = new URL('/og.png', Astro.site);
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Before paint: mark that JS runs (html[data-js]: CSS can lay islands out as they will hydrate),
-         apply the saved theme (no flash of the wrong colours), then preload
+         apply the saved theme, light on a first visit (no flash of the wrong colours), then preload
          the full-size background for that theme (phones use the 1920 WebP instead). -->
     <script is:inline>
       (function () {
@@ -43,28 +44,10 @@ const ogImage = new URL('/og.png', Astro.site);
         link.rel = 'preload';
         link.as = 'image';
         link.type = 'image/avif';
-        link.href = '/bg/background-' + (root.dataset.theme === 'light' ? 'light' : 'dark') + '.avif';
+        link.href = '/bg/background-' + root.dataset.theme + '.avif';
         link.media = '(min-width: 1101px)';
         link.setAttribute('fetchpriority', 'high');
         document.head.appendChild(link);
-      })();
-    </script>
-    <!-- Before paint: start [data-anim] content in its hidden entrance state so it never shows, hides, then
-         animates in (#36). Only when motion is allowed and IntersectionObserver exists, as in motion.ts.
-         motion.ts marks html[data-motion="on"]; it is a deferred module, so if it has not started by
-         DOMContentLoaded it never will, and everything is shown again. JS disabled: nothing is hidden. -->
-    <script is:inline>
-      (function () {
-        var root = document.documentElement;
-        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        root.setAttribute('data-anim-ready', '');
-        document.addEventListener('DOMContentLoaded', function () {
-          setTimeout(function () {
-            if (root.getAttribute('data-motion') === 'on') return;
-            root.removeAttribute('data-anim-ready');
-            root.setAttribute('data-motion', 'off');
-          }, 0);
-        });
       })();
     </script>
     <title>{fullTitle}</title>
@@ -84,9 +67,8 @@ const ogImage = new URL('/og.png', Astro.site);
     <meta property="og:image:alt" content={`${site.name} · ${site.role}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <Font cssVariable="--font-instrument-serif" preload />
-    <Font cssVariable="--font-plex-sans" preload />
-    <Font cssVariable="--font-plex-mono" preload />
+    <Font cssVariable="--font-anek-latin" preload />
+    <Font cssVariable="--font-source-serif" preload={[{ style: 'normal' }]} />
   </head>
   <body id="top">
     <div class="bg" aria-hidden="true">
@@ -97,6 +79,7 @@ const ogImage = new URL('/og.png', Astro.site);
     <slot />
 
     <Footer />
+    <BackToTop />
     <Dock active={active} />
     <script>
       import '../scripts/motion.ts';

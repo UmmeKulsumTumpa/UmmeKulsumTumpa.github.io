@@ -1,0 +1,7 @@
+/* Icon + title + lines (src/components/BadgeItem.astro): honours, hackathons, people. */
+.badge { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 11px; background: var(--field); color: var(--muted); }
+.badge-list { display: grid; gap: 14px; margin: 16px 0 0; padding: 0; list-style: none; }
+.badge-item { display: flex; align-items: flex-start; gap: 12px; }
+.badge-text { display: flex; flex-direction: column; min-width: 0; font-size: 14px; line-height: 20px; color: var(--muted); }
+.badge-text > span { display: block; text-wrap: pretty; }
+.badge-title { font-size: 15.5px; line-height: 21px; font-weight: 600; color: var(--text); text-wrap: balance; }

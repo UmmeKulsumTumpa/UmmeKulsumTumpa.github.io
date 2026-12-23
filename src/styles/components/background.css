@@ -3,6 +3,7 @@
    match the approved design: violet top-left, slate right, deep violet bottom).
    Baked images avoid three 140px CSS blurs, which are expensive on phones.
    Layers, back to front: page colour (body) -> .bg-image -> .grain.
+   It stays completely still: the content scrolls over it.
 */
 .bg {
   position: fixed;
@@ -14,7 +15,7 @@
 
 .bg-image {
   position: absolute;
-  inset: -4%;                       /* bleed so the slow drift never shows an edge */
+  inset: -4%;
   background-color: var(--bg);
   background-size: cover;
   background-position: center;
@@ -23,8 +24,6 @@
     url('/bg/background-dark.avif') type('image/avif'),
     url('/bg/background-dark.webp') type('image/webp')
   );
-  animation: bg-drift 40s ease-in-out infinite alternate;
-  will-change: transform;
 }
 
 [data-theme='light'] .bg-image {
@@ -57,12 +56,4 @@
   opacity: var(--grain-opacity, 0.6);
   background-image: url('/grain.webp');
   background-size: 128px 128px;
-}
-
-@keyframes bg-drift {
-  to { transform: translate3d(2%, 1.5%, 0) scale(1.04); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bg-image { animation: none; }
 }

@@ -1,15 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/home/Hero.astro';
-import News from '../components/home/News.astro';
-import SiteIndex from '../components/home/SiteIndex.astro';
-import TokenStrip from '../components/home/TokenStrip.astro';
+import { site } from '../data/site';
 ---
 <Base active="home">
   <main>
-    <Hero />
-    <News />
-    <SiteIndex />
-    <TokenStrip />
+    <div class="container page-head"><h1 class="page-title">{site.name}</h1></div>
   </main>
 </Base>
