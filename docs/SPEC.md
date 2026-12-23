@@ -304,7 +304,8 @@ A card lifts 3px on hover. A card without action links carries the outside-link 
 - Semantic landmarks (`header`, `main`, `nav`, `section` with `aria-labelledby`, `footer`), one `h1` per page.
 - Contrast AA in both themes; a link inside a sentence is underlined, so colour is never the only sign (WCAG 1.4.1).
 - Visible focus ring (3px accent); all interactive controls are real `<a>`/`<button>`/`<summary>`.
-- Touch targets on phones: icon links 48px, dock items 42px, action links 42px, expand buttons 40px.
+- Touch targets on phones: 44px or more for controls that stand alone (`.tap-target`, the pills and tabs of Writing
+  and Reading, icon links at 48px); as in the prototype, dock items and action links are 42px and expand buttons 40px.
 - Only the theme toggle and the Writing and Reading filters need JavaScript. Lists open with `<details>`, the
   certificate pop-up is the native Popover API, and without scripts Writing and Reading show every entry.
 - `prefers-reduced-motion`: no smooth scrolling, no dock or back-to-top transition, no card lift, no pop-up animation.
