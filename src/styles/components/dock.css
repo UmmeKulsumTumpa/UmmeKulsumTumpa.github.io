@@ -1,7 +1,4 @@
-/* Floating macOS-style dock (src/components/Dock.astro + islands/ThemeToggle.tsx).
-   The theme button sits inside Astro's <astro-island> wrapper (display: contents), and
-   Astro may put its loader <style>/<script> just before it, so the Email <-> Theme
-   neighbour rules use ~ instead of +. */
+/* Floating macOS-style dock (src/components/Dock.astro + ThemeButton.astro). */
 .dock-wrap {
   position: fixed; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; z-index: 50; pointer-events: none;
 }
@@ -22,9 +19,7 @@
 @media (hover: hover) {
   .dock-item:hover { transform: translateY(-6px) scale(1.22); }
   .dock-item:hover + .dock-item,
-  .dock-item:has(+ .dock-item:hover),
-  .dock-email:hover ~ astro-island > .dock-item,
-  .dock-email:has(~ astro-island > .dock-item:hover) { transform: translateY(-2px) scale(1.08); }
+  .dock-item:has(+ .dock-item:hover) { transform: translateY(-2px) scale(1.08); }
   .dock-item:hover .dock-tip { opacity: 1; }
 }
 .dock-item[aria-current='page'] { background: var(--dock-active); }
@@ -41,12 +36,15 @@
 /* Theme button: show the icon, tooltip word and accessible name for the current theme (set before paint). */
 :root:not([data-theme='light']) .dock-theme-light,
 [data-theme='light'] .dock-theme-dark { display: none; }
+/* It needs JavaScript: without it (no html[data-js], Base.astro) there is no button instead of a dead one. */
+:root:not([data-js]) .dock button { display: none; }
 
 @media (max-width: 520px) {
   .dock-wrap { bottom: 18px; }
   .dock { gap: 2px; }
   .dock-item { width: min(42px, calc((100vw - 64px) / 8)); height: 42px; } /* eight items fit from 320px */
   .dock-tip, .dock-email { display: none; }
+  :root:not([data-js]) .dock-sep { display: none; } /* nothing is left after the divider */
 }
 /* Touch screens: a small press while an item is tapped (#33). Off under reduced motion.
    .dock-wrap .dock raises it to (0,4,0) so it beats the focus rule above. */

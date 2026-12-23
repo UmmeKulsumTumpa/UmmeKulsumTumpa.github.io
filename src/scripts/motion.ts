@@ -6,7 +6,7 @@
  *   It stays where the reader clicked.
  * - An opened list that scrolls in its own box can be reached with the keyboard (Safari does not do that by itself).
  *
- * The certificate pop-up (components/Certificate.astro) needs no script either, except in older browsers: see the end.
+ * The certificate pop-up (components/Certificate.astro) needs no script either, except in older browsers: see below.
  */
 for (const button of document.querySelectorAll<HTMLElement>('.expand-button')) {
   button.addEventListener('click', () => {
@@ -39,3 +39,14 @@ if (!('popover' in HTMLElement.prototype)) {
     if (image) button.addEventListener('click', () => location.assign(image.src));
   }
 }
+
+/**
+ * Theme button (components/ThemeButton.astro): flips html[data-theme] and remembers the choice.
+ * The head script in Base.astro applies it before paint on the next page; dock.css shows the matching icon and name.
+ */
+document.querySelector('.dock button')?.addEventListener('click', () => {
+  const root = document.documentElement;
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  root.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch {}
+});
