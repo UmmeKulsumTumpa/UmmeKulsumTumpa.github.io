@@ -6,7 +6,6 @@
 }
 .card-top { border-color: color-mix(in srgb, var(--accent) 42%, transparent); }
 .card > :last-child { padding-bottom: 6px; }
-.card-top .item-title { margin-top: 12px; } /* under the drawing */
 .card .small { margin-top: 4px; }
 .card .action-links { margin-top: 4px; }
 .card:not(.card-top) > .action-links { margin-top: auto; padding-top: 4px; }

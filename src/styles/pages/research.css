@@ -22,12 +22,7 @@
 .publication-bibtex span { display: block; padding-left: 32px; text-indent: -32px; }
 
 /* Current and other research */
-.research-item .figure + .item-title { margin-top: 12px; }
 .research-item .small + p { margin-top: 5px; }
-
-/* Interests */
-.interest .item-title { margin-top: 12px; }
-.interest .item-title + p { margin-top: 4px; }
 
 /* Advisor and collaborators */
 .people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; margin: 20px 0 0; padding: 0; list-style: none; }
