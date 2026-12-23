@@ -1,80 +1,46 @@
 # Design reference
 
-The approved design, captured from the claude.ai prototype. **Build to match the screenshots.**
+The redesign the owner approved in December 2026, captured from the prototype. **Build to match the screenshots.**
 Read `../SPEC.md` for the rules behind them; when a screenshot and the spec disagree, the spec wins.
 
-## v2 (Phase 8 design refresh)
+`screenshots/v3/` is the acceptance reference for **Home, Research, Experience, Education and Projects**.
+Writing, Reading, article pages and the 404 page have no capture: they are only restyled for now (SPEC §5.5 to
+§5.7) and get their own design later (#136, #135). The earlier design (v1 and v2 captures, prototype sources) is in
+git history before v0.9.0.
 
-The captures in `screenshots/v2/` supersede the v1 captures below for **Home, Education, Experience and Research**.
-v1 still applies to Writing, Reading and 404, and to anything v2 does not show (phones, light theme).
+## Screenshot index (`screenshots/v3/`)
 
-v2 captures are 1440×900 (desktop, dark theme) with no prototype toolbar: the whole image is the site.
-`edu-after-arc.jpg` and `edu-after-open.jpg` are crops of the course-projects section (1216px wide).
-In full-page captures the background glow ends after the first screen; that is a capture artifact, not part of the design.
-Full-page captures hide the dock; the dock is unchanged. The text inside the Home portrait frame (`[your photo]`) and the
-Experience screenshot frame is hidden in production; the frames stay (SPEC §4).
-The Research "pdf / doi / bibtex" pills are illustrative only: pills render only for links that exist in `publications.yaml`.
+File names are `<page>-<theme>-<width>.jpg`. Every page has `-light-1440`, `-dark-1440` and `-light-390`: the whole
+page at that width.
 
 | File | What it shows |
 |---|---|
-| `v2/home-after-view.jpg` | Home first screen: hero (breadcrumb + clock, hello, name + caret, role, bio, italic statement, icon links, portrait), top of News |
-| `v2/home-after-full.jpg` | Home whole page: hero, News, "around the site" index, token strip, "Say hello." + email button + icon links, footer |
-| `v2/edu-after-full.jpg` | Education whole page: short page head, timeline with the date rail, selected course projects, hackathons, certifications |
-| `v2/edu-after-arc.jpg` | Education course projects: 6 featured cards (3×2), "Show all 19 course projects" collapsed |
-| `v2/edu-after-open.jpg` | Education course projects with "Show all 19" open: list grouped by category, "all repositories on GitHub" |
-| `v2/exp-after-view.jpg` | Experience first screen: short page head (breadcrumb, title, lead), timeline with the date rail |
-| `v2/exp-after-full.jpg` | Experience whole page: timeline, one selected project as a wide card (media left, text right), toolbox |
-| `v2/res-after-full.jpg` | Research whole page: interests, publications without a figure frame, in progress, collaborators |
+| `home-*` | Intro (name, two role lines, portrait, four paragraphs, icon links), Publication, Current research, News beside Honours, Selected AI projects, footer |
+| `home-light-1440-view.jpg`, `home-dark-1440-view.jpg` | Home as a visitor first sees it at 1440×900: the background and the dock exactly as in a browser |
+| `home-light-1440-lists-open.jpg` | News and Honours with "Earlier news" and "More honours" opened: the buttons sit below the full lists |
+| `research-*` | Publication with the method figure, links and BibTeX (closed), Current research, Other research, Interests, Advisor and collaborators |
+| `experience-*` | Research and AI, Software engineering (two timelines), Skills and tools |
+| `experience-light-1440-certificate.jpg` | The certificate pop-up, opened with "See the certificate" (1440×900) |
+| `education-*` | Degrees (timeline), Honours and activities: Scholarships, Awards, Certificates, Hackathons and problem solving |
+| `projects-*` | Top projects, More AI and machine learning, Software engineering, with "Show N more" closed |
 
-## How to use these
+## How to read them
 
-1. Before building a page, open every screenshot for that page (Claude Code: use the Read tool on each `.jpg`; it renders images).
+- Captured at 1440×900 and 390×844 with reduced motion, so nothing is mid-animation. The prototype's scroll effects
+  are not part of the build (#134).
+- In a browser the background stays still while the page scrolls over it. A whole-page capture cannot show that, so
+  the background is stretched over the page height. The two `-view` captures show it as it really looks.
+- The dock and the back-to-top button are fixed to the screen. Whole-page captures draw them once, where they sit
+  when the page is scrolled to its end. On the site the button stays hidden until the page has been scrolled a little.
+- The CV icon is in every capture. The site shows it only when `public/cv.pdf` exists (SPEC §5).
+- Widths between the two have no capture. The layout changes once, at 760px: wider screens follow the 1440
+  captures, narrower ones the 390 captures.
+
+## How to use them
+
+1. Before building or changing a page, open its captures (Claude Code: use the Read tool on each `.jpg`; it renders images).
 2. Build the page.
 3. Run `npm run build && npm run preview`, then `npm run shots -- /<page>/` (writes `.shots/`).
-4. Read your `.shots/<page>-desktop-dark-NN.png` next to the matching screenshot below and list every visible difference
-   (spacing, type size, alignment, colour, missing element). Fix them, re-shoot, repeat until there are none worth naming.
-
-Desktop captures: 1375×732 viewport (the top 80px is the prototype viewer's toolbar, not part of the site), dark theme unless named `light`. Mobile captures: the phone frame only (308 or 616px wide). A mouse cursor and the prototype tooltip appear in a few captures; ignore them.
-Each desktop file is one viewport-height step down the page, taken after the entrance animations settled.
-Placeholder text in `[brackets]` is content the owner will fill; keep the placeholders until she does.
-
-## Screenshot index (`screenshots/`)
-
-| Page | Files | What each shows |
-|---|---|---|
-| Home | `home-desktop-01.jpg` | hero: path + live clock, "hello, I'm", one-line name with caret, role, italic statement, "currently" block, ghost word "context" |
-| | `home-desktop-02.jpg` | About: heading row, facts `aside` (left) + lead + paragraphs (right) — approved, do not restructure |
-| | `home-desktop-03.jpg` | About row 2: "off the clock" 2×2 tiles (left) + portrait 4:5 (right), equal height |
-| | `home-desktop-04.jpg` | full-width quote "why I do both" + glimpse heading |
-| | `home-desktop-05.jpg` | glimpse bento tiles |
-| | `home-desktop-06.jpg` | bento end, token strip ("fig. 0 — me, tokenized"), start of contact |
-| | `home-desktop-07-footer.jpg` | "Say hello." + email button + links, footer, dock (page end) |
-| | `home-light-01.jpg` | hero in the light theme (background, colours) |
-| | `mobile-home-01…04.jpg` | phone: hero (name on 2 lines), about, quote, **glimpse as a numbered list**, token strip, contact |
-| Education | `education-desktop-01.jpg` | page head: path, § label, serif title, ghost word "learning", lead |
-| | `education-desktop-02.jpg` | timeline: IIT block with connected dots (M.Sc. → B.Sc.), course cards, then College, School |
-| | `education-desktop-03.jpg` | course-project archive header + filter pills with counts + first cards |
-| | `education-desktop-04-scrolling.jpg` | card grid (right column mid-entrance; shows the stagger) |
-| | `education-desktop-05.jpg` | last card, awards & activities (left) + hackathons & contests (right) |
-| Experience | `experience-desktop-01.jpg` | page head, ghost "ship it", timeline start (Cefalo) |
-| | `experience-desktop-02.jpg` | Cefalo 3 roles connected (current role filled dot), Fellowship.AI |
-| | `experience-desktop-03.jpg` | BARTA Research Lab, selected projects header |
-| | `experience-desktop-04-projects-GLITCH.jpg` | **prototype bug** in the first project card: see SPEC §5.3; copy the second card's layout |
-| | `experience-desktop-05.jpg` | toolbox: Web / Mobile / Research / Practice columns |
-| Research | `research-desktop-01.jpg` | page head, ghost "inference", lead with BARTA link |
-| | `research-desktop-02.jpg` | interests (3 columns) + publications row (year, figure, title, authors, venue, TL;DR, link pills) |
-| | `research-desktop-03.jpg` | in progress list with status pills, talks & posters, collaborators |
-| | `research-desktop-04.jpg` | page end |
-| Writing | `writing-desktop-01.jpg` | page head, ghost "notes", rss / email links, featured card start |
-| | `writing-desktop-02.jpg` | featured card (title, summary, date, cover diagram) + "all posts" + tag pills + rows |
-| | `writing-desktop-03.jpg` | remaining rows (hover state visible on one row: underline) |
-| Reading | `reading-desktop-01.jpg` | page head, ghost "library", three counters, Books/Papers/Articles tabs + status pills |
-| | `reading-desktop-02-books.jpg`, `-03-books.jpg` | book covers grid (2:3, spine edge, accent rule on "reading"), status + topic under each |
-| | `reading-desktop-04-papers.jpg` | Papers tab: rows with year, title, authors · venue, italic "why", status, notes → |
-| | `reading-light-01-papers.jpg` | same in the light theme |
-| | `mobile-reading-light-01…02.jpg` | phone, light: head, tabs, pills, 2-column covers, dock without Email |
-
-## Prototype sources
-
-`*.dc.html` are the prototype pages (Main = Home). They depend on the prototype runtime, so they do not open as plain
-HTML; read them for exact copy, sizes and colours. `canvas.json` maps artboards to files.
+4. Read each `.shots/<page>-<theme>-<width>.png` next to the v3 file of the same name and list every visible
+   difference (text, wrapping, spacing, type size, colour, alignment, missing element). Fix them, re-shoot, repeat
+   until there are none worth naming. Check the opened lists and the pop-up by hand in the preview.
