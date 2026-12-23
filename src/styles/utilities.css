@@ -32,8 +32,7 @@
   .tap-target::after { content: ''; position: absolute; inset: min(0px, calc(50% - 22px)); }
 }
 
-/* ---------- used by Writing, Reading and article pages ---------- */
-.label { font-size: 14px; line-height: 20px; color: var(--muted); }
+/* ---------- filter pills on Writing and Reading ---------- */
 .pill-btn {
   min-height: 38px; padding: 0 14px; border: 1px solid var(--pill-border); border-radius: 999px;
   background: transparent; color: var(--muted); font-family: var(--sans); font-size: 14px; cursor: pointer;

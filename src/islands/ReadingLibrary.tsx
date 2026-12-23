@@ -25,10 +25,6 @@ const TABS: { id: Kind; label: string }[] = [
   { id: 'article', label: 'Articles' },
 ];
 const STATUSES: (Status | 'all')[] = ['all', 'reading', 'finished', 'queued'];
-const BOOK_STAGGER = ['', 'd1', 'd2', 'd3']; // 0 / 0.08 / 0.16 / 0.24s across each row of covers
-const ROW_STAGGER = ['', 'd1', 'd2', 'd3', 'd4']; // 0.08s apart, capped
-
-const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
 
 // On phones the pills are one horizontally scrolling row, and Chrome does not scroll a partly hidden button into
 // view on focus, so its focus ring would stay cut off. Bring the focused pill fully into the row (instant, no smooth
@@ -42,22 +38,22 @@ function Books({ list }: { list: Item[] }) {
       {list.map((b, i) => {
         const inner = (
           <>
-            <span className={cx('rd-cover', `rd-cover-v${(i % 4) + 1}`)}>
+            <span className={`rd-cover rd-cover-v${(i % 4) + 1}`}>
               {/* The rule follows the title, so a long title pushes it down instead of being struck through. */}
               <span className="rd-cover-head">
-                <span className="rd-cover-title">{b.title}</span>
+                <span className="item-title rd-title">{b.title}</span>
                 <span className="rd-cover-rule" aria-hidden="true"></span>
               </span>
               <span className="rd-cover-author">{b.author}</span>
             </span>
             <span className="rd-book-meta">
-              <span className={cx('rd-status', `rd-status-${b.status}`)}>{b.status}</span>
+              <span className={`rd-status rd-status-${b.status}`}>{b.status}</span>
               {b.topic && <span className="rd-book-topic">{b.topic}</span>}
             </span>
           </>
         );
         return (
-          <li key={b.href} className={cx('rd-book-item', `rd-is-${b.status}`, BOOK_STAGGER[i % 4])}>
+          <li key={b.href} className={`rd-is-${b.status}`}>
             {b.notes ? <a className="rd-book" href={b.href}>{inner}</a> : <div className="rd-book">{inner}</div>}
           </li>
         );
@@ -70,25 +66,25 @@ function Books({ list }: { list: Item[] }) {
 function Rows({ list }: { list: Item[] }) {
   return (
     <ul className="rd-rows">
-      {list.map((r, i) => (
-        <li key={r.href} className={cx('rd-row', ROW_STAGGER[Math.min(i, ROW_STAGGER.length - 1)])}>
+      {list.map((r) => (
+        <li key={r.href} className="rd-row">
           <span className="rd-row-year">{r.year}</span>
           <span className="rd-row-main">
-            <span className="rd-row-title">
+            <span className="item-title rd-row-title">
               {r.url ? (
-                <a className="link-underline tap-target" href={r.url} rel="noopener">{r.title}</a>
+                <a className="link-arrow" href={r.url} rel="noopener">{r.title}</a>
               ) : (
                 r.title
               )}
             </span>
-            <span className="rd-row-source">{r.author}</span>
+            <span className="small rd-row-source">{r.author}</span>
             {r.why && <span className="rd-row-why">{r.why}</span>}
           </span>
-          <span className="rd-row-side">
-            <span className={cx('rd-status', `rd-status-${r.status}`)}>{r.status}</span>
+          <span className="small rd-row-side">
+            <span className={`rd-status rd-status-${r.status}`}>{r.status}</span>
             {r.notes && (
               <a className="rd-notes" href={r.href}>
-                notes<span className="visually-hidden"> on {r.title}</span> <span aria-hidden="true">→</span>
+                Notes<span className="visually-hidden"> on {r.title}</span>
               </a>
             )}
           </span>
@@ -146,7 +142,7 @@ export default function ReadingLibrary({ items, heading }: Props) {
               type="button"
               role="tab"
               id={tabId(t.id)}
-              className="rd-tab tap-target"
+              className="rd-tab"
               aria-selected={t.id === kind}
               aria-controls={panelId}
               tabIndex={t.id === kind ? 0 : -1}
@@ -172,7 +168,7 @@ export default function ReadingLibrary({ items, heading }: Props) {
       ) : (
         TABS.map((t) => (
           <section key={t.id} className="rd-kind" aria-labelledby={`rd-h-${t.id}`}>
-            <h3 id={`rd-h-${t.id}`} className="label rd-kind-label">{t.label}</h3>
+            <h3 id={`rd-h-${t.id}`} className="section-title rd-kind-title">{t.label}</h3>
             <List kind={t.id} list={items.filter((it) => it.kind === t.id)} />
           </section>
         ))

@@ -1,118 +1,89 @@
-/* Reading page (src/pages/reading.astro). Counters in the head; phones per MobileReading.dc.html. */
-.reading-stats { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 24px 56px; }
-.reading-stat-n { font-family: var(--serif); font-size: 48px; line-height: 1; }
-.reading-stat-label { margin-top: 6px; font-family: var(--sans); font-size: 12px; color: var(--faint); }
-
-@media (max-width: 640px) {
-  /* Phones drop the § label on this page only (MobileReading.dc.html); the title takes its place. */
-  .ph-reading .ph-label { display: none; }
-  .ph-reading .ph-title { margin-top: 0; }
-  .reading-stats { margin-top: 22px; gap: 28px; }
-  .reading-stat-n { font-size: 34px; }
-  .reading-stat-label { margin-top: 0; font-size: 11px; }
-  .reading-stat:nth-child(3) { display: none; }
-}
+/* Reading page (src/pages/reading.astro). Counts under the lead. */
+.reading-stats { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; }
 
 /* ---------- library (src/islands/ReadingLibrary.tsx) ---------- */
-.rd-bar { padding-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+/* The tabs take the place of a section title: same size, on the same hairline. */
+.rd-bar { padding-top: 20px; }
 /* Hidden until the island is ready. Without JS it takes no space. With JS (html[data-js], Base.astro) it keeps
    its space, and only Books shows, without the kind headings, so the page is already laid out as the hydrated
    library and nothing moves when the tabs take over (CLS). */
-:root:not([data-js]) .rd-bar[hidden] { display: none; }
-.rd-bar[hidden] { visibility: hidden; }
-[data-js] .rd-kind + .rd-kind, [data-js] .rd-kind-label { display: none; }
-.rd-tabs { display: inline-flex; padding: 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+[data-js] .rd-bar[hidden] { display: block; visibility: hidden; }
+[data-js] .rd-kind + .rd-kind, [data-js] .rd-kind-title { display: none; }
+.rd-tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); }
 .rd-tab {
-  min-height: 40px; padding: 0 18px; border: 0; border-radius: 9px; background: transparent;
-  color: var(--muted); font-family: var(--sans); font-size: 13px; cursor: pointer;
+  min-height: 44px; margin-bottom: -1px; padding: 10px 0 7px; border: 0; border-bottom: 2px solid transparent; background: none;
+  color: var(--muted); font-family: var(--sans); font-size: 18.5px; line-height: 25px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer;
 }
-.rd-tab[aria-selected='true'] { background: var(--bg); color: var(--text); }
-.rd-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-.rd-pill { min-height: 36px; }
-.rd-empty { margin-top: 40px; font-family: var(--sans); font-size: 13px; color: var(--faint); }
+.rd-tab:hover { color: var(--accent); }
+.rd-tab[aria-selected='true'] { border-bottom-color: currentColor; color: var(--text); }
+.rd-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.rd-empty { margin-top: 14px; }
 /* without JS every kind is stacked under its own heading */
-.rd-kind-label { margin-top: 40px; font-weight: 400; }
+.rd-kind-title { margin-top: var(--section-gap-first); }
 
-/* status: pill on desktop, plain coloured text on phones */
-.rd-status { font-family: var(--sans); font-size: 11px; border: 1px solid var(--pill-border); border-radius: 999px; padding: 2px 10px; }
+/* What is being read now is accent, the rest is neutral (colour rule, tokens.css). */
 .rd-status-reading { color: var(--accent); }
-.rd-status-finished { color: var(--text); }
-.rd-status-queued { color: var(--muted); }
 
 /* books: 2:3 covers with a spine edge and a rule (accent while reading); shade, edge and rule height cycle.
-   The rule sits at --rd-rule-at × the cover height (as in Reading.dc.html) or, under a longer title, 12px below it:
+   The rule sits at --rd-rule-at × the cover height or, under a longer title, 12px below it:
    it ends .rd-cover-head, whose min-height puts it at that height (% of the content box, padding added back). */
-.rd-books { margin: 40px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 40px 28px; }
-.rd-book { display: block; color: var(--text); }
-a.rd-book { transition: transform 0.3s ease; }
-a.rd-book:hover, a.rd-book:focus-visible { transform: translateY(-6px) rotate(-1deg); text-decoration: none; }
-/* Keyboard focus: the ring goes on the cover, so it follows the cover's corners (the meta line sits below). */
-a.rd-book:focus-visible { outline: none; }
-a.rd-book:focus-visible .rd-cover { outline: 2px solid var(--accent); outline-offset: 3px; }
+.rd-books { margin: 20px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 28px; }
+.rd-book { display: block; color: inherit; text-decoration-line: none; }
+a.rd-book:hover .rd-title { color: var(--accent); text-decoration: underline 1px; text-underline-offset: 0.2em; }
 .rd-cover-v1 { --rd-shade: var(--cover-1); --rd-edge: var(--cover-edge-1); --rd-rule-at: 0.62; }
 .rd-cover-v2 { --rd-shade: var(--cover-2); --rd-edge: var(--cover-edge-2); --rd-rule-at: 0.28; }
 .rd-cover-v3 { --rd-shade: var(--cover-3); --rd-edge: var(--cover-edge-1); --rd-rule-at: 0.74; }
 .rd-cover-v4 { --rd-shade: var(--cover-4); --rd-edge: var(--cover-edge-2); --rd-rule-at: 0.45; }
 .rd-cover {
-  --rd-pad-top: 20px; --rd-pad-bottom: 18px;
-  position: relative; aspect-ratio: 2 / 3; padding: var(--rd-pad-top) 18px var(--rd-pad-bottom) 24px; overflow: hidden;
+  --rd-pad-top: 18px; --rd-pad-bottom: 16px;
+  position: relative; aspect-ratio: 2 / 3; padding: var(--rd-pad-top) 16px var(--rd-pad-bottom) 22px; overflow: hidden;
   display: flex; flex-direction: column; justify-content: space-between;
   border: 1px solid var(--border); border-radius: 4px 10px 10px 4px; background: var(--rd-shade); box-shadow: inset 6px 0 0 var(--rd-edge);
+  transition: border-color 0.15s;
 }
+a.rd-book:hover .rd-cover { border-color: var(--accent); }
+/* Keyboard focus: the ring goes on the cover, so it follows the cover's corners (the meta line sits below). */
+a.rd-book:focus-visible { outline: none; }
+a.rd-book:focus-visible .rd-cover { outline: 3px solid var(--accent); outline-offset: 3px; }
 .rd-cover-head {
   display: flex; flex-direction: column; gap: 12px;
   min-height: calc(var(--rd-rule-at) * (100% + var(--rd-pad-top) + var(--rd-pad-bottom)) - var(--rd-pad-top) + 1px);
 }
 .rd-cover-rule { margin-top: auto; height: 1px; background: var(--border); }
 .rd-is-reading .rd-cover-rule { background: var(--accent); }
-.rd-cover-title { font-family: var(--serif); font-size: 24px; line-height: 1.1; }
-.rd-cover-author { font-family: var(--sans); font-size: 11px; color: var(--muted); }
-.rd-book-meta { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.rd-book-topic { font-family: var(--sans); font-size: 12px; color: var(--faint); }
+.rd-cover-author, .rd-book-meta { font-size: 14px; line-height: 20px; color: var(--muted); }
+.rd-book-meta { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
 
-/* papers / articles: rows */
-.rd-rows { margin: 32px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
-.rd-row { display: flex; flex-wrap: wrap; gap: 6px 28px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--border); }
-.rd-row-year { flex: 0 0 64px; font-family: var(--sans); font-size: 13px; color: var(--faint); }
-.rd-row-main { flex: 1 1 460px; min-width: 0; }
-.rd-row-title { display: block; font-size: 18px; font-weight: 500; }
-.rd-row-source { display: block; margin-top: 4px; font-size: 14px; color: var(--muted); }
-.rd-row-why { display: block; margin-top: 8px; font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--muted); }
-.rd-row-side { flex: 0 0 auto; display: flex; gap: 14px; align-items: center; }
-.rd-notes { font-family: var(--sans); font-size: 12px; color: var(--text); }
+/* papers / articles: rows, laid out like the posts on Writing */
+.rd-rows { margin: 6px 0 0; padding: 0; list-style: none; }
+.rd-row { display: flex; flex-wrap: wrap; gap: 2px 24px; align-items: baseline; padding: 14px 0; }
+.rd-row + .rd-row { border-top: 1px solid var(--border); }
+.rd-row-year { flex: 0 0 90px; font-size: 14px; line-height: 20px; color: var(--muted); }
+.rd-row-main { flex: 1 1 440px; min-width: 0; }
+.rd-row-title, .rd-row-source, .rd-row-why { display: block; }
+.rd-row-why { margin-top: 7px; font-family: var(--serif); font-size: 15px; line-height: 23.5px; color: var(--body); text-wrap: pretty; }
+.rd-row-side { flex: 0 0 auto; display: flex; gap: 18px; }
 
-/* phones (MobileReading.dc.html); pills grow to 44px touch targets, tabs get a 44px hit area from .tap-target (SPEC §6) */
+/* phones: pills grow to 44px touch targets, links in rows get a taller hit area (SPEC §6) */
 @media (max-width: 640px) {
-  .rd-bar { padding-top: 18px; display: block; }
-  .rd-tabs { display: flex; }
-  .rd-tab { flex: 1 1 0; padding: 0; } /* drawn 40px (MobileReading.dc.html); .tap-target makes the hit area 44px */
-  /* The scroll box clips overflow, so 5px of padding (cancelled by a -5px margin: no change at rest) leaves room for
-     the 2px + 3px focus ring; scroll-padding keeps it in view when focus scrolls the row. Same as .wr-filters. */
-  .rd-pills { margin: 7px -5px -5px; padding: 5px; flex-wrap: nowrap; overflow-x: auto; scroll-padding-inline: 5px; }
-  .rd-pill { flex: 0 0 auto; min-height: 44px; padding: 0 16px; }
-  .rd-empty { margin-top: 28px; }
-  .rd-kind-label { margin-top: 28px; }
-  .rd-status { border: 0; padding: 0; }
+  .rd-bar { padding-top: 12px; }
+  /* The scroll box clips overflow, so 6px of padding (cancelled by the margins: no change at rest) leaves room for
+     the 3px + 3px focus ring; scroll-padding keeps it in view when focus scrolls the row. Same as .wr-filters. */
+  .rd-pills { margin: 8px -6px -6px; padding: 6px; flex-wrap: nowrap; overflow-x: auto; scroll-padding-inline: 6px; }
+  .rd-pill { flex: 0 0 auto; min-height: 44px; }
 
-  .rd-books { margin-top: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .rd-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
   .rd-cover { --rd-pad-top: 14px; --rd-pad-bottom: 12px; padding: var(--rd-pad-top) 12px var(--rd-pad-bottom) 18px; border-radius: 3px 8px 8px 3px; box-shadow: inset 5px 0 0 var(--rd-edge); }
-  .rd-cover-title { font-size: 20px; }
-  .rd-cover-author { font-size: 10px; }
-  .rd-book-meta { margin-top: 8px; gap: 6px; }
-  .rd-book-topic { font-size: 11px; }
 
-  .rd-rows { margin-top: 18px; }
-  .rd-row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'year status' 'main main' 'notes notes'; gap: 0; padding: 18px 0; }
-  .rd-row-year { font-size: 11px; grid-area: year; }
+  .rd-row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'year status' 'main main' 'notes notes'; gap: 0; }
+  .rd-row-year { grid-area: year; }
   .rd-row-side { display: contents; }
   .rd-row-side .rd-status { grid-area: status; }
-  .rd-row-main { grid-area: main; margin-top: 4px; }
-  .rd-row-title { font-size: 17px; }
-  .rd-row-source { margin-top: 2px; font-size: 13px; }
-  .rd-row-why { margin-top: 6px; font-size: 17px; }
-  .rd-notes { grid-area: notes; justify-self: start; display: inline-block; line-height: 44px; }
+  .rd-row-main { grid-area: main; margin-top: 2px; }
+  .rd-row-title a { padding: 10px 0; }
+  .rd-notes { grid-area: notes; justify-self: start; line-height: 44px; margin-bottom: -12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  a.rd-book { transition: none; }
+  .rd-cover { transition: none; }
 }

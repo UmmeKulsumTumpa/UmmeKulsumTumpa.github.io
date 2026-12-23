@@ -1,23 +1,22 @@
 ---
 // Featured post, then all posts with the tag filter. Post pages: writing/[...slug].astro; feed: rss.xml.ts.
 import Base from '../layouts/Base.astro';
+import ActionLinks from '../components/ActionLinks.astro';
 import PageHead from '../components/PageHead.astro';
 import FeaturedPost from '../components/writing/FeaturedPost.astro';
 import PostList from '../components/writing/PostList.astro';
-// The meta description is the lead without its [placeholder] sentence, so it is a separate literal.
+// Page lead: shown under the title and used as the meta description.
+const lead = "Notes on LLMs, building software, and the books and ideas I can't stop thinking about.";
 ---
 <Base
   title="Writing"
-  description="Notes on LLMs, building software, and the books and ideas I can't stop thinking about."
+  description={lead}
   active="writing"
 >
   <main>
     <PageHead title="Writing">
-      Notes on LLMs, building software, and the books and ideas I can't stop thinking about. [Posting cadence, if you want to commit to one.]
-      <div class="writing-feeds d5" slot="after">
-        <a class="tap-target" href="/rss.xml">rss <span aria-hidden="true">↗</span></a>
-        <a class="tap-target" href="#">subscribe by email <span aria-hidden="true">↗</span></a>
-      </div>
+      {lead}
+      <ActionLinks slot="after" links={[{ label: 'RSS', href: '/rss.xml' }]} />
     </PageHead>
     <div class="container">
       <FeaturedPost />
