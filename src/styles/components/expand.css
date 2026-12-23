@@ -15,7 +15,7 @@
 .expand-button:hover { color: var(--accent); }
 .expand-button:focus-visible { outline-width: 2px; outline-offset: -2px; }
 .expand-button::after {
-  content: ''; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+  content: ''; box-sizing: content-box; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
 }
 [open] > .expand-button::after { margin-top: 4px; transform: rotate(225deg); }
 .expand-less, .expand-toggle[open] .expand-more { display: none; }
