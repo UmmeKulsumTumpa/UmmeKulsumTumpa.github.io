@@ -32,10 +32,10 @@ Non-goals: CMS, comments, analytics (can be added later), server code.
 | Layer | Choice | Notes |
 |---|---|---|
 | Framework | **Astro 7** (static output) | Node ≥ 22.23.4 (CI uses 24) |
-| Interactivity | **React 19 islands** via `@astrojs/react` | Only for: theme toggle, Writing tag filter, Reading tabs and status pills |
+| Interactivity | **React 19 islands** via `@astrojs/react` | Only for: Writing tag filter, Reading tabs and status pills. Other pages load no React |
 | Language | TypeScript (strict) | |
 | Content | Astro content collections (`src/content.config.ts`) | Markdown for prose, YAML for lists |
-| Script | `src/scripts/motion.ts` | The only script outside the islands; today it keeps an expand button in place when its list closes (§5) |
+| Script | `src/scripts/motion.ts` | The only script outside the islands; today it runs the theme button (§3.5) and keeps an expand button in place when its list closes (§5) |
 | Hosting | GitHub Pages, `.github/workflows/deploy.yml` | Pages source must be "GitHub Actions" |
 
 ```mermaid
@@ -58,7 +58,7 @@ src/
   layouts/      Base.astro: <head>, background, footer, back-to-top, dock, script
   components/   *.astro, markup only (props in, HTML out); no inline styles/scripts
                 shared: Section, PageHead, Timeline, Expand, BadgeItem, Points, ActionLinks, Certificate, Figure,
-                Inline, Icon, IconLinks, Dock, Footer, BackToTop, ProseArticle
+                Inline, Icon, IconLinks, Dock, ThemeButton, Footer, BackToTop, ProseArticle
     figures/    the line drawings (inline SVG) that Figure.astro picks by name
     <page>/     parts used by one page only (research/, projects/, education/, …)
   islands/      *.tsx React components that need client JS; nothing else
@@ -171,8 +171,9 @@ Content is fully visible with JavaScript disabled.
 
 ### 3.5 Theme
 
-**Light on a first visit** (`<html data-theme="light">` in the markup). Toggle in dock (React island) sets
-`html[data-theme]` and saves to `localStorage`; an inline head script applies the saved theme before paint (no flash).
+**Light on a first visit** (`<html data-theme="light">` in the markup). The dock button (`ThemeButton.astro`, plain HTML; click in `motion.ts`) sets
+`html[data-theme]` and saves to `localStorage`; an inline head script applies the saved theme before paint (no flash)
+and again when Back restores a page from the browser's memory. Without JavaScript the site stays light and the button is hidden.
 
 ## 4. Content model (`src/content.config.ts`)
 
@@ -313,13 +314,13 @@ A card lifts 3px on hover. A card without action links carries the outside-link 
 - Visible focus ring (3px accent); all interactive controls are real `<a>`/`<button>`/`<summary>`.
 - Touch targets on phones: 44px or more for controls that stand alone (`.tap-target`, the pills and tabs of Writing
   and Reading, icon links at 48px); as in the prototype, dock items and action links are 42px and expand buttons 40px.
-- Only the theme toggle and the Writing and Reading filters need JavaScript. Lists open with `<details>`, the
+- Only the theme button and the Writing and Reading filters need JavaScript. Lists open with `<details>`, the
   certificate pop-up is the native Popover API, and without scripts Writing and Reading show every entry.
 - `prefers-reduced-motion`: no smooth scrolling, no dock or back-to-top transition, no card lift, no pop-up animation.
 
 ## 7. Performance & SEO
 
-- Ship zero JS except islands + `motion.ts`; islands use `client:visible` / `client:idle` (theme toggle `client:load`).
+- Ship zero JS except islands + `motion.ts`; islands use `client:visible` / `client:idle`. React loads only on Writing and Reading.
 - Fonts: self-hosted with Astro's Fonts API (Google Fonts files), `display: swap`, preloaded. Images: Astro `<Image>` for the portrait and the certificates.
 - `<title>`, meta description, canonical, Open Graph per page; one shared preview card, `public/og.png` (1200×630, the Home intro in the light theme); `@astrojs/sitemap`; `robots.txt`; favicon.svg.
 
