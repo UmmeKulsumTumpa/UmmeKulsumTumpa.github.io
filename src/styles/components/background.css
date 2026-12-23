@@ -42,7 +42,7 @@
 
 /* Portrait screens: `cover` would show the centre strip of the landscape image
    (violet down the whole side). Zoom into its lower-left corner instead, so the
-   violet glow sits top-left and fades to the page colour, as in mobile-home-01. */
+   violet glow sits top-left and fades to the page colour. */
 @media (orientation: portrait) {
   .bg-image {
     background-size: auto 200%;

@@ -1,15 +1,29 @@
 /**
  * The page's only script outside the islands. Small touches of motion (a parallax effect is planned, #134) belong here.
  *
- * Closing a long list (components/Expand.astro) removes everything above its button, so the button would jump up and
- * out of sight. This keeps it where the reader clicked.
+ * Long lists (components/Expand.astro) open and close without it. It adds two things:
+ * - Closing a list removes everything above its button, so the button would jump up and out of sight.
+ *   It stays where the reader clicked.
+ * - An opened list that scrolls in its own box can be reached with the keyboard (Safari does not do that by itself).
  */
 for (const button of document.querySelectorAll<HTMLElement>('.expand-button')) {
   button.addEventListener('click', () => {
-    if (!button.parentElement?.hasAttribute('open')) return; // it is opening: the list grows above the button as expected
+    const closing = button.parentElement?.hasAttribute('open');
     const before = button.getBoundingClientRect().top;
+    // Two frames: the list has been shown or hidden, and laid out, by then.
     requestAnimationFrame(() =>
-      requestAnimationFrame(() => window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' })),
+      requestAnimationFrame(() => {
+        if (closing) window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' });
+        else makeScrollable(button);
+      }),
     );
   });
+}
+
+function makeScrollable(button: HTMLElement) {
+  const box = button.closest('.expand')?.querySelector<HTMLElement>('.expand-rest-scroll');
+  if (!box || box.scrollHeight <= box.clientHeight) return;
+  box.tabIndex = 0;
+  box.setAttribute('role', 'region');
+  box.setAttribute('aria-label', button.querySelector('.expand-more')?.textContent ?? '');
 }
