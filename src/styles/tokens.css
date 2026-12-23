@@ -68,7 +68,7 @@
   --border: rgba(20, 20, 40, 0.15);
   --pill-border: #c3c3cb;
   --accent: #5b32d6;
-  --accent-soft: #5b32d6;
+  --accent-soft: #4f2ac0; /* a step darker than --accent: it sits on a tint */
   --glass: rgba(255, 255, 255, 0.55);
   --field: rgba(40, 30, 90, 0.07);
   --ring-past: #7a8397;

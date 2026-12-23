@@ -11,7 +11,7 @@
 }
 .publication .action-links { margin-top: 6px; }
 /* This button opens its own box below it, right under the row of links. */
-.publication .expand-button { padding-block: 0; }
+.publication .expand-button { position: relative; padding-block: 0 11px; margin-bottom: -11px; } /* a taller target that takes no space */
 /* One click selects the whole entry, ready to copy. */
 .publication-bibtex {
   min-width: 0; margin: 10px 0 0; padding: 14px 18px; border-radius: 6px; background: var(--field);
