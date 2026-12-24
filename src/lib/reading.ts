@@ -20,13 +20,16 @@ export interface Book {
 /** reading.css has one line per genre filter, up to this many. */
 const MAX_GENRES = 30;
 
+/** Sites whose address does not say their name. */
+const SITE_NAMES: Record<string, string> = { bskbd: 'Bishwo Shahitto Kendro' };
+
 /** "https://www.rokomari.com/book/8332" → "Rokomari", "https://en.wikipedia.org/…" → "Wikipedia" */
 function siteName(href: string): string {
   const parts = new URL(href).hostname.split('.');
   if (parts.length > 1) parts.pop();
   while (parts.length > 1 && parts.at(-1)!.length <= 3) parts.pop(); // the "co" of co.uk
   const name = parts.at(-1)!;
-  return name.charAt(0).toUpperCase() + name.slice(1);
+  return SITE_NAMES[name] ?? name.charAt(0).toUpperCase() + name.slice(1);
 }
 
 /**
