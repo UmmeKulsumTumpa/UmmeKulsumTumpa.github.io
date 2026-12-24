@@ -216,6 +216,7 @@ and again when Back restores a page from the browser's memory. Without JavaScrip
   filled in, and other columns are ignored. A mistake (no title, an unknown status, a link that is not http(s), a cell
   Excel turned into a date, the same title and author twice) stops the build and names the row. Text is shown as typed:
   [square brackets] are not placeholders here. Notes may use the small markup of `src/lib/inline.ts` and line breaks.
+- A book can have several genres, separated by commas ("Science fiction, Novel"); it is listed under each of them.
 - The genre order is in `src/lib/genres.ts`. A genre that is not in it needs no code change (up to 30 genres in all):
   it appears by itself at the end of Fiction or Non-fiction, by the book's Type, which must then be one of the two.
   "Other" counts as no genre: the book shows under Read, and under its group when the Type names one.

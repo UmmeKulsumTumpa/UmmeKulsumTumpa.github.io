@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { groupNames, inOrder, placeOf } from './genres';
+import { groupNames, inOrder, placesOf } from './genres';
 
 type Data = CollectionEntry<'reading'>['data'];
 export interface Filter {
@@ -43,9 +43,10 @@ export async function getShelf() {
 
   let genres = 0;
   const groups = groupNames.map((group, g) => {
-    const books = read.filter((book) => placeOf(book).group === group);
-    const labels = inOrder(group, books.flatMap((book) => placeOf(book).genre ?? []));
-    const inGenre = (label: string) => books.filter((book) => placeOf(book).genre?.toLowerCase() === label.toLowerCase());
+    const genresOf = (book: Data) => placesOf(book).flatMap((place) => (place.group === group ? place.genre ?? '' : [])); // '' is none
+    const books = read.filter((book) => genresOf(book).length > 0);
+    const labels = inOrder(group, books.flatMap(genresOf).filter(Boolean));
+    const inGenre = (label: string) => books.filter((book) => genresOf(book).some((genre) => genre.toLowerCase() === label.toLowerCase()));
     return { ...filter(`rd-group-${g}`, group, books), genres: labels.map((label) => filter(`rd-genre-${genres++}`, label, inGenre(label))) };
   });
   // Not a genre: a translated novel is listed under Novels too.

@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import type { Loader } from 'astro/loaders';
 import { readSheet } from 'read-excel-file/node';
-import { placeOf } from './genres';
+import { placesOf } from './genres';
 
 /** Columns of the "Books" sheet, found by their header. "(optional)" after a header and any other column are ignored. */
 const COLUMNS = { title: 'Title', author: 'Author', status: 'Status', type: 'Type', genre: 'Genre', translated: 'Translated', translator: 'Translator', notes: 'My notes', link: 'Link' } as const;
@@ -49,8 +49,8 @@ export function booksFile(path: string): Loader {
           if (!STATUSES[plain(status ?? '')]) wrong.push(`${name}: the status is ${status ? `"${status}"` : 'empty'}, it must be Read, In progress or Wish list`);
           if (book.link && !(/^https?:\/\//i.test(book.link) && URL.canParse(book.link))) wrong.push(`${name}: the link "${book.link}" is not a full address (https://…)`);
           if (!['', 'yes', 'no'].includes(translated)) wrong.push(`${name}: Translated is "${translated}", it must be yes, no or empty`);
-          const place = placeOf(book);
-          if (place.genre && !place.group) wrong.push(`${name}: "${book.genre}" is a new genre, so its Type must be Fiction or Non-fiction`);
+          for (const place of placesOf(book))
+            if (place.genre && !place.group) wrong.push(`${name}: "${place.genre}" is a new genre, so its Type must be Fiction or Non-fiction`);
           const key = plain(`${book.title} | ${book.author ?? ''}`);
           if (book.title && seen.has(key)) wrong.push(`${name}: this book is already in row ${seen.get(key)}`);
           seen.set(key, row);
