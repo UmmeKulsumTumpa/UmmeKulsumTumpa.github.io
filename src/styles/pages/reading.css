@@ -1,89 +1,132 @@
-/* Reading page (src/pages/reading.astro). Counts under the lead. */
-.reading-stats { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; }
+/* Reading page (src/pages/reading.astro): filters beside a table of books. The type is a step smaller than on the
+   other pages, so many books fit on one screen. */
+.rd { padding-top: 22px; }
+/* min-height: with a few books the page stays long enough for the filters to keep their place under the pointer. */
+.rd-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 36px; align-items: start; min-height: calc(100vh - 250px); }
+.rd [lang='bn'] { font-family: var(--font-anek-bangla), var(--sans); }
+.rd p[lang='bn'] { font-family: var(--font-noto-serif-bengali), var(--serif); }
 
-/* ---------- library (src/islands/ReadingLibrary.tsx) ---------- */
-/* The tabs take the place of a section title: same size, on the same hairline. */
-.rd-bar { padding-top: 20px; }
-/* Hidden until the island is ready. Without JS it takes no space. With JS (html[data-js], Base.astro) it keeps
-   its space, and only Books shows, without the kind headings, so the page is already laid out as the hydrated
-   library and nothing moves when the tabs take over (CLS). */
-[data-js] .rd-bar[hidden] { display: block; visibility: hidden; }
-[data-js] .rd-kind + .rd-kind, [data-js] .rd-kind-title { display: none; }
-.rd-tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); }
-.rd-tab {
-  min-height: 44px; margin-bottom: -1px; padding: 10px 0 7px; border: 0; border-bottom: 2px solid transparent; background: none;
-  color: var(--muted); font-family: var(--sans); font-size: 18.5px; line-height: 25px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer;
+/* ---------- filters (src/components/reading/Filters.astro) ---------- */
+/* The whole list, without a scroll of its own. It stays in view beside the books; a window that is too low for it shows
+   its last part (sticky at the bottom), and its first part again at the top of the page. */
+.rd-filters { position: sticky; top: 14px; min-width: 0; margin: 0; padding: 0; border: 0; }
+@media (max-height: 880px) {
+  .rd-filters { top: auto; bottom: 16px; align-self: end; }
 }
-.rd-tab:hover { color: var(--accent); }
-.rd-tab[aria-selected='true'] { border-bottom-color: currentColor; color: var(--text); }
-.rd-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.rd-empty { margin-top: 14px; }
-/* without JS every kind is stacked under its own heading */
-.rd-kind-title { margin-top: var(--section-gap-first); }
-
-/* What is being read now is accent, the rest is neutral (colour rule, tokens.css). */
-.rd-status-reading { color: var(--accent); }
-
-/* books: 2:3 covers with a spine edge and a rule (accent while reading); shade, edge and rule height cycle.
-   The rule sits at --rd-rule-at × the cover height or, under a longer title, 12px below it:
-   it ends .rd-cover-head, whose min-height puts it at that height (% of the content box, padding added back). */
-.rd-books { margin: 20px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 28px; }
-.rd-book { display: block; color: inherit; text-decoration-line: none; }
-a.rd-book:hover .rd-title { color: var(--accent); text-decoration: underline 1px; text-underline-offset: 0.2em; }
-.rd-cover-v1 { --rd-shade: var(--cover-1); --rd-edge: var(--cover-edge-1); --rd-rule-at: 0.62; }
-.rd-cover-v2 { --rd-shade: var(--cover-2); --rd-edge: var(--cover-edge-2); --rd-rule-at: 0.28; }
-.rd-cover-v3 { --rd-shade: var(--cover-3); --rd-edge: var(--cover-edge-1); --rd-rule-at: 0.74; }
-.rd-cover-v4 { --rd-shade: var(--cover-4); --rd-edge: var(--cover-edge-2); --rd-rule-at: 0.45; }
-.rd-cover {
-  --rd-pad-top: 18px; --rd-pad-bottom: 16px;
-  position: relative; aspect-ratio: 2 / 3; padding: var(--rd-pad-top) 16px var(--rd-pad-bottom) 22px; overflow-wrap: anywhere;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 8px; /* a cover grows when its text needs more than 2:3 */
-  border: 1px solid var(--border); border-radius: 4px 10px 10px 4px; background: var(--rd-shade); box-shadow: inset 6px 0 0 var(--rd-edge);
-  transition: border-color 0.15s;
+.rd-option {
+  position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 1px 0;
+  font-size: 14px; line-height: 20px; color: var(--muted); cursor: pointer;
 }
-a.rd-book:hover .rd-cover { border-color: var(--accent); }
-/* Keyboard focus: the ring goes on the cover, so it follows the cover's corners (the meta line sits below). */
-a.rd-book:focus-visible { outline: none; }
-a.rd-book:focus-visible .rd-cover { outline: 3px solid var(--accent); outline-offset: 3px; }
-.rd-cover-head {
-  display: flex; flex-direction: column; gap: 12px;
-  min-height: calc(var(--rd-rule-at) * (100% + var(--rd-pad-top) + var(--rd-pad-bottom)) - var(--rd-pad-top) + 1px);
+.rd-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rd-option:hover { color: var(--accent); }
+.rd-option-strong { color: var(--text); font-weight: 500; }
+.rd-count { font-size: 13px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Chosen; Read stays marked while one of its genres is. */
+.rd-option:has(:checked), .rd-option:has(:checked) .rd-count,
+.rd:has(.rd-genres :checked) .rd-option:has(#rd-read), .rd:has(.rd-genres :checked) .rd-option:has(#rd-read) .rd-count { color: var(--text); font-weight: 600; }
+.rd-option:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.rd-caption { margin: 10px 0 4px; padding-top: 11px; border-top: 1px solid var(--border); font-family: var(--sans); font-size: 13px; line-height: 18px; color: var(--muted); }
+.rd-genres + .rd-genres { margin-top: 8px; }
+
+/* ---------- table (src/components/reading/BookTable.astro) ---------- */
+.rd-table {
+  position: sticky; top: 20px; /* a short list stays in view beside the filters */
+  width: 100%; table-layout: fixed; border: 1px solid var(--border); border-radius: 8px; border-collapse: separate; border-spacing: 0; overflow: clip; }
+.rd-table th, .rd-table td { padding: 7px 14px 8px; border-top: 1px solid var(--border); font-weight: 400; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.rd-table tr > * + * { border-left: 1px solid var(--border); }
+.rd-table thead th { padding: 5px 14px; border-top: 0; background: var(--field); font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); }
+.rd-table thead th:first-child { width: 62px; }
+.rd-table thead th:nth-child(2) { width: 42%; }
+/* The whole cover, 56px high: as high as title, author and link, so the rows do not grow. */
+.rd-table .rd-cover { padding: 7px 0; line-height: 0; text-align: center; }
+.rd-cover img, .rd-tile { display: inline-block; height: 56px; border-radius: 3px; box-shadow: 0 0 0 1px var(--border); }
+.rd-cover img { width: auto; max-width: 44px; }
+.rd-tile { width: 37px; background: var(--field); font-size: 17px; line-height: 56px; font-weight: 500; color: var(--muted); }
+.rd-title, .rd-author { display: block; }
+.rd-title { font-size: 14.5px; line-height: 19px; font-weight: 600; color: var(--text); }
+.rd-author { font-size: 14px; line-height: 18px; color: var(--muted); }
+/* The translator and the link, on one line when they fit. */
+.rd-edition { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 13px; line-height: 17px; color: var(--muted); }
+.rd-link { color: var(--muted); text-decoration-line: none; }
+.rd-link:hover { color: var(--accent); text-decoration-line: underline; text-decoration-thickness: auto; }
+.rd-link::after { width: 9px; height: 9px; margin-left: 3px; }
+.rd-table p { font-size: 14px; line-height: 21px; }
+.rd-table p + p { margin-top: 4px; }
+
+/* ---------- what each filter shows ----------
+   A radio button's id is also the class of its books (src/lib/reading.ts). */
+.rd:has(#rd-in-progress:checked) .rd-book:not(.rd-in-progress),
+.rd:has(#rd-wish-list:checked) .rd-book:not(.rd-wish-list),
+.rd:has(#rd-read:checked, .rd-genres :checked) .rd-book:not(.rd-read),
+.rd:has(#rd-group-0:checked) .rd-book:not(.rd-group-0),
+.rd:has(#rd-group-1:checked) .rd-book:not(.rd-group-1),
+.rd:has(#rd-translated:checked) .rd-book:not(.rd-translated),
+.rd:has(#rd-genre-0:checked) .rd-book:not(.rd-genre-0),
+.rd:has(#rd-genre-1:checked) .rd-book:not(.rd-genre-1),
+.rd:has(#rd-genre-2:checked) .rd-book:not(.rd-genre-2),
+.rd:has(#rd-genre-3:checked) .rd-book:not(.rd-genre-3),
+.rd:has(#rd-genre-4:checked) .rd-book:not(.rd-genre-4),
+.rd:has(#rd-genre-5:checked) .rd-book:not(.rd-genre-5),
+.rd:has(#rd-genre-6:checked) .rd-book:not(.rd-genre-6),
+.rd:has(#rd-genre-7:checked) .rd-book:not(.rd-genre-7),
+.rd:has(#rd-genre-8:checked) .rd-book:not(.rd-genre-8),
+.rd:has(#rd-genre-9:checked) .rd-book:not(.rd-genre-9),
+.rd:has(#rd-genre-10:checked) .rd-book:not(.rd-genre-10),
+.rd:has(#rd-genre-11:checked) .rd-book:not(.rd-genre-11),
+.rd:has(#rd-genre-12:checked) .rd-book:not(.rd-genre-12),
+.rd:has(#rd-genre-13:checked) .rd-book:not(.rd-genre-13),
+.rd:has(#rd-genre-14:checked) .rd-book:not(.rd-genre-14),
+.rd:has(#rd-genre-15:checked) .rd-book:not(.rd-genre-15),
+.rd:has(#rd-genre-16:checked) .rd-book:not(.rd-genre-16),
+.rd:has(#rd-genre-17:checked) .rd-book:not(.rd-genre-17),
+.rd:has(#rd-genre-18:checked) .rd-book:not(.rd-genre-18),
+.rd:has(#rd-genre-19:checked) .rd-book:not(.rd-genre-19),
+.rd:has(#rd-genre-20:checked) .rd-book:not(.rd-genre-20),
+.rd:has(#rd-genre-21:checked) .rd-book:not(.rd-genre-21),
+.rd:has(#rd-genre-22:checked) .rd-book:not(.rd-genre-22),
+.rd:has(#rd-genre-23:checked) .rd-book:not(.rd-genre-23),
+.rd:has(#rd-genre-24:checked) .rd-book:not(.rd-genre-24),
+.rd:has(#rd-genre-25:checked) .rd-book:not(.rd-genre-25),
+.rd:has(#rd-genre-26:checked) .rd-book:not(.rd-genre-26),
+.rd:has(#rd-genre-27:checked) .rd-book:not(.rd-genre-27),
+.rd:has(#rd-genre-28:checked) .rd-book:not(.rd-genre-28),
+.rd:has(#rd-genre-29:checked) .rd-book:not(.rd-genre-29) { display: none; }
+.rd:not(:has(#rd-read:checked)) .rd-none.rd-read,
+.rd:not(:has(#rd-in-progress:checked)) .rd-none.rd-in-progress,
+.rd:not(:has(#rd-wish-list:checked)) .rd-none.rd-wish-list { display: none; }
+.rd-table .rd-none td { border-left: 0; font-size: 14px; line-height: 21px; color: var(--muted); }
+/* Without :has() (Safari before 15.4, Firefox before 121) nothing can be filtered: the whole list, no filters. */
+@supports not selector(:has(a)) {
+  .rd-layout { display: block; }
+  .rd-filters, .rd-table .rd-none { display: none; }
 }
-.rd-cover-rule { margin-top: auto; height: 1px; background: var(--border); }
-.rd-is-reading .rd-cover-rule { background: var(--accent); }
-.rd-cover-author, .rd-book-meta { font-size: 14px; line-height: 20px; color: var(--muted); }
-.rd-book-meta { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
 
-/* papers / articles: rows, laid out like the posts on Writing */
-.rd-rows { margin: 6px 0 0; padding: 0; list-style: none; }
-.rd-row { display: flex; flex-wrap: wrap; gap: 2px 24px; align-items: baseline; padding: 14px 0; }
-.rd-row + .rd-row { border-top: 1px solid var(--border); }
-.rd-row-year { flex: 0 0 90px; font-size: 14px; line-height: 20px; color: var(--muted); }
-.rd-row-main { flex: 1 1 440px; min-width: 0; }
-.rd-row-title, .rd-row-source, .rd-row-why { display: block; }
-.rd-row-why { margin-top: 7px; font-family: var(--serif); font-size: 15px; line-height: 23.5px; color: var(--body); text-wrap: pretty; }
-.rd-row-side { flex: 0 0 auto; display: flex; gap: 18px; }
-
-/* phones: pills grow to 44px touch targets, links in rows get a taller hit area (SPEC §6) */
-@media (max-width: 640px) {
-  .rd-bar { padding-top: 12px; }
-  /* The scroll box clips overflow, so 6px of padding (cancelled by the margins: no change at rest) leaves room for
-     the 3px + 3px focus ring; scroll-padding keeps it in view when focus scrolls the row. Same as .wr-filters. */
-  .rd-pills { margin: 8px -6px -6px; padding: 6px; flex-wrap: nowrap; overflow-x: auto; scroll-padding-inline: 6px; }
-  .rd-pill { flex: 0 0 auto; min-height: 44px; }
-
-  .rd-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
-  .rd-cover { --rd-pad-top: 14px; --rd-pad-bottom: 12px; padding: var(--rd-pad-top) 12px var(--rd-pad-bottom) 18px; border-radius: 3px 8px 8px 3px; box-shadow: inset 5px 0 0 var(--rd-edge); }
-
-  .rd-row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'year status' 'main main' 'notes notes'; gap: 0; }
-  .rd-row-year { grid-area: year; }
-  .rd-row-side { display: contents; }
-  .rd-row-side .rd-status { grid-area: status; }
-  .rd-row-main { grid-area: main; margin-top: 2px; }
-  .rd-row-title a { padding: 10px 0; }
-  .rd-notes { grid-area: notes; justify-self: start; line-height: 44px; margin-bottom: -12px; }
+/* Here the dock is as wide as the filters: they end above it. */
+@media (max-width: 1000px) and (max-height: 880px) {
+  .rd-filters { bottom: 104px; }
 }
+@media (max-width: 760px) {
+  .rd-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; min-height: 0; }
+  .rd-filters, .rd-table { position: static; }
+  /* Each group is one row that scrolls sideways to the edge of the screen (as on Writing), so the books start on the first screen. */
+  .rd-options { display: flex; gap: 0 18px; margin: 0 calc(-1 * var(--gutter)) 0 -6px; padding: 0 var(--gutter) 0 6px; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 6px 40px; }
+  .rd-option { flex: none; align-items: center; justify-content: flex-start; gap: 6px; min-height: 44px; white-space: nowrap; }
+  .rd-option:has(:focus-visible) { outline-offset: -3px; }
+  .rd-caption { margin: 2px 0 0; padding-top: 8px; }
+  .rd-genres + .rd-genres { margin-top: 0; }
 
-@media (prefers-reduced-motion: reduce) {
-  .rd-cover { transition: none; }
+  /* One block per book: the cover, and beside it the title, then the notes. */
+  .rd-table, .rd-table tbody { display: block; }
+  .rd-table tbody tr { display: grid; grid-template-columns: 58px minmax(0, 1fr); border-top: 1px solid var(--border); }
+  .rd-cover { grid-row: 1 / span 2; }
+  .rd-table .rd-none td { grid-column: 1 / -1; }
+  .rd-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rd-table tbody :is(th, td) { display: block; }
+  .rd-table tbody tr > * { border: 0; }
+  .rd-table tbody tr > :nth-child(2) { padding-left: 4px; }
+  .rd-table tbody tr > :nth-child(3) { grid-column: 2; padding: 0 14px 8px 4px; }
+  .rd-table .rd-empty { display: none; }
+  /* 44px to touch, as .tap-target (utilities.css) does; ::after is the arrow here. */
+  .rd-link { position: relative; }
+  .rd-link::before { content: ''; position: absolute; inset: min(0px, calc(50% - 22px)); }
 }

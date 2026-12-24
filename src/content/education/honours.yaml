@@ -1,0 +1,81 @@
+# Honours and activities. `group` places an entry on Education, in this order: scholarship, award, certificate, activity.
+# `home` also lists it under Honours on Home: `position` is its place there (the first five show, the rest open
+# under "More honours"), with an optional shorter title. Icons: src/lib/icons.ts.
+# Text may use **bold**, [link](/research/) and {keep together} (src/lib/inline.ts).
+- id: du-scholarship
+  group: scholarship
+  icon: award
+  title: University of Dhaka scholarship
+  lines: ["2023, on B.Sc. second-year results"]
+  home: { position: 1, line: "B.Sc. second-year results, 2023" }
+- id: ssc-scholarship
+  group: scholarship
+  icon: cap
+  title: Government scholarship, SSC
+  lines: ["2018, Secondary School Certificate"]
+  home: { position: 6, title: SSC scholarship, line: "Government, 2018" }
+- id: jsc-scholarship
+  group: scholarship
+  icon: cap
+  title: Government Talent Pool scholarship, JSC
+  lines: ["2015, Junior School Certificate"]
+  home: { position: 7, title: "Talent Pool scholarship, JSC", line: "Government, 2015" }
+
+- id: extempore-champion
+  group: award
+  icon: mic
+  title: Champion, extempore speech
+  lines: ["2022, Independence Cup, IIT, University of Dhaka"]
+  home: { position: 2, line: "Independence Cup, IIT, 2022" }
+- id: best-reader
+  group: award
+  icon: book
+  title: Best Reader (Sera Pathok), four years in a row
+  lines: ["2014 to 2017, Bishwo Shahitto Kendro", "The 2017 award was **presented by the Education Minister**."]
+  photo: best-reader-2017
+  home: { position: 3, title: "Best Reader, four years in a row", line: "Bishwo Shahitto Kendro, 2014 to 2017" }
+
+- id: secureflag
+  group: certificate
+  icon: shield
+  title: SecureFlag, secure coding in JavaScript
+  lines: [July 2026]
+  home: { position: 4, title: "SecureFlag certificate, JavaScript", line: "Secure coding, July 2026" }
+- id: fellowship-ai
+  group: certificate
+  icon: chart
+  title: Data Science Fellow, Fellowship.AI
+  lines: [December 2024.]
+  certificate: fellowship-ai-data-science-fellow
+  home: { position: 8, title: Data Science Fellow certificate, line: "Fellowship.AI, December 2024" }
+
+- id: nasa-space-apps
+  group: activity
+  icon: rocket
+  title: NASA Space Apps Challenge 2024
+  href: https://github.com/UmmeKulsumTumpa/cosmo-scope-ai
+  lines: ["Cosmoscope AI: a 3D map of exoplanets with an AI guide. [Live demo](https://cosmo-scope-ai.vercel.app)"]
+- id: kuet-cse-fest
+  group: activity
+  icon: team
+  title: KUET CSE Fest 2025, preliminary
+  href: https://github.com/UmmeKulsumTumpa/KC_FEST_preli
+  lines: ["I fine-tuned mBART-50 to turn Banglish into Bangla script."]
+- id: code-samurai
+  group: activity
+  icon: team
+  title: Code Samurai 2024
+  lines: ["Team DU_ALGORHYTHMS."]
+- id: leetcode
+  group: activity
+  icon: code
+  title: LeetCode, contest rating 1,743
+  href: https://leetcode.com/iampilgrim_
+  lines: ["Top 12% in contests, 121 problems solved."]
+  home: { position: 5, title: "LeetCode rating 1,743", line: Top 12% in contests }
+
+# Home only: the three hackathons above as one line.
+- id: hackathons
+  icon: rocket
+  title: Three hackathons
+  home: { position: 9, line: "NASA Space Apps, KUET CSE Fest, Code Samurai" }

@@ -1,12 +1,16 @@
 ---
-// One list of honours on Home: icon, title (a link when the honour has one) and one line.
+// One list of honours on Home: icon, title (a link when the honour has one), one line, and a button for its photo.
 import BadgeItem from '../BadgeItem.astro';
 import type { IconName } from '../../lib/icons';
 
-interface Props { items: { icon: IconName; title: string; href?: string; lines: string[] }[] }
+interface Props { items: { icon: IconName; title: string; href?: string; lines: string[]; photo?: string }[] }
 const { items } = Astro.props;
 ---
 
 <ul class="badge-list home-honours" role="list">
-  {items.map((item) => <BadgeItem icon={item.icon} title={item.title} href={item.href} lines={item.lines} />)}
+  {items.map((item) => (
+    <BadgeItem icon={item.icon} title={item.title} href={item.href} lines={item.lines}>
+      {item.photo && <button type="button" class="text-button" popovertarget={item.photo}>See the photo</button>}
+    </BadgeItem>
+  ))}
 </ul>

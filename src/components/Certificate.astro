@@ -1,25 +1,26 @@
 ---
-// Pop-up with one certificate from certifications.yaml. A button with popovertarget={id} opens it. The native Popover
+// Pop-up with one certificate or photo from certifications.yaml. A button with popovertarget={id} opens it. The native Popover
 // API needs no script: Close, Esc and a click outside close it, and Close and Esc put the focus back on the button.
 // In older browsers the button opens the image instead (motion.ts).
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import { clean, cleanList, visible } from '../lib/placeholder';
 
-interface Props { id: string }
-const { id } = Astro.props;
+interface Props { id: string; photo?: boolean }
+const { id, photo = false } = Astro.props;
 const entry = await getEntry('certifications', id);
 if (!entry) {
-  throw new Error(`"certificate: ${id}" (experience, education or honours YAML) matches no id in src/content/certifications.yaml.`);
+  throw new Error(`"${photo ? 'photo' : 'certificate'}: ${id}" (experience, education or honours YAML) matches no id in src/content/education/certifications.yaml.`);
 }
-const { title, issuer, date, image, alt } = entry.data;
-const label = visible(title) ? `${clean(title)} certificate` : 'Certificate';
+const { title, issuer, date, image, alt, source } = entry.data;
+const kind = photo ? 'photo' : 'certificate';
+const label = visible(title) ? `${clean(title)} ${kind}` : kind;
 ---
 
 <div class="certificate" id={id} popover="auto" role="dialog" aria-label={label}>
   <Image class="certificate-image" src={image} alt={visible(alt) ? clean(alt) : label} width={1400} format="webp" />
   <div class="certificate-bar">
-    <span>{cleanList([title, issuer, date]).join(', ')}</span>
+    <span>{cleanList([title, issuer, date]).join(', ')}{source && <>. <a href={source.href}>{source.label}</a></>}</span>
     <button type="button" class="text-button" popovertarget={id} popovertargetaction="hide">Close</button>
   </div>
 </div>

@@ -1,0 +1,14 @@
+---
+import type { Filter } from '../../lib/reading';
+interface Props extends Filter {
+  checked?: boolean;
+  strong?: boolean; // Non-fiction, Fiction, Translations
+}
+const { id, label, count, checked = false, strong = false } = Astro.props;
+---
+
+<label class:list={['rd-option', strong && 'rd-option-strong']}>
+  <input type="radio" name="books" id={id} checked={checked} />
+  <span>{label}</span>
+  <span class="rd-count">{count}</span>
+</label>
