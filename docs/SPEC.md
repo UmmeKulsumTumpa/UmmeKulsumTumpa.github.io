@@ -298,7 +298,7 @@ date, tags, reading time, `.prose` styles, previous/next. `/rss.xml` (`@astrojs/
 
 ### 5.6 Reading `/reading/` (screenshots `v3/reading-*`)
 
-One page, books only: the page head, then a 200px sidebar with the filters on the left and a table on the right.
+One page, books only: the page head with a quotation instead of a lead (Bertrand Russell, from a book on the list), then a 200px sidebar with the filters on the left and a table on the right.
 
 - **Filters:** one group of radio buttons: Read, In progress, Wish list, then "Read, by genre" with Non-fiction and
   Fiction and their genres in the owner's order, and last "Translations": books from another language, which also stay
