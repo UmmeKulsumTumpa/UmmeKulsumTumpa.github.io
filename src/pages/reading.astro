@@ -4,12 +4,11 @@ import { Font } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Shelf from '../components/reading/Shelf.astro';
-// Page lead: shown under the title and used as the meta description.
-const lead = 'Books I have read, am reading and want to read.';
+const description = 'Books I have read, by genre, with my notes: non-fiction, world classics and Bangla literature.';
 ---
 <Base
   title="Reading"
-  description={lead}
+  description={description}
   active="reading"
 >
   <Fragment slot="head">
@@ -17,7 +16,10 @@ const lead = 'Books I have read, am reading and want to read.';
     <Font cssVariable="--font-noto-serif-bengali" />
   </Fragment>
   <main>
-    <PageHead title="Reading">{lead}</PageHead>
+    <PageHead title="Reading">
+      “There are two motives for reading a book: one, that you enjoy it; the other, that you can boast about it.”
+      <p slot="after" class="small">Bertrand Russell, The Conquest of Happiness</p>
+    </PageHead>
     <Shelf />
   </main>
 </Base>

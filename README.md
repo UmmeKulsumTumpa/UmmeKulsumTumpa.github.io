@@ -18,7 +18,7 @@ npm run dev        # http://localhost:4321
 | To add | Do this |
 |---|---|
 | Blog post | copy `src/content/writing/_template.md` to a new `.md` file |
-| Book | add a row at the end of the sheet "Books" in `src/content/books.xlsx`; only Title and Status (Read / In progress / Wish list) are required |
+| Book | add a row to the sheet "Books" in `src/content/books.xlsx`, where the book should show on the page; only Title and Status (Read / In progress / Wish list) are required |
 | Job or role | add a step to `src/content/experience.yaml` (newest first within its section) |
 | Degree | add a step to `src/content/education.yaml` (newest first) |
 | Paper | edit `src/content/publications.yaml` |
@@ -32,8 +32,8 @@ npm run dev        # http://localhost:4321
 | CV | add `public/cv.pdf`; the CV icon then appears by itself |
 
 Each YAML file starts with a comment that explains its fields. A list is shown in the order it is written.
-In `books.xlsx` keep the column headers (Title, Author, Status, Type, Genre, My notes, Link): they are how the site finds
-the columns. Reading shows books with notes first, then the last rows first. A mistake stops the build and names the row.
+In `books.xlsx` keep the column headers (Title, Author, Status, Type, Genre, Translated, Translator, My notes, Link): they are how the site finds
+the columns. Reading shows the books in the order of the rows. A mistake stops the build and names the row.
 
 Open a PR into `develop`; the site updates when `develop` is released to `main` (see `docs/GIT-WORKFLOW.md`).
 
