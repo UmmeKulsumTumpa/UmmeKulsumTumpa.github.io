@@ -2,7 +2,7 @@
    other pages, so many books fit on one screen. */
 .rd { padding-top: 22px; }
 /* min-height: a genre with a few books makes the page shorter. It stays long enough to keep its scroll position, so the
-   filters do not move under the pointer (windows lower than 830px cannot hold them all above the footer; there they do). */
+   filters do not move under the pointer (low windows cannot hold them all above the footer; there they do). */
 .rd-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 36px; align-items: start; min-height: calc(100vh - 250px); }
 .rd [lang='bn'] { font-family: var(--font-anek-bangla), var(--sans); }
 .rd p[lang='bn'] { font-family: var(--font-noto-serif-bengali), var(--serif); }
