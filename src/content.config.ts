@@ -210,7 +210,7 @@ const news = defineCollection({
 
 const reading = defineCollection({
   loader: booksFile('src/content/reading/books.xlsx'),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     author: z.string().optional(),
     status: z.enum(['read', 'in-progress', 'wish-list']),
@@ -219,6 +219,7 @@ const reading = defineCollection({
     translated: z.boolean(), // from another language: also listed under Translations
     translator: z.string().optional(),
     link: z.url().optional(),
+    cover: image().optional(), // the loader makes a path of the file name
     notes: z.string().optional(), // may use the small markup too
     order, // row in the sheet: the page has the same order
   }),
