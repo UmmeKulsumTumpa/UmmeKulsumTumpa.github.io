@@ -75,14 +75,14 @@ const step = z.object({
   order,
 });
 const experience = defineCollection({
-  loader: ordered('src/content/experience.yaml'),
+  loader: ordered('src/content/experience/experience.yaml'),
   schema: step.extend({ section: z.enum(['research', 'engineering']) }),
 });
-const education = defineCollection({ loader: ordered('src/content/education.yaml'), schema: step });
+const education = defineCollection({ loader: ordered('src/content/education/education.yaml'), schema: step });
 
 /** Experience "Skills and tools": one row per entry. */
 const skills = defineCollection({
-  loader: ordered('src/content/skills.yaml'),
+  loader: ordered('src/content/experience/skills.yaml'),
   schema: z.object({ id: z.string(), area: z.string(), text: z.string(), order }),
 });
 
@@ -92,7 +92,7 @@ const skills = defineCollection({
  * open under "More honours".
  */
 const honours = defineCollection({
-  loader: ordered('src/content/honours.yaml'),
+  loader: ordered('src/content/education/honours.yaml'),
   schema: z.object({
     id: z.string(),
     group: z.enum(['scholarship', 'award', 'certificate', 'activity']).optional(),
@@ -109,14 +109,14 @@ const honours = defineCollection({
 
 /** Certificate images and photos, opened in a pop-up from Education, Experience and Home. */
 const certifications = defineCollection({
-  loader: ordered('src/content/certifications.yaml'),
+  loader: ordered('src/content/education/certifications.yaml'),
   schema: ({ image }) =>
     z.object({
       id: z.string(),
       title: z.string(),
       issuer: z.string(),
       date: z.string(), // shown as written, e.g. "December 2024"
-      image: image(), // path relative to the YAML file, e.g. ../assets/certificates/<file>.jpg
+      image: image(), // path relative to the YAML file, e.g. ../../assets/certificates/<file>.jpg
       alt: z.string(), // describes the image
       source: link.optional(), // where a photo comes from, at the end of its caption
       order,
@@ -125,7 +125,7 @@ const certifications = defineCollection({
 
 /** Projects page, in page order. `home` also shows the project among the selected ones on Home. */
 const projects = defineCollection({
-  loader: ordered('src/content/projects.yaml'),
+  loader: ordered('src/content/projects/projects.yaml'),
   schema: z.object({
     id: z.string(),
     section: z.enum(['top', 'ai', 'software']),
@@ -146,7 +146,7 @@ const projects = defineCollection({
 });
 
 const publications = defineCollection({
-  loader: ordered('src/content/publications.yaml'),
+  loader: ordered('src/content/research/publications.yaml'),
   schema: z.object({
     id: z.string(),
     title: z.string(),
@@ -166,7 +166,7 @@ const publications = defineCollection({
 
 /** Current research, on Home (`home`) and Research (`text`). */
 const research = defineCollection({
-  loader: ordered('src/content/research.yaml'),
+  loader: ordered('src/content/research/research.yaml'),
   schema: z.object({
     id: z.string(),
     title: z.string(),
@@ -179,15 +179,15 @@ const research = defineCollection({
   }),
 });
 const otherResearch = defineCollection({
-  loader: ordered('src/content/other-research.yaml'),
+  loader: ordered('src/content/research/other-research.yaml'),
   schema: z.object({ id: z.string(), title: z.string(), meta: z.string(), text: z.string(), order }),
 });
 const interests = defineCollection({
-  loader: ordered('src/content/interests.yaml'),
+  loader: ordered('src/content/research/interests.yaml'),
   schema: z.object({ id: z.string(), icon: z.enum(iconNames), title: z.string(), text: z.string(), order }),
 });
 const people = defineCollection({
-  loader: ordered('src/content/people.yaml'),
+  loader: ordered('src/content/research/people.yaml'),
   schema: z.object({
     id: z.string(),
     name: z.string(),
@@ -202,14 +202,14 @@ const people = defineCollection({
 
 /** Home "News": short dated lines, newest first. The first six show, the rest open under "Earlier news". */
 const news = defineCollection({
-  loader: ordered('src/content/news.yaml'),
+  loader: ordered('src/content/home/news.yaml'),
   schema: z.object({ id: z.string(), date: z.string(), text: z.string(), order }), // date as written, e.g. "Jul 2026"
 });
 
 /* The reading list: one Excel file, one row per book ---------------------- */
 
 const reading = defineCollection({
-  loader: booksFile('src/content/books.xlsx'),
+  loader: booksFile('src/content/reading/books.xlsx'),
   schema: z.object({
     title: z.string(),
     author: z.string().optional(),

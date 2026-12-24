@@ -4,12 +4,12 @@
   title: Data Science Fellow
   issuer: Fellowship.AI
   date: December 2024
-  image: ../assets/certificates/fellowship-ai-data-science-fellow.jpg
+  image: ../../assets/certificates/fellowship-ai-data-science-fellow.jpg
   alt: Fellowship.AI Data Science Fellow certificate, Umme Kulsum Tumpa, 23 December 2024
 - id: best-reader-2017
   title: Best Reader prize
   issuer: Bishwo Shahitto Kendro
   date: 23 April 2017
-  image: ../assets/certificates/best-reader-2017.jpg
+  image: ../../assets/certificates/best-reader-2017.jpg
   alt: Umme Kulsum Tumpa, in a blue and white school uniform, receives a wrapped prize on stage
   source: { label: "From the Kendro's video", href: "https://www.youtube.com/watch?v=SSm0F4zQ4M4&t=8533s" }
