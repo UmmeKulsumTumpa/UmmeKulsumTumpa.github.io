@@ -10,7 +10,7 @@ interface Props { id: string; photo?: boolean }
 const { id, photo = false } = Astro.props;
 const entry = await getEntry('certifications', id);
 if (!entry) {
-  throw new Error(`"${photo ? 'photo' : 'certificate'}: ${id}" (experience, education or honours YAML) matches no id in src/content/certifications.yaml.`);
+  throw new Error(`"${photo ? 'photo' : 'certificate'}: ${id}" (experience, education or honours YAML) matches no id in src/content/education/certifications.yaml.`);
 }
 const { title, issuer, date, image, alt, source } = entry.data;
 const kind = photo ? 'photo' : 'certificate';
