@@ -106,7 +106,7 @@ gitGraph
 7. `gh pr checks --watch`. If CI fails, fix with new commits (never amend pushed commits).
 8. Review `gh pr diff` against `CLAUDE.md`: only what the issue asks, no inline styles, hex only in `tokens.css`,
    no stray files (`dist/`, `.shots/`, `node_modules/`). Code, CSS and config PRs get an independent review;
-   content-only PRs (Markdown/YAML, images) are checked in the built HTML and screenshots instead. No auto-merge.
+   content-only PRs (Markdown/YAML, `books.xlsx`, images) are checked in the built HTML and screenshots instead. No auto-merge.
 9. `gh pr merge <pr#> --squash --delete-branch`
 10. `git switch develop && git pull --ff-only`; confirm the issue is closed. Post a one-line status to the owner and take the next issue.
 
@@ -150,7 +150,7 @@ Conventional Commits: `<type>(<scope>): <imperative summary>`, summary ≤ 72 ch
 | `fix` | a bug |
 | `style` | CSS / visual-only change |
 | `refactor` | code change with no visible change |
-| `content` | Markdown/YAML content |
+| `content` | Markdown/YAML content, `books.xlsx` |
 | `docs` | `docs/`, README, CLAUDE.md |
 | `ci` / `build` / `chore` | workflows / dependencies, config / everything else |
 | `perf`, `test` | performance / tests |

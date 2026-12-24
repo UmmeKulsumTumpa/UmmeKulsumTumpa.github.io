@@ -7,8 +7,8 @@ The approved visual design (the December 2026 redesign, Phase 9) lives in two pl
 
 - **Screenshots (in repo, open these first):** `docs/design/screenshots/v3/*.jpg`, captures of the approved prototype
   at 1440 and 390 wide, light and dark. Index and notes: `docs/design/README.md`. **Home, Research, Experience,
-  Education and Projects must match these screenshots** (text, wrapping, spacing, type scale, colour); they are the
-  visual acceptance test for those pages.
+  Education, Projects and Reading must match these screenshots** (text, wrapping, spacing, type scale, colour); they
+  are the visual acceptance test for those pages. The books in the Reading captures are test data.
 - **Interactive prototype:** a Design artifact on claude.ai, private to the owner. The repo does not hold its source.
 
 If this spec and the screenshots disagree, **this spec wins**; ask the owner when unsure.
@@ -20,7 +20,7 @@ If this spec and the screenshots disagree, **this spec wins**; ask the owner whe
 | Goal | Measure |
 |---|---|
 | A professor reading a PhD application sees who she is and what she studies in one screen | Home at 1440×900 shows name, role, the research line and the paper without scrolling |
-| A lifetime CV she keeps adding to | New post / job / paper / project / book = one Markdown file or YAML entry, no layout edits |
+| A lifetime CV she keeps adding to | New post / job / paper / project / book = one Markdown file, YAML entry or Excel row, no layout edits |
 | Plain and professional, like the homepages of PhD students | One narrow column, small headings, one accent colour, hairlines between sections, no entrance motion |
 | Free hosting | GitHub Pages via Actions |
 | Fast & accessible | Lighthouse ≥ 95 (perf, a11y, best practices, SEO) on Home |
@@ -32,15 +32,15 @@ Non-goals: CMS, comments, analytics (can be added later), server code.
 | Layer | Choice | Notes |
 |---|---|---|
 | Framework | **Astro 7** (static output) | Node ≥ 22.23.4 (CI uses 24) |
-| Interactivity | **React 19 islands** via `@astrojs/react` | Only for: Writing tag filter, Reading tabs and status pills. Other pages load no React |
+| Interactivity | **React 19 islands** via `@astrojs/react` | Only for the Writing tag filter. Other pages load no React |
 | Language | TypeScript (strict) | |
-| Content | Astro content collections (`src/content.config.ts`) | Markdown for prose, YAML for lists |
+| Content | Astro content collections (`src/content.config.ts`) | Markdown for prose, YAML for lists, one Excel file for the books (read at build time with `read-excel-file`) |
 | Script | `src/scripts/motion.ts` | The only script outside the islands; today it runs the theme button (§3.5) and keeps an expand button in place when its list closes (§5) |
 | Hosting | GitHub Pages, `.github/workflows/deploy.yml` | Pages source must be "GitHub Actions" |
 
 ```mermaid
 flowchart LR
-  MD["src/content/*.md · *.yaml"] --> CC["content collections (zod schemas)"]
+  MD["src/content/*.md · *.yaml · books.xlsx"] --> CC["content collections (zod schemas)"]
   CC --> P["src/pages/*.astro"]
   C["src/components/*.astro"] --> P
   I["src/islands/*.tsx (React)"] --> P
@@ -64,7 +64,8 @@ src/
   islands/      *.tsx React components that need client JS; nothing else
   scripts/      motion.ts: browser behaviour; no DOM building
   lib/          helpers: inline.ts (text markup), ordered.ts (YAML order), placeholder.ts, authors.ts (the owner's
-                name in author lists), icons.ts, figures.ts, posts.ts, reading.ts
+                name in author lists), icons.ts, figures.ts, posts.ts, books-file.ts (loads books.xlsx), reading.ts
+                (the Reading filters, their genre order and the rows)
   styles/
     tokens.css         colours, fonts, widths, section gaps (only place colour values live)
     base.css           reset + element defaults, the link rule
@@ -113,6 +114,8 @@ The `--fig-*` tokens colour the drawings, `--dock-*` the dock, tooltips and the 
 
 Fonts (self-hosted with Astro's Fonts API, Google Fonts files): **Anek Latin** (`--sans`: headings, labels, interface)
 and **Source Serif 4** (`--serif`: running text). No monospace, no capital labels.
+Text in Bangla uses **Anek Bangla** (sans) and **Noto Serif Bengali** (serif), loaded only on `/reading/`. The
+interface stays English: Bangla is for book titles, authors and notes, marked `lang="bn"`.
 
 | Text | Size / line | Font |
 |---|---|---|
@@ -122,6 +125,10 @@ and **Source Serif 4** (`--serif`: running text). No monospace, no capital label
 | Lead (`.lead`) | 17.5/25, weight 500 (18.5/27 at ≤ 760px) | serif |
 | Running text, list points | 15/23.5 | serif |
 | Small lines (`.small`), badges, action links | 14 to 14.5 / 20 to 22, `--muted` | sans |
+| Reading: book title, author, link, filters | 14.5/19 weight 600, 14/18, 13/17, 14/20 | sans |
+| Reading: notes | 14/21 | serif |
+
+Reading is smaller on purpose, so many books fit on a screen.
 
 One column: `.container` is 948px wide at most with a gutter of `clamp(20px, 4vw, 24px)`, so text runs 900px.
 Space above a section: 30px under a page head, 44px on Home and Research, 48px on Experience, Education and Projects.
@@ -180,7 +187,7 @@ and again when Back restores a page from the browser's memory. Without JavaScrip
 | Collection | Source | Shape |
 |---|---|---|
 | `writing` | `src/content/writing/*.md` | title, date, summary, tags[llm/engineering/notes/essays], featured, draft |
-| `reading` | `src/content/reading/*.md` | title, author, kind[book/paper/article], status[reading/finished/queued], topic?, year?, finished? (date), url?, why?, draft (+ Markdown notes) |
+| `reading` | `src/content/books.xlsx` | one row per book: title, author?, status[read/in-progress/wish-list], type?, genre?, link?, notes?, order (its place in the sheet) |
 | `experience` | `src/content/experience.yaml` | one **step** per job or role: id, section[research/engineering], years, when[], current, title, org { name, url?, icon, place }, summary?, points[], links[], certificate? |
 | `education` | `src/content/education.yaml` | the same step shape without `section`; one step per degree |
 | `skills` | `src/content/skills.yaml` | Experience "Skills and tools" rows: id, area, text |
@@ -203,6 +210,13 @@ and again when Back restores a page from the browser's memory. Without JavaScrip
 - `icon` and `figure` take names from `src/lib/icons.ts` and `src/lib/figures.ts`; an unknown name fails the build.
   So do an `id` used twice in one file, an entry without an `id` and a YAML mistake.
 - A YAML file with nothing to list must contain `[]`. With only comments left in it, the build stops.
+- **All books come from one Excel file**, `src/content/books.xlsx`, sheet "Books", read at build time by
+  `src/lib/books-file.ts`; there is no conversion step. Columns are found by their header: Title, Author, Status
+  (Read / In progress / Wish list), Type, Genre, My notes, Link. Only Title and Status are required; other columns are
+  ignored. A mistake (no title, an unknown status, a bad link, the same title and author twice) stops the build and
+  names the row.
+- The genre order is in `src/lib/reading.ts`. A genre that is not in it needs no code change (up to 30 genres in all):
+  it appears by itself at the end of Fiction or Non-fiction, by the book's Type, which is then required.
 - `[Bracketed text]` is placeholder content the owner will fill in. Keep it in the content files and never invent
   replacements. **Production builds hide placeholders; `npm run dev` shows them** (`src/lib/placeholder.ts`; no ad-hoc
   regexes): an item with no words left without its placeholders is not rendered, a placeholder inside a string is removed
@@ -280,13 +294,19 @@ with tag filter pills (React island) over rows of date, title, summary, tags and
 up). Drafts are hidden in production builds. "First post coming soon." when there are no posts. Post page: back link,
 date, tags, reading time, `.prose` styles, previous/next. `/rss.xml` (`@astrojs/rss`).
 
-### 5.6 Reading `/reading/` and `/reading/<slug>/`
+### 5.6 Reading `/reading/` (screenshots `v3/reading-*`)
 
-Only restyled for now (#138); its own design comes with #135.
-Page head with one line of counts (books in <year>, papers read, notes written, all computed; "books in <year>" counts
-books whose `finished` date is in the current year). React island: tabs Books / Papers / Articles, status pills all /
-reading / finished / queued. Books render as 2:3 covers; papers and articles as rows with year, title (links to the
-entry's `url` when it has one), author, "why", status, and a Notes link to `/reading/<slug>/` when the entry has a body.
+One page, books only: the page head, then a 200px sidebar with the filters on the left and a table on the right.
+
+- **Filters:** one group of radio buttons: Read, In progress, Wish list, then "Read, by genre" with Non-fiction and
+  Fiction and their genres in the owner's order. A genre shows only books that are read. Every line has its count. A
+  status or genre without a book is not shown.
+- **Table:** two columns, the same for every filter: "Book" (title, author and the link to the book's page, stacked)
+  and "My notes". Books with notes come first, then the last rows of the sheet first. Under Read, the rows after the
+  20th open with "Show all N books". "The list is on its way." when there are no books.
+- **Phones (≤ 760px):** the filters sit above the list as wrapped rows and each book is one block.
+- **No JavaScript:** filtering is CSS only (`:has()` on the radio buttons). Browsers without `:has()` get the whole
+  list without the sidebar.
 
 ### 5.7 404
 
@@ -307,34 +327,37 @@ A card lifts 3px on hover. A card without action links carries the outside-link 
 ## 6. Responsive & accessibility
 
 - One layout breakpoint for the redesigned pages: **760px**. Below it every grid is one column, timelines move
-  their line to the left edge and figures switch to their phone version. Also: 520px (dock), 1100px (smaller
-  background file). Writing, Reading and article pages also use 640px until they are redesigned.
+  their line to the left edge, figures switch to their phone version and the Reading filters move above the list.
+  Also: 520px (dock), 1100px (smaller background file). Writing and article pages also use 640px until they are
+  redesigned.
 - Semantic landmarks (`header`, `main`, `nav`, `section` with `aria-labelledby`, `footer`), one `h1` per page.
 - Contrast AA in both themes; a link inside a sentence is underlined, so colour is never the only sign (WCAG 1.4.1).
-- Visible focus ring (3px accent); all interactive controls are real `<a>`/`<button>`/`<summary>`.
-- Touch targets on phones: 44px or more for controls that stand alone (`.tap-target`, the pills and tabs of Writing
-  and Reading, icon links at 48px); as in the prototype, dock items and action links are 42px and expand buttons 40px.
-- Only the theme button and the Writing and Reading filters need JavaScript. Lists open with `<details>`, the
-  certificate pop-up is the native Popover API, and without scripts Writing and Reading show every entry.
+- Visible focus ring (3px accent); all interactive controls are real `<a>`/`<button>`/`<summary>`/`<input>`.
+- Touch targets on phones: 44px or more for controls that stand alone (`.tap-target`, the filters of Writing and
+  Reading, icon links at 48px); as in the prototype, dock items and action links are 42px and expand buttons 40px.
+- Only the theme button and the Writing filter need JavaScript. Lists open with `<details>`, the certificate pop-up
+  is the native Popover API, the Reading filters are CSS (§5.6), and without scripts Writing shows every post.
 - `prefers-reduced-motion`: no smooth scrolling, no dock or back-to-top transition, no card lift, no pop-up animation.
 
 ## 7. Performance & SEO
 
-- Ship zero JS except islands + `motion.ts`; islands use `client:visible` / `client:idle`. React loads only on Writing and Reading.
-- Fonts: self-hosted with Astro's Fonts API (Google Fonts files), `display: swap`, preloaded. Images: Astro `<Image>` for the portrait and the certificates.
+- Ship zero JS except islands + `motion.ts`; islands use `client:visible` / `client:idle`. React loads only on Writing.
+- Fonts: self-hosted with Astro's Fonts API (Google Fonts files), `display: swap`, preloaded (the Bangla fonts are not, and load only on `/reading/`). Images: Astro `<Image>` for the portrait and the certificates.
 - `<title>`, meta description, canonical, Open Graph per page; one shared preview card, `public/og.png` (1200×630, the Home intro in the light theme); `@astrojs/sitemap`; `robots.txt`; favicon.svg.
 
 ## 8. Acceptance (whole site)
 
 - `npm run check` and `npm run build` pass with no type or content-schema errors.
-- Home, Research, Experience, Education and Projects match `docs/design/screenshots/v3/` at 1440 (light and dark)
-  and 390 (light): same text, wrapping, spacing, type and colour. Check with `npm run shots`, which writes files with
-  the same names (see `docs/PLAN.md` → Visual check), and open the expandable lists and the certificate pop-up by hand.
+- Home, Research, Experience, Education, Projects and Reading match `docs/design/screenshots/v3/` at 1440 (light and
+  dark) and 390 (light): same text, wrapping, spacing, type and colour (on Reading the books themselves differ). Check
+  with `npm run shots`, which writes files with the same names (see `docs/PLAN.md` → Visual check), and open the
+  expandable lists and the certificate pop-up and try the Reading filters by hand.
 - No console errors, no horizontal overflow and no visible `[placeholder]` text in the production build.
-- Adding an entry to a YAML file, or `src/content/writing/my-post.md`, and releasing it publishes it with no code changes.
+- Adding an entry to a YAML file, a row to `src/content/books.xlsx`, or `src/content/writing/my-post.md`, and
+  releasing it publishes it with no code changes.
 - Lighthouse ≥ 95 on Home (mobile).
 
 ## 9. Open (owner to fill or decide)
 
-`public/cv.pdf` (the CV icon appears once it is there), first posts and the Writing design (#136), reading list and
-the Reading design (#135), a small parallax effect (#134).
+`public/cv.pdf` (the CV icon appears once it is there), first posts and the Writing design (#136), the owner's books in
+`src/content/books.xlsx` (empty until her list is in), a small parallax effect (#134).
