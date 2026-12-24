@@ -36,9 +36,4 @@ In `books.xlsx` keep the column headers (Title, Author, Status, Type, Genre, Tra
 the columns. A book with several genres has them in one cell,
 separated by commas. Reading shows the books in the order of the rows. A mistake stops the build and names the row.
 
-Open a PR into `develop`; the site updates when `develop` is released to `main` (see `docs/GIT-WORKFLOW.md`).
-
-## Docs
-
-`docs/SPEC.md` (what to build), `docs/PLAN.md` (build phases), `docs/design/` (approved design screenshots), `CLAUDE.md` (rules for Claude Code).
-`docs/GIT-WORKFLOW.md` (Gitflow: issues, branches, commits, PRs, releases).
+Open a PR into `develop`; the site updates when `develop` is released to `main`.
