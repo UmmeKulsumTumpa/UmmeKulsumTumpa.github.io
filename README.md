@@ -19,6 +19,7 @@ npm run dev        # http://localhost:4321
 |---|---|
 | Blog post | copy `src/content/writing/_template.md` to a new `.md` file |
 | Book | add a row to the sheet "Books" in `src/content/reading/books.xlsx`, where the book should show on the page; only Title and Status (Read / In progress / Wish list) are required |
+| Cover of a book | put the picture (JPG, PNG or WebP) in `src/assets/covers/` and its file name in the column Cover; without one the page shows the first letter of the title |
 | Job or role | add a step to `src/content/experience/experience.yaml` (newest first within its section) |
 | Degree | add a step to `src/content/education/education.yaml` (newest first) |
 | Paper | edit `src/content/research/publications.yaml` |
@@ -33,7 +34,7 @@ npm run dev        # http://localhost:4321
 
 Each page has its own folder in `src/content/`: `home`, `research`, `experience`, `education`, `projects`, `reading`, `writing`.
 Each YAML file starts with a comment that explains its fields. A list is shown in the order it is written.
-In `books.xlsx` keep the column headers (Title, Author, Status, Type, Genre, Translated, Translator, My notes, Link): they are how the site finds
+In `books.xlsx` keep the column headers (Title, Author, Status, Type, Genre, Translated, Translator, My notes, Link, Cover): they are how the site finds
 the columns. A book with several genres has them in one cell,
 separated by commas. Reading shows the books in the order of the rows. A mistake stops the build and names the row.
 

@@ -33,9 +33,15 @@
   position: sticky; top: 20px; /* a short list stays in view beside the filters */
   width: 100%; table-layout: fixed; border: 1px solid var(--border); border-radius: 8px; border-collapse: separate; border-spacing: 0; overflow: clip; }
 .rd-table th, .rd-table td { padding: 7px 14px 8px; border-top: 1px solid var(--border); font-weight: 400; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-.rd-table tr > :last-child { border-left: 1px solid var(--border); }
-.rd-table thead th { width: 42%; padding: 5px 14px; border-top: 0; background: var(--field); font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); }
-.rd-table thead th:last-child { width: 58%; }
+.rd-table tr > * + * { border-left: 1px solid var(--border); }
+.rd-table thead th { padding: 5px 14px; border-top: 0; background: var(--field); font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); }
+.rd-table thead th:first-child { width: 62px; }
+.rd-table thead th:nth-child(2) { width: 42%; }
+/* The whole cover, 56px high: as high as title, author and link, so the rows do not grow. */
+.rd-table .rd-cover { padding: 7px 0; line-height: 0; text-align: center; }
+.rd-cover img, .rd-tile { display: inline-block; height: 56px; border-radius: 3px; box-shadow: 0 0 0 1px var(--border); }
+.rd-cover img { width: auto; max-width: 44px; }
+.rd-tile { width: 37px; background: var(--field); font-size: 17px; line-height: 56px; font-weight: 500; color: var(--muted); }
 .rd-title, .rd-author { display: block; }
 .rd-title { font-size: 14.5px; line-height: 19px; font-weight: 600; color: var(--text); }
 .rd-author { font-size: 14px; line-height: 18px; color: var(--muted); }
@@ -109,11 +115,16 @@
   .rd-caption { margin: 2px 0 0; padding-top: 8px; }
   .rd-genres + .rd-genres { margin-top: 0; }
 
-  /* One block per book: the title cell, then the notes. */
-  .rd-table, .rd-table tbody, .rd-table tr { display: block; }
+  /* One block per book: the cover, and beside it the title, then the notes. */
+  .rd-table, .rd-table tbody { display: block; }
+  .rd-table tbody tr { display: grid; grid-template-columns: 58px minmax(0, 1fr); border-top: 1px solid var(--border); }
+  .rd-cover { grid-row: 1 / span 2; }
+  .rd-table .rd-none td { grid-column: 1 / -1; }
   .rd-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .rd-table tbody :is(th, td) { display: block; }
-  .rd-table tr > :last-child { padding-top: 0; border-top: 0; border-left: 0; }
+  .rd-table tbody tr > * { border: 0; }
+  .rd-table tbody tr > :nth-child(2) { padding-left: 4px; }
+  .rd-table tbody tr > :nth-child(3) { grid-column: 2; padding: 0 14px 8px 4px; }
   .rd-table .rd-empty { display: none; }
   /* 44px to touch, as .tap-target (utilities.css) does; ::after is the arrow here. */
   .rd-link { position: relative; }

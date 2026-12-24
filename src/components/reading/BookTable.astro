@@ -1,8 +1,9 @@
 ---
-// The books, two columns for every filter. The roles keep it a table for screen readers on phones, where CSS stacks the cells.
+// The books: cover, book, notes, the same for every filter. The roles keep it a table for screen readers on phones, where CSS stacks the cells.
+import { Image } from 'astro:assets';
 import Inline from '../Inline.astro';
 import { parseInline } from '../../lib/inline';
-import { langOf, type Book } from '../../lib/reading';
+import { firstLetter, langOf, type Book } from '../../lib/reading';
 interface Props {
   books: Book[];
   empty: string[]; // ids of the status filters without a book
@@ -12,11 +13,14 @@ const { books, empty } = Astro.props;
 
 <table class="rd-table" role="table" aria-label="Books">
   <thead role="rowgroup">
-    <tr role="row"><th scope="col" role="columnheader">Book</th><th scope="col" role="columnheader">My notes</th></tr>
+    <tr role="row"><th scope="col" role="columnheader"><span class="visually-hidden">Cover</span></th><th scope="col" role="columnheader">Book</th><th scope="col" role="columnheader">My notes</th></tr>
   </thead>
   <tbody role="rowgroup">
-    {books.map(({ title, author, translator, link, notes, filters }) => (
+    {books.map(({ title, cover, author, translator, link, notes, filters }) => (
       <tr role="row" class:list={['rd-book', filters]}>
+        <td role="cell" class="rd-cover">
+          {cover ? <Image src={cover} alt="" height={112} /> : <span class="rd-tile" lang={langOf(title)} aria-hidden="true">{firstLetter(title)}</span>}
+        </td>
         <th scope="row" role="rowheader">
           <span class="rd-title" lang={langOf(title)}>{title}</span>
           {author && <span class="rd-author" lang={langOf(author)}>{author}</span>}
@@ -30,6 +34,6 @@ const { books, empty } = Astro.props;
         <td role="cell" class={notes.length ? undefined : 'rd-empty'}>{notes.map((line) => <p lang={langOf(line)}><Inline parts={parseInline(line)} /></p>)}</td>
       </tr>
     ))}
-    {empty.map((id) => <tr role="row" class:list={['rd-none', id]}><td role="cell" colspan="2">Nothing here yet.</td></tr>)}
+    {empty.map((id) => <tr role="row" class:list={['rd-none', id]}><td role="cell" colspan="3">Nothing here yet.</td></tr>)}
   </tbody>
 </table>

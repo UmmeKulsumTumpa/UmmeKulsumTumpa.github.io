@@ -9,6 +9,7 @@ export interface Filter {
 }
 export interface Book {
   title: string;
+  cover?: Data['cover'];
   author?: string;
   translator?: string;
   link?: { href: string; site: string };
@@ -61,6 +62,7 @@ export async function getShelf() {
 
   const books = [...read, ...all.filter((book) => book.status !== 'read')].map((book): Book => ({
     title: book.title,
+    cover: book.cover,
     author: book.author,
     translator: book.translator,
     link: book.link ? { href: book.link, site: siteName(book.link) } : undefined,
@@ -69,6 +71,9 @@ export async function getShelf() {
   }));
   return { statuses, groups: groups.filter(({ count }) => count > 0), books };
 }
+
+/** First letter of a title with its vowel sign ("দী"), for the tile of a book without a cover. */
+export const firstLetter = (title: string): string => [...new Intl.Segmenter('bn', { granularity: 'grapheme' }).segment(title)][0]?.segment ?? '';
 
 /** `lang` for a title, an author or notes: "bn" when the text has Bangla letters (font and screen readers). */
 export const langOf = (s: string): 'bn' | undefined => (/[\u0980-\u09ff]/.test(s) ? 'bn' : undefined);
