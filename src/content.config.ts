@@ -212,7 +212,7 @@ const reading = defineCollection({
     title: z.string(),
     author: z.string().optional(),
     status: z.enum(['read', 'in-progress', 'wish-list']),
-    type: z.string().optional(), // Fiction, Non-fiction …: decides the group of a genre src/lib/reading.ts does not know
+    type: z.string().optional(), // Fiction, Non-fiction …: decides the group of a genre src/lib/genres.ts does not know
     genre: z.string().optional(),
     link: z.url().optional(),
     notes: z.string().optional(), // may use the small markup too

@@ -64,8 +64,8 @@ src/
   islands/      *.tsx React components that need client JS; nothing else
   scripts/      motion.ts: browser behaviour; no DOM building
   lib/          helpers: inline.ts (text markup), ordered.ts (YAML order), placeholder.ts, authors.ts (the owner's
-                name in author lists), icons.ts, figures.ts, posts.ts, books-file.ts (loads books.xlsx), reading.ts
-                (the Reading filters, their genre order and the rows)
+                name in author lists), icons.ts, figures.ts, posts.ts, books-file.ts (loads books.xlsx), genres.ts
+                (genre order of Reading), reading.ts (its filters and rows)
   styles/
     tokens.css         colours, fonts, widths, section gaps (only place colour values live)
     base.css           reset + element defaults, the link rule
@@ -212,11 +212,13 @@ and again when Back restores a page from the browser's memory. Without JavaScrip
 - A YAML file with nothing to list must contain `[]`. With only comments left in it, the build stops.
 - **All books come from one Excel file**, `src/content/books.xlsx`, sheet "Books", read at build time by
   `src/lib/books-file.ts`; there is no conversion step. Columns are found by their header: Title, Author, Status
-  (Read / In progress / Wish list), Type, Genre, My notes, Link. Only Title and Status are required; other columns are
-  ignored. A mistake (no title, an unknown status, a bad link, the same title and author twice) stops the build and
-  names the row.
-- The genre order is in `src/lib/reading.ts`. A genre that is not in it needs no code change (up to 30 genres in all):
-  it appears by itself at the end of Fiction or Non-fiction, by the book's Type, which is then required.
+  (Read / In progress / Wish list), Type, Genre, My notes, Link. All seven must be there; only Title and Status must be
+  filled in, and other columns are ignored. A mistake (no title, an unknown status, a link that is not http(s), a cell
+  Excel turned into a date, the same title and author twice) stops the build and names the row. Text is shown as typed:
+  [square brackets] are not placeholders here. Notes may use the small markup of `src/lib/inline.ts` and line breaks.
+- The genre order is in `src/lib/genres.ts`. A genre that is not in it needs no code change (up to 30 genres in all):
+  it appears by itself at the end of Fiction or Non-fiction, by the book's Type, which must then be one of the two.
+  "Other" counts as no genre: the book shows under Read, and under its group when the Type names one.
 - `[Bracketed text]` is placeholder content the owner will fill in. Keep it in the content files and never invent
   replacements. **Production builds hide placeholders; `npm run dev` shows them** (`src/lib/placeholder.ts`; no ad-hoc
   regexes): an item with no words left without its placeholders is not rendered, a placeholder inside a string is removed
@@ -304,7 +306,7 @@ One page, books only: the page head, then a 200px sidebar with the filters on th
 - **Table:** two columns, the same for every filter: "Book" (title, author and the link to the book's page, stacked)
   and "My notes". Books with notes come first, then the last rows of the sheet first. Under Read, the rows after the
   20th open with "Show all N books". "The list is on its way." when there are no books.
-- **Sidebar and short lists** stay in view while the page scrolls; in windows lower than 680px the sidebar scrolls with the page.
+- **Sidebar and short lists** stay in view while the page scrolls; a sidebar longer than the window scrolls by itself, and in windows lower than 680px it moves with the page.
   In print the sidebar is left out and every read book shows.
 - **Phones (≤ 760px):** the filters sit above the list as wrapped rows and each book is one block.
 - **No JavaScript:** filtering is CSS only (`:has()` on the radio buttons). Browsers without `:has()` get the whole

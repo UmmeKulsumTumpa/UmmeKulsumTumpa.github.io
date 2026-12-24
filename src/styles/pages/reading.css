@@ -3,12 +3,16 @@
 .rd { padding-top: 22px; }
 /* min-height: a genre with a few books makes the page shorter. It stays long enough to keep its scroll position, so the
    filters do not move under the pointer (windows lower than 830px cannot hold them all above the footer; there they do). */
-.rd-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 36px; align-items: start; min-height: calc(100svh - 250px); }
-.rd :lang(bn) { font-family: var(--font-anek-bangla), var(--sans); }
-.rd p:lang(bn) { font-family: var(--font-noto-serif-bengali), var(--serif); }
+.rd-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 0 36px; align-items: start; min-height: calc(100vh - 250px); }
+.rd [lang='bn'] { font-family: var(--font-anek-bangla), var(--sans); }
+.rd p[lang='bn'] { font-family: var(--font-noto-serif-bengali), var(--serif); }
 
 /* ---------- filters (src/components/reading/Filters.astro) ---------- */
-.rd-filters { position: sticky; top: 20px; min-width: 0; margin: 0; padding: 0; border: 0; }
+/* Many genres scroll inside the space above the dock. The padding, taken back by the margin, leaves room for the focus ring. */
+.rd-filters {
+  position: sticky; top: 14px; min-width: 0; max-height: calc(100vh - 116px); margin: -6px; padding: 6px; border: 0;
+  overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--scrollbar) transparent;
+}
 .rd-option {
   position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 4px 0;
   font-size: 14px; line-height: 20px; color: var(--muted); cursor: pointer;
@@ -38,6 +42,7 @@
 .rd-link:hover { color: var(--accent); text-decoration-line: underline; text-decoration-thickness: auto; }
 .rd-link::after { width: 9px; height: 9px; margin-left: 3px; }
 .rd-table p { font-size: 14px; line-height: 21px; }
+.rd-table p + p { margin-top: 4px; }
 
 /* ---------- what each filter shows ----------
    A radio button's id is also the class of its books (src/lib/reading.ts). In print the read books show in full. */
@@ -88,11 +93,12 @@
 
 /* A low window cannot hold every filter above the dock, so they scroll with the page. */
 @media (max-height: 680px) {
-  .rd-filters { position: static; }
+  .rd-filters { position: static; max-height: none; }
 }
 @media (max-width: 760px) {
   .rd-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; min-height: 0; }
   .rd-filters, .rd-list { position: static; }
+  .rd-filters { max-height: none; }
   .rd-options { display: flex; flex-wrap: wrap; gap: 0 18px; }
   .rd-option { align-items: center; justify-content: flex-start; gap: 6px; min-height: 44px; }
   .rd-option-strong { flex: 0 0 100%; }

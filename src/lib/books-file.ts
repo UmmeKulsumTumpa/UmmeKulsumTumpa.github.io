@@ -1,17 +1,19 @@
 import { fileURLToPath } from 'node:url';
 import type { Loader } from 'astro/loaders';
 import { readSheet } from 'read-excel-file/node';
+import { placeOf } from './genres';
 
 /** Columns of the "Books" sheet, found by their header. "(optional)" after a header and any other column are ignored. */
-const COLUMNS = { title: 'title', author: 'author', status: 'status', type: 'type', genre: 'genre', notes: 'my notes', link: 'link' } as const;
+const COLUMNS = { title: 'Title', author: 'Author', status: 'Status', type: 'Type', genre: 'Genre', notes: 'My notes', link: 'Link' } as const;
 type Column = keyof typeof COLUMNS;
 const STATUSES: Record<string, string> = { read: 'read', 'in progress': 'in-progress', 'wish list': 'wish-list' };
 
 const text = (cell: unknown): string => (cell === null || cell === undefined ? '' : String(cell).trim()); // a title can be a number: 1984
-const plain = (s: string): string => s.normalize('NFC').toLowerCase().replace(/\s+/g, ' ');
+const oneLine = (s: string): string => s.replace(/\s+/g, ' ');
+const plain = (s: string): string => oneLine(s.normalize('NFC').toLowerCase()).trim();
 
 /**
- * The reading list, one Excel file with one row per book (SPEC §4). Only Title and Status are required.
+ * The reading list, one Excel file with one row per book (SPEC §4). Only Title and Status must be filled in.
  * A mistake stops the build and names its row, so no book disappears from the live site unnoticed.
  * `npm run dev` shows the message, keeps the last good list and reads the file again when it is saved.
  */
@@ -23,9 +25,10 @@ export function booksFile(path: string): Loader {
 
       const update = async () => {
         const [head = [], ...rows] = await readSheet(file, 'Books');
-        const headers = head.map((cell) => plain(text(cell).replace(/\(.*\)/, '').trim()));
-        const at = (column: Column) => headers.indexOf(COLUMNS[column]);
-        for (const column of ['title', 'status'] as const) if (at(column) < 0) throw new Error(`${path}, sheet "Books": the first row has no "${COLUMNS[column]}" column`);
+        const headers = head.map((cell) => plain(text(cell).replace(/\(.*\)/, '')));
+        const at = (column: Column) => headers.indexOf(COLUMNS[column].toLowerCase());
+        const missing = (Object.keys(COLUMNS) as Column[]).filter((column) => at(column) < 0).map((column) => `"${COLUMNS[column]}"`);
+        if (missing.length) throw new Error(`${path}, sheet "Books": the first row has no ${missing.join(', ')}. Every column must be there, also when it is empty`);
 
         const wrong: string[] = [];
         const seen = new Map<string, number>();
@@ -33,14 +36,19 @@ export function booksFile(path: string): Loader {
         for (const [i, cells] of rows.entries()) {
           const row = i + 2; // as Excel counts: row 1 is the header
           const get = (column: Column) => text(cells[at(column)]) || undefined;
-          const book = { title: get('title'), author: get('author'), type: get('type'), genre: get('genre'), notes: get('notes'), link: get('link') };
-          const status = get('status');
+          const line = (column: Column) => { const value = get(column); return value && oneLine(value); };
+          const book = { title: line('title'), author: line('author'), type: line('type'), genre: line('genre'), notes: get('notes'), link: get('link') };
+          const status = line('status');
           if (!status && Object.values(book).every((value) => !value)) continue; // an empty row
           const name = book.title ? `row ${row} (${book.title})` : `row ${row}`;
 
+          for (const column of Object.keys(COLUMNS) as Column[])
+            if (cells[at(column)] instanceof Date) wrong.push(`row ${row}: Excel made a date of the ${COLUMNS[column]}. Format the cell as Text and type it again`);
           if (!book.title) wrong.push(`${name}: the title is missing`);
           if (!STATUSES[plain(status ?? '')]) wrong.push(`${name}: the status is ${status ? `"${status}"` : 'empty'}, it must be Read, In progress or Wish list`);
-          if (book.link && !URL.canParse(book.link)) wrong.push(`${name}: the link "${book.link}" is not a full address (https://…)`);
+          if (book.link && !(/^https?:\/\//i.test(book.link) && URL.canParse(book.link))) wrong.push(`${name}: the link "${book.link}" is not a full address (https://…)`);
+          const place = placeOf(book);
+          if (place.genre && !place.group) wrong.push(`${name}: "${book.genre}" is a new genre, so its Type must be Fiction or Non-fiction`);
           const key = plain(`${book.title} | ${book.author ?? ''}`);
           if (book.title && seen.has(key)) wrong.push(`${name}: this book is already in row ${seen.get(key)}`);
           seen.set(key, row);

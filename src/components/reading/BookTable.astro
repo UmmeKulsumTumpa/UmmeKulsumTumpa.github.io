@@ -1,6 +1,7 @@
 ---
 // The books, two columns for every filter. The roles keep it a table for screen readers on phones, where CSS stacks the cells.
 import Inline from '../Inline.astro';
+import { parseInline } from '../../lib/inline';
 import { langOf, type Book } from '../../lib/reading';
 interface Props {
   books: Book[];
@@ -21,7 +22,7 @@ const { books, first } = Astro.props;
           {author && <span class="rd-author" lang={langOf(author)}>{author}</span>}
           {link && <a class="rd-link link-arrow" href={link.href} rel="noopener">{link.site}<span class="visually-hidden">: <span lang={langOf(title)}>{title}</span></span></a>}
         </th>
-        <td role="cell" class={notes ? undefined : 'rd-empty'}>{notes && <p lang={langOf(notes)}><Inline text={notes} /></p>}</td>
+        <td role="cell" class={notes.length ? undefined : 'rd-empty'}>{notes.map((line) => <p lang={langOf(line)}><Inline parts={parseInline(line)} /></p>)}</td>
       </tr>
     ))}
   </tbody>
