@@ -29,6 +29,7 @@ const GROUPS: { group: string; genres: [label: string, ...names: string[]][] }[]
       ['Sci-fi', 'Science fiction', 'Sci-fi'],
       ['Crime thriller', 'Crime thriller', 'Thriller', 'Crime'],
       ['Detective', 'Detective'],
+      ['Horror', 'Horror'],
       ['Adventure', 'Adventure'],
       ['Novels', 'Novel'],
       ['Historical fiction', 'Historical fiction'],
