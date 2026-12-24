@@ -10,6 +10,7 @@ export interface Filter {
 export interface Book {
   title: string;
   author?: string;
+  translator?: string;
   link?: { href: string; site: string };
   notes: string[]; // one string per line
   filters: string[]; // ids of the filters that show it
@@ -27,15 +28,12 @@ function siteName(href: string): string {
   return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
-/** Books with notes first, then the last rows of the sheet first, so a new book goes to the end of the file and to the top of the page. */
-const byNotes = (a: Data, b: Data) => Number(!!b.notes) - Number(!!a.notes) || b.order - a.order;
-
 /**
- * The whole reading page: the filters with their counts, and the books in page order. Filters without a book are left out.
+ * The whole reading page: the filters with their counts, and the books in the order of the sheet. Genres without a book are left out.
  * Text is shown as it is in the file: [square brackets] mean nothing here, unlike in the YAML and Markdown content.
  */
 export async function getShelf() {
-  const all = (await getCollection('reading')).map((entry) => entry.data).sort(byNotes);
+  const all = (await getCollection('reading')).map((entry) => entry.data).sort((a, b) => a.order - b.order);
   const read = all.filter((book) => book.status === 'read');
   const filtersOf = new Map<Data, string[]>(all.map((book) => [book, [`rd-${book.status}`]]));
   const filter = (id: string, label: string, books: Data[]): Filter => {
@@ -58,11 +56,12 @@ export async function getShelf() {
     { id: 'rd-read', label: 'Read', count: read.length },
     { id: 'rd-in-progress', label: 'In progress', count: all.filter((book) => book.status === 'in-progress').length },
     { id: 'rd-wish-list', label: 'Wish list', count: all.filter((book) => book.status === 'wish-list').length },
-  ].filter(({ count }) => count > 0);
+  ]; // always all three, also when one is still empty
 
   const books = [...read, ...all.filter((book) => book.status !== 'read')].map((book): Book => ({
     title: book.title,
     author: book.author,
+    translator: book.translator,
     link: book.link ? { href: book.link, site: siteName(book.link) } : undefined,
     notes: book.notes?.split(/\s*\n\s*/) ?? [],
     filters: filtersOf.get(book) ?? [],

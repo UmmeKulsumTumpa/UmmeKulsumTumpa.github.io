@@ -215,9 +215,10 @@ const reading = defineCollection({
     type: z.string().optional(), // Fiction, Non-fiction …: decides the group of a genre src/lib/genres.ts does not know
     genre: z.string().optional(),
     translated: z.boolean(), // from another language: also listed under Translations
+    translator: z.string().optional(),
     link: z.url().optional(),
     notes: z.string().optional(), // may use the small markup too
-    order, // row in the sheet
+    order, // row in the sheet: the page has the same order
   }),
 });
 

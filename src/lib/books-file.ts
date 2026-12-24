@@ -4,7 +4,7 @@ import { readSheet } from 'read-excel-file/node';
 import { placeOf } from './genres';
 
 /** Columns of the "Books" sheet, found by their header. "(optional)" after a header and any other column are ignored. */
-const COLUMNS = { title: 'Title', author: 'Author', status: 'Status', type: 'Type', genre: 'Genre', translated: 'Translated', notes: 'My notes', link: 'Link' } as const;
+const COLUMNS = { title: 'Title', author: 'Author', status: 'Status', type: 'Type', genre: 'Genre', translated: 'Translated', translator: 'Translator', notes: 'My notes', link: 'Link' } as const;
 type Column = keyof typeof COLUMNS;
 const STATUSES: Record<string, string> = { read: 'read', 'in progress': 'in-progress', 'wish list': 'wish-list' };
 
@@ -37,7 +37,7 @@ export function booksFile(path: string): Loader {
           const row = i + 2; // as Excel counts: row 1 is the header
           const get = (column: Column) => text(cells[at(column)]) || undefined;
           const line = (column: Column) => { const value = get(column); return value && oneLine(value); };
-          const book = { title: line('title'), author: line('author'), type: line('type'), genre: line('genre'), notes: get('notes'), link: get('link') };
+          const book = { title: line('title'), author: line('author'), type: line('type'), genre: line('genre'), translator: line('translator'), notes: get('notes'), link: get('link') };
           const status = line('status');
           const translated = plain(line('translated') ?? '');
           if (!status && !translated && Object.values(book).every((value) => !value)) continue; // an empty row
@@ -54,7 +54,7 @@ export function booksFile(path: string): Loader {
           const key = plain(`${book.title} | ${book.author ?? ''}`);
           if (book.title && seen.has(key)) wrong.push(`${name}: this book is already in row ${seen.get(key)}`);
           seen.set(key, row);
-          books.push({ ...book, translated: translated === 'yes', status: STATUSES[plain(status ?? '')], order: row });
+          books.push({ ...book, translated: translated === 'yes' || !!book.translator, status: STATUSES[plain(status ?? '')], order: row });
         }
         if (wrong.length) throw new Error(`${path}, sheet "Books":\n  ${wrong.join('\n  ')}`);
 

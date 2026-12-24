@@ -39,7 +39,9 @@
 .rd-title, .rd-author { display: block; }
 .rd-title { font-size: 14.5px; line-height: 19px; font-weight: 600; color: var(--text); }
 .rd-author { font-size: 14px; line-height: 18px; color: var(--muted); }
-.rd-link { display: block; width: fit-content; font-size: 13px; line-height: 17px; color: var(--muted); text-decoration-line: none; }
+/* The translator and the link, on one line when they fit. */
+.rd-edition { display: flex; flex-wrap: wrap; gap: 0 12px; font-size: 13px; line-height: 17px; color: var(--muted); }
+.rd-link { color: var(--muted); text-decoration-line: none; }
 .rd-link:hover { color: var(--accent); text-decoration-line: underline; text-decoration-thickness: auto; }
 .rd-link::after { width: 9px; height: 9px; margin-left: 3px; }
 .rd-table p { font-size: 14px; line-height: 21px; }
@@ -83,10 +85,14 @@
 .rd:has(#rd-genre-27:checked) .rd-book:not(.rd-genre-27),
 .rd:has(#rd-genre-28:checked) .rd-book:not(.rd-genre-28),
 .rd:has(#rd-genre-29:checked) .rd-book:not(.rd-genre-29) { display: none; }
+.rd:not(:has(#rd-read:checked)) .rd-none.rd-read,
+.rd:not(:has(#rd-in-progress:checked)) .rd-none.rd-in-progress,
+.rd:not(:has(#rd-wish-list:checked)) .rd-none.rd-wish-list { display: none; }
+.rd-table .rd-none td { border-left: 0; font-size: 14px; line-height: 21px; color: var(--muted); }
 /* Without :has() (Safari before 15.4, Firefox before 121) nothing can be filtered: the whole list, no filters. */
 @supports not selector(:has(a)) {
   .rd-layout { display: block; }
-  .rd-filters { display: none; }
+  .rd-filters, .rd-table .rd-none { display: none; }
 }
 
 /* A low window cannot hold every filter above the dock, so they scroll with the page. */

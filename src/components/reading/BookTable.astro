@@ -5,8 +5,9 @@ import { parseInline } from '../../lib/inline';
 import { langOf, type Book } from '../../lib/reading';
 interface Props {
   books: Book[];
+  empty: string[]; // ids of the status filters without a book
 }
-const { books } = Astro.props;
+const { books, empty } = Astro.props;
 ---
 
 <table class="rd-table" role="table" aria-label="Books">
@@ -14,15 +15,21 @@ const { books } = Astro.props;
     <tr role="row"><th scope="col" role="columnheader">Book</th><th scope="col" role="columnheader">My notes</th></tr>
   </thead>
   <tbody role="rowgroup">
-    {books.map(({ title, author, link, notes, filters }) => (
+    {books.map(({ title, author, translator, link, notes, filters }) => (
       <tr role="row" class:list={['rd-book', filters]}>
         <th scope="row" role="rowheader">
           <span class="rd-title" lang={langOf(title)}>{title}</span>
           {author && <span class="rd-author" lang={langOf(author)}>{author}</span>}
-          {link && <a class="rd-link link-arrow" href={link.href} rel="noopener">{link.site}<span class="visually-hidden">: <span lang={langOf(title)}>{title}</span></span></a>}
+          {(translator || link) && (
+            <span class="rd-edition">
+              {translator && <span lang="bn">অনুবাদ: {translator}</span>}
+              {link && <a class="rd-link link-arrow" href={link.href} rel="noopener">{link.site}<span class="visually-hidden">: <span lang={langOf(title)}>{title}</span></span></a>}
+            </span>
+          )}
         </th>
         <td role="cell" class={notes.length ? undefined : 'rd-empty'}>{notes.map((line) => <p lang={langOf(line)}><Inline parts={parseInline(line)} /></p>)}</td>
       </tr>
     ))}
+    {empty.map((id) => <tr role="row" class:list={['rd-none', id]}><td role="cell" colspan="2">Nothing here yet.</td></tr>)}
   </tbody>
 </table>

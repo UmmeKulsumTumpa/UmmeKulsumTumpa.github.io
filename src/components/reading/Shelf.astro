@@ -11,7 +11,7 @@ const { statuses, groups, books } = await getShelf();
   {books.length > 0 ? (
     <div class="rd-layout">
       <Filters statuses={statuses} groups={groups} />
-      <BookTable books={books} />
+      <BookTable books={books} empty={statuses.filter(({ count }) => count === 0).map(({ id }) => id)} />
     </div>
   ) : (
     <p>The list is on its way.</p>
