@@ -15,7 +15,7 @@ const reveal = (e: FocusEvent<HTMLButtonElement>) => e.currentTarget.scrollIntoV
 /**
  * "All posts": tag filter pills over the post rows. The server renders every row, so the list
  * works without JS; the pills filter once hydrated. Posts can carry several tags; a pill matches any.
- * The pills do nothing without JS, so (as in ReadingLibrary) they stay hidden until the island is ready.
+ * The pills do nothing without JS, so they stay hidden until the island is ready.
  */
 export default function WritingFilter({ posts, tags, heading }: Props) {
   const [ready, setReady] = useState(false);

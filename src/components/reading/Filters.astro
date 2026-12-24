@@ -14,11 +14,15 @@ const { statuses, groups } = Astro.props;
   <div class="rd-options">
     {statuses.map((filter, i) => <FilterOption {...filter} checked={i === 0} />)}
   </div>
-  {groups.length > 0 && <p class="rd-caption" aria-hidden="true">Read, by genre</p>}
-  {groups.map(({ genres, ...group }) => (
-    <div class="rd-options rd-genres">
-      <FilterOption {...group} strong />
-      {genres.map((genre) => <FilterOption {...genre} />)}
+  {groups.length > 0 && (
+    <div role="group" aria-labelledby="rd-caption">
+      <p id="rd-caption" class="rd-caption">Read, by genre</p>
+      {groups.map(({ genres, ...group }) => (
+        <div class="rd-options rd-genres">
+          <FilterOption {...group} strong />
+          {genres.map((genre) => <FilterOption {...genre} />)}
+        </div>
+      ))}
     </div>
-  ))}
+  )}
 </fieldset>

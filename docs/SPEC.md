@@ -304,6 +304,8 @@ One page, books only: the page head, then a 200px sidebar with the filters on th
 - **Table:** two columns, the same for every filter: "Book" (title, author and the link to the book's page, stacked)
   and "My notes". Books with notes come first, then the last rows of the sheet first. Under Read, the rows after the
   20th open with "Show all N books". "The list is on its way." when there are no books.
+- **Sidebar and short lists** stay in view while the page scrolls; in windows lower than 680px the sidebar scrolls with the page.
+  In print the sidebar is left out and every read book shows.
 - **Phones (≤ 760px):** the filters sit above the list as wrapped rows and each book is one block.
 - **No JavaScript:** filtering is CSS only (`:has()` on the radio buttons). Browsers without `:has()` get the whole
   list without the sidebar.

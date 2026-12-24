@@ -9,7 +9,7 @@ interface Props {
 const { books, first } = Astro.props;
 ---
 
-<table class="rd-table" role="table">
+<table class="rd-table" role="table" aria-label="Books">
   <thead role="rowgroup">
     <tr role="row"><th scope="col" role="columnheader">Book</th><th scope="col" role="columnheader">My notes</th></tr>
   </thead>
@@ -19,7 +19,7 @@ const { books, first } = Astro.props;
         <th scope="row" role="rowheader">
           <span class="rd-title" lang={langOf(title)}>{title}</span>
           {author && <span class="rd-author" lang={langOf(author)}>{author}</span>}
-          {link && <a class="rd-link link-arrow" href={link.href} rel="noopener">{link.site}<span class="visually-hidden">: {title}</span></a>}
+          {link && <a class="rd-link link-arrow" href={link.href} rel="noopener">{link.site}<span class="visually-hidden">: <span lang={langOf(title)}>{title}</span></span></a>}
         </th>
         <td role="cell" class={notes ? undefined : 'rd-empty'}>{notes && <p lang={langOf(notes)}><Inline text={notes} /></p>}</td>
       </tr>
