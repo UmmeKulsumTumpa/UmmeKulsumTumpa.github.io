@@ -191,8 +191,8 @@ and again when Back restores a page from the browser's memory. Without JavaScrip
 | `experience` | `src/content/experience.yaml` | one **step** per job or role: id, section[research/engineering], years, when[], current, title, org { name, url?, icon, place }, summary?, points[], links[], certificate? |
 | `education` | `src/content/education.yaml` | the same step shape without `section`; one step per degree |
 | `skills` | `src/content/skills.yaml` | Experience "Skills and tools" rows: id, area, text |
-| `honours` | `src/content/honours.yaml` | id, group?[scholarship/award/certificate/activity] (its place on Education), icon, title, lines[], href?, certificate?, home? { position, title?, line } (lists it on Home) |
-| `certifications` | `src/content/certifications.yaml` | certificate images for the pop-up: id, title, issuer, date (as shown), image (in `src/assets/certificates/`), alt |
+| `honours` | `src/content/honours.yaml` | id, group?[scholarship/award/certificate/activity] (its place on Education), icon, title, lines[], href?, certificate?, photo?, home? { position, title?, line } (lists it on Home) |
+| `certifications` | `src/content/certifications.yaml` | certificate images and photos for the pop-up: id, title, issuer, date (as shown), image (in `src/assets/certificates/`), alt, source? { label, href } |
 | `projects` | `src/content/projects.yaml` | id, section[top/ai/software], title, href, meta?, figure?, text?, points[], tags[], tools[], links[], more (behind "Show N more"), small (a name in "Smaller ones"), home? (text of the Home card) |
 | `publications` | `src/content/publications.yaml` | id, title, href, authors[], venue, note? (e.g. "First author"), home (finding on Home), text (finding on Research), thumb?, figure?, links[], bibtex? |
 | `research` | `src/content/research.yaml` | current research: id, title, figure?, homeMeta, home (Home), meta, text (Research) |
@@ -244,7 +244,8 @@ Shared pieces:
   at most 340px tall that scrolls by itself (News and Honours), so a long list does not make the page longer.
 - **Certificates** (`Certificate.astro`) open in a pop-up over the page ("See the certificate"): the image from
   `src/assets/certificates/`, a caption (title, issuer, date) and Close. Esc or a click outside closes it too.
-  Nothing links to an outside site for a certificate.
+  Nothing links to an outside site for a certificate. A photo of an honour opens the same way ("See the photo", on
+  Education and Home), with its source linked in the caption.
 - **Figures** (`Figure.astro`): line drawings in theme colours; some have a simpler version for phones.
 
 ### 5.1 Home `/` (screenshots `v3/home-*`)
@@ -271,7 +272,7 @@ On phones the line moves to the left edge and years and `when` share one line ab
 
 **Honours and activities:** `honours.yaml` by `group`: Scholarships and Awards side by side, then Certificates, then
 Hackathons and problem solving, each as badge items (icon, title, lines) in two columns. An entry with `certificate`
-ends with "See the certificate".
+ends with "See the certificate", one with `photo` with "See the photo".
 
 ### 5.3 Experience `/experience/` (screenshots `v3/experience-*`, `v3/experience-light-1440-certificate`)
 

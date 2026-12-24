@@ -16,6 +16,7 @@ const honours = keep(Astro.props.honours, (h) => h.title);
       {honours.map((h) => (
         <BadgeItem icon={h.icon} title={clean(h.title)} href={h.href} lines={cleanList(h.lines)}>
           {h.certificate && <button type="button" class="text-button" popovertarget={h.certificate}>See the certificate</button>}
+          {h.photo && <button type="button" class="text-button" popovertarget={h.photo}>See the photo</button>}
         </BadgeItem>
       ))}
     </ul>

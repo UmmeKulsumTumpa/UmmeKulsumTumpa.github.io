@@ -13,6 +13,7 @@ const lead = 'A thesis-based M.Sc. in progress and a B.Sc. in Software Engineeri
 const degrees = keep(await getOrdered('education'), (d) => d.title);
 const honours = (await getOrdered('honours')).filter((h) => h.group); // entries without a group are for Home only
 const certificates = new Set([...degrees, ...honours].flatMap((e) => e.certificate ?? []));
+const photos = new Set(honours.flatMap((h) => h.photo ?? []));
 ---
 <Base title="Education" description={lead} active="education">
   <main>
@@ -24,5 +25,6 @@ const certificates = new Set([...degrees, ...honours].flatMap((e) => e.certifica
     )}
     <Honours honours={honours} />
     {[...certificates].map((id) => <Certificate id={id} />)}
+    {[...photos].map((id) => <Certificate id={id} photo />)}
   </main>
 </Base>

@@ -101,12 +101,13 @@ const honours = defineCollection({
     lines: z.array(z.string()).default([]),
     href: z.string().optional(), // the title links to it
     certificate: z.string().optional(), // id in certifications.yaml: adds "See the certificate"
+    photo: z.string().optional(), // the same for a photo: adds "See the photo", also on Home
     home: z.object({ position: z.number(), title: z.string().optional(), line: z.string() }).optional(),
     order,
   }),
 });
 
-/** Certificate images, opened in a pop-up from Education and Experience. */
+/** Certificate images and photos, opened in a pop-up from Education, Experience and Home. */
 const certifications = defineCollection({
   loader: ordered('src/content/certifications.yaml'),
   schema: ({ image }) =>
@@ -116,7 +117,8 @@ const certifications = defineCollection({
       issuer: z.string(),
       date: z.string(), // shown as written, e.g. "December 2024"
       image: image(), // path relative to the YAML file, e.g. ../assets/certificates/<file>.jpg
-      alt: z.string(), // describes the certificate image
+      alt: z.string(), // describes the image
+      source: link.optional(), // where a photo comes from, at the end of its caption
       order,
     }),
 });
