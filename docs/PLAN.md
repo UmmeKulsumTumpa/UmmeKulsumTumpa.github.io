@@ -26,11 +26,12 @@ the screenshots, components and content files they name were replaced in Phase 9
 3. Read each `.shots/<page>-<theme>-<width>.png` and the file of the same name in `docs/design/screenshots/v3/`
    (index and reading notes: `docs/design/README.md`). Write down every difference in text, wrapping, spacing, type
    size, colour, alignment or missing element. Fix, re-shoot, repeat until nothing worth naming is left.
-4. Cover light and dark at 1440 and light at 390. Open the expandable lists and the certificate pop-up by hand.
+4. Cover light and dark at 1440 and light at 390. Open the expandable lists and the certificate pop-up, and try the
+   Reading filters, by hand.
 5. Put the before/after list in the PR description.
 
-Writing, Reading, article pages and the 404 have no v3 capture (SPEC §5.5 to §5.7): check them against the type,
-colour and link rules of SPEC §3.1.
+The Reading captures show 78 test books: compare the look, not the titles and counts. Writing, article pages and the
+404 have no v3 capture (SPEC §5.5 and §5.7): check them against the type, colour and link rules of SPEC §3.1.
 
 ---
 
@@ -177,4 +178,4 @@ To do after v0.9.0 (the owner asked to leave these for later):
 |---|---|
 | #134 | One or two small parallax touches: subtle, off under reduced motion, text never fades while it can be read |
 | #136 | Writing section: design and first posts |
-| #135 | Reading section: design and first entries |
+| #135 | Reading section: built, one page from `src/content/books.xlsx` (SPEC §5.6). Left: the owner's books in that file |

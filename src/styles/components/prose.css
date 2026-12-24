@@ -1,4 +1,4 @@
-/* ---------- long-form article (src/components/ProseArticle.astro): writing posts, reading notes ---------- */
+/* ---------- long-form article (src/components/ProseArticle.astro): writing posts ---------- */
 .prose-page { padding-top: clamp(24px, 2.8vw, 40px); overflow-wrap: break-word; } /* padding as .page-head; a long URL wraps instead of being cut off */
 .prose-head { padding-bottom: 20px; border-bottom: 1px solid var(--border); }
 .prose-back { display: inline-flex; gap: 6px; font-size: 14.5px; line-height: 22px; font-weight: 500; color: var(--muted); text-decoration-line: none; }

@@ -27,9 +27,9 @@
 .wr-empty { margin-top: 14px; }
 
 @media (max-width: 640px) {
-  /* 44px touch targets (SPEC §6). The pills are one horizontally scrolling row, like Reading's phone pills (#93).
+  /* 44px touch targets (SPEC §6). The pills are one horizontally scrolling row (#93).
      The scroll box clips overflow, so 6px of padding (cancelled by the margins: no change at rest) leaves room for
-     the 3px + 3px focus ring; scroll-padding keeps it in view when focus scrolls the row. Same as .rd-pills. */
+     the 3px + 3px focus ring; scroll-padding keeps it in view when focus scrolls the row. */
   .wr-filters { flex-wrap: nowrap; overflow-x: auto; margin: 7px -6px -6px; padding: 6px; scroll-padding-inline: 6px; }
   .wr-pill { flex: 0 0 auto; min-height: 44px; }
 }

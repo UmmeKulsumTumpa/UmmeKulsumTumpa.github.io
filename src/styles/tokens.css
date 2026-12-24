@@ -39,13 +39,6 @@
   --popup-shadow: 0 30px 90px rgba(0, 0, 0, 0.4);
   --paper: #ffffff; /* certificates are white in both themes */
 
-  --cover-1: #16181d; /* reading book covers, cycled */
-  --cover-2: #1b1e24;
-  --cover-3: #121418;
-  --cover-4: #1f2228;
-  --cover-edge-1: #0e0f13; /* cover spine edge, alternating */
-  --cover-edge-2: #101216;
-
   /* Self-hosted by Astro's Fonts API (astro.config.mjs); each variable is the family plus its fallbacks. */
   --sans: var(--font-anek-latin); /* headings, labels, interface */
   --serif: var(--font-source-serif); /* running text */
@@ -88,12 +81,6 @@
   --dock-active: rgba(0, 0, 0, 0.06);
   --dock-tip-bg: #ffffff;
 
-  --cover-1: #ececf0;
-  --cover-2: #e4e4e9;
-  --cover-3: #f1f1f4;
-  --cover-4: #dcdce2;
-  --cover-edge-1: #d6d6dc;
-  --cover-edge-2: #cfcfd6;
   color-scheme: light;
 }
 

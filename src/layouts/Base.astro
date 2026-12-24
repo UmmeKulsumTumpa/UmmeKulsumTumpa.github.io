@@ -74,6 +74,7 @@ const ogImage = new URL('/og.png', Astro.site);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <Font cssVariable="--font-anek-latin" preload />
     <Font cssVariable="--font-source-serif" preload={[{ style: 'normal' }]} />
+    <slot name="head" />
   </head>
   <body id="top">
     <div class="bg" aria-hidden="true">

@@ -1,10 +1,10 @@
 ---
-description: Add a book, paper or article to the reading library
+description: Add a book to the reading list
 argument-hint: <title>
 ---
-Add "$ARGUMENTS" to the reading library.
+Add "$ARGUMENTS" to the reading list, `src/content/books.xlsx`.
 
-1. Copy `src/content/reading/_template.md` to `src/content/reading/<kebab-case-of-title>.md`.
-2. Ask me for `author`, `kind` (book / paper / article), `status` (reading / finished / queued), and optionally `topic`, `year`, `finished` (the date I finished it), `url`, `why`.
-3. Replace the template body with my notes, or remove it if I have none (a body turns on the `/reading/<slug>/` notes page).
-4. Run `npm run build` and confirm it passes.
+1. Ask me for the author, the status (Read, In progress or Wish list), the genre, and optionally a link and my notes. Never write notes for me.
+2. Add one row at the end of the "Books" sheet with Python and openpyxl (`python3 -m venv` in a temporary folder when openpyxl is missing). The genre must be one from the "Lists" sheet; for a new one, add it there
+   and fill in the Type too (Fiction or Non-fiction). Leave the other rows, sheets and dropdowns as they are.
+3. Run `npm run build` (it names the row when something is wrong) and show me the book on `/reading/`.

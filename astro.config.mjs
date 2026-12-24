@@ -18,6 +18,9 @@ export default defineConfig({
       fallbacks: ['Georgia', 'serif'], optimizedFallbacks: false, display: 'swap',
       options: { experimental: { variableAxis: { opsz: [['8', '60']] } } },
     },
+    // Bangla titles, authors and notes, only on Reading (src/pages/reading.astro). No fallbacks here: the Latin fonts follow in reading.css.
+    { name: 'Anek Bangla', cssVariable: '--font-anek-bangla', provider: fontProviders.google(), weights: ['400 600'], styles: ['normal'], subsets: ['bengali'], fallbacks: [], display: 'swap' },
+    { name: 'Noto Serif Bengali', cssVariable: '--font-noto-serif-bengali', provider: fontProviders.google(), weights: ['400 600'], styles: ['normal'], subsets: ['bengali'], fallbacks: [], display: 'swap' },
   ],
   // CSS build targets, so Lightning CSS keeps the plain url() fallback before each image-set() background
   // (background.css) and Safari <= 16 / Chromium < 113, which can't use image-set() with type(), still get

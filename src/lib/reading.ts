@@ -1,29 +1,72 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { groupNames, inOrder, placeOf } from './genres';
 
-type Entry = CollectionEntry<'reading'>;
-
-const STATUS_ORDER: Record<Entry['data']['status'], number> = { reading: 0, finished: 1, queued: 2 };
-
-/**
- * Reading entries: reading first, then finished, then queued, A–Z by file name
- * within each. Drafts are left out of production builds and shown by `npm run dev`, as for posts.
- * Every page or component that reads the collection goes through here, so no draft can leak.
- */
-export async function getReading(): Promise<Entry[]> {
-  const entries = await getCollection('reading', ({ data }) => import.meta.env.DEV || !data.draft);
-  return entries.sort((a, b) => STATUS_ORDER[a.data.status] - STATUS_ORDER[b.data.status] || a.id.localeCompare(b.id));
+type Data = CollectionEntry<'reading'>['data'];
+export interface Filter {
+  id: string; // of its radio button; the rows it shows carry the same class
+  label: string;
+  count: number;
+}
+export interface Book {
+  title: string;
+  author?: string;
+  link?: { href: string; site: string };
+  notes: string[]; // one string per line
+  filters: string[]; // ids of the filters that show it
 }
 
-/** An entry with a Markdown body has notes, published at notesHref(). */
-export const hasNotes = (entry: Entry) => Boolean(entry.body?.trim());
+/** reading.css has one line per genre filter, up to this many. */
+const MAX_GENRES = 30;
 
-export const notesHref = (entry: Entry) => `/reading/${entry.id}/`;
+/** "https://www.rokomari.com/book/8332" → "Rokomari", "https://en.wikipedia.org/…" → "Wikipedia" */
+function siteName(href: string): string {
+  const parts = new URL(href).hostname.split('.');
+  if (parts.length > 1) parts.pop();
+  while (parts.length > 1 && parts.at(-1)!.length <= 3) parts.pop(); // the "co" of co.uk
+  const name = parts.at(-1)!;
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+/** Books with notes first, then the last rows of the sheet first, so a new book goes to the end of the file and to the top of the page. */
+const byNotes = (a: Data, b: Data) => Number(!!b.notes) - Number(!!a.notes) || b.order - a.order;
 
 /**
- * What's on the desk (Home hero "reading" line and Glimpse tile): the first book being read, else the
- * first entry of any kind being read, else undefined.
+ * The whole reading page: the filters with their counts, and the books in page order. Filters without a book are left out.
+ * Text is shown as it is in the file: [square brackets] mean nothing here, unlike in the YAML and Markdown content.
  */
-export async function getCurrentRead(): Promise<Entry | undefined> {
-  const reading = (await getReading()).filter(({ data }) => data.status === 'reading');
-  return reading.find(({ data }) => data.kind === 'book') ?? reading[0];
+export async function getShelf() {
+  const all = (await getCollection('reading')).map((entry) => entry.data).sort(byNotes);
+  const read = all.filter((book) => book.status === 'read');
+  const filtersOf = new Map<Data, string[]>(all.map((book) => [book, [`rd-${book.status}`]]));
+  const filter = (id: string, label: string, books: Data[]): Filter => {
+    for (const book of books) filtersOf.get(book)?.push(id);
+    return { id, label, count: books.length };
+  };
+
+  let genres = 0;
+  const groups = groupNames.map((group, g) => {
+    const books = read.filter((book) => placeOf(book).group === group);
+    const labels = inOrder(group, books.flatMap((book) => placeOf(book).genre ?? []));
+    const inGenre = (label: string) => books.filter((book) => placeOf(book).genre?.toLowerCase() === label.toLowerCase());
+    return { ...filter(`rd-group-${g}`, group, books), genres: labels.map((label) => filter(`rd-genre-${genres++}`, label, inGenre(label))) };
+  }).filter(({ count }) => count > 0);
+  if (genres > MAX_GENRES) throw new Error(`The reading list has ${genres} genres. Add their lines to src/styles/pages/reading.css and raise MAX_GENRES in src/lib/reading.ts.`);
+
+  const statuses: Filter[] = [
+    { id: 'rd-read', label: 'Read', count: read.length },
+    { id: 'rd-in-progress', label: 'In progress', count: all.filter((book) => book.status === 'in-progress').length },
+    { id: 'rd-wish-list', label: 'Wish list', count: all.filter((book) => book.status === 'wish-list').length },
+  ].filter(({ count }) => count > 0);
+
+  const books = [...read, ...all.filter((book) => book.status !== 'read')].map((book): Book => ({
+    title: book.title,
+    author: book.author,
+    link: book.link ? { href: book.link, site: siteName(book.link) } : undefined,
+    notes: book.notes?.split(/\s*\n\s*/) ?? [],
+    filters: filtersOf.get(book) ?? [],
+  }));
+  return { statuses, groups, books };
 }
+
+/** `lang` for a title, an author or notes: "bn" when the text has Bangla letters (font and screen readers). */
+export const langOf = (s: string): 'bn' | undefined => (/[\u0980-\u09ff]/.test(s) ? 'bn' : undefined);
