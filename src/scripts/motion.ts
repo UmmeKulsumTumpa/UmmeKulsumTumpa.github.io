@@ -40,6 +40,12 @@ if (!('popover' in HTMLElement.prototype)) {
   }
 }
 
+// Reading: a chosen genre starts with its first book, also when the reader was far down the list before.
+const shelf = document.querySelector('.rd-layout');
+shelf?.addEventListener('change', () => {
+  if (shelf.getBoundingClientRect().top < 0) shelf.scrollIntoView({ block: 'start', behavior: 'instant' });
+});
+
 /**
  * Theme button (components/ThemeButton.astro): flips html[data-theme] and remembers the choice.
  * The head script in Base.astro applies it before paint on the next page; dock.css shows the matching icon and name.
