@@ -15,8 +15,6 @@ const GROUPS: { group: string; genres: [label: string, ...names: string[]][] }[]
       ['Psychology', 'Psychology'],
       ['Technology', 'Technology'],
       ['Education', 'Education'],
-      ['Linguistics', 'Linguistics'],
-      ['Agriculture', 'Agriculture'],
       ['Biography and memoir', 'Biography', 'Memoir'],
       ['Essays', 'Essays'],
       ['Religion', 'Religion'],
