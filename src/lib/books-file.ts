@@ -4,7 +4,7 @@ import { readSheet } from 'read-excel-file/node';
 import { placeOf } from './genres';
 
 /** Columns of the "Books" sheet, found by their header. "(optional)" after a header and any other column are ignored. */
-const COLUMNS = { title: 'Title', author: 'Author', status: 'Status', type: 'Type', genre: 'Genre', notes: 'My notes', link: 'Link' } as const;
+const COLUMNS = { title: 'Title', author: 'Author', status: 'Status', type: 'Type', genre: 'Genre', translated: 'Translated', notes: 'My notes', link: 'Link' } as const;
 type Column = keyof typeof COLUMNS;
 const STATUSES: Record<string, string> = { read: 'read', 'in progress': 'in-progress', 'wish list': 'wish-list' };
 
@@ -39,7 +39,8 @@ export function booksFile(path: string): Loader {
           const line = (column: Column) => { const value = get(column); return value && oneLine(value); };
           const book = { title: line('title'), author: line('author'), type: line('type'), genre: line('genre'), notes: get('notes'), link: get('link') };
           const status = line('status');
-          if (!status && Object.values(book).every((value) => !value)) continue; // an empty row
+          const translated = plain(line('translated') ?? '');
+          if (!status && !translated && Object.values(book).every((value) => !value)) continue; // an empty row
           const name = book.title ? `row ${row} (${book.title})` : `row ${row}`;
 
           for (const column of Object.keys(COLUMNS) as Column[])
@@ -47,12 +48,13 @@ export function booksFile(path: string): Loader {
           if (!book.title) wrong.push(`${name}: the title is missing`);
           if (!STATUSES[plain(status ?? '')]) wrong.push(`${name}: the status is ${status ? `"${status}"` : 'empty'}, it must be Read, In progress or Wish list`);
           if (book.link && !(/^https?:\/\//i.test(book.link) && URL.canParse(book.link))) wrong.push(`${name}: the link "${book.link}" is not a full address (https://…)`);
+          if (!['', 'yes', 'no'].includes(translated)) wrong.push(`${name}: Translated is "${translated}", it must be yes, no or empty`);
           const place = placeOf(book);
           if (place.genre && !place.group) wrong.push(`${name}: "${book.genre}" is a new genre, so its Type must be Fiction or Non-fiction`);
           const key = plain(`${book.title} | ${book.author ?? ''}`);
           if (book.title && seen.has(key)) wrong.push(`${name}: this book is already in row ${seen.get(key)}`);
           seen.set(key, row);
-          books.push({ ...book, status: STATUSES[plain(status ?? '')], order: row });
+          books.push({ ...book, translated: translated === 'yes', status: STATUSES[plain(status ?? '')], order: row });
         }
         if (wrong.length) throw new Error(`${path}, sheet "Books":\n  ${wrong.join('\n  ')}`);
 

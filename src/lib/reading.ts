@@ -49,7 +49,9 @@ export async function getShelf() {
     const labels = inOrder(group, books.flatMap((book) => placeOf(book).genre ?? []));
     const inGenre = (label: string) => books.filter((book) => placeOf(book).genre?.toLowerCase() === label.toLowerCase());
     return { ...filter(`rd-group-${g}`, group, books), genres: labels.map((label) => filter(`rd-genre-${genres++}`, label, inGenre(label))) };
-  }).filter(({ count }) => count > 0);
+  });
+  // Not a genre: a translated novel is listed under Novels too.
+  groups.push({ ...filter('rd-translated', 'Translations', read.filter((book) => book.translated)), genres: [] });
   if (genres > MAX_GENRES) throw new Error(`The reading list has ${genres} genres. Add their lines to src/styles/pages/reading.css and raise MAX_GENRES in src/lib/reading.ts.`);
 
   const statuses: Filter[] = [
@@ -65,7 +67,7 @@ export async function getShelf() {
     notes: book.notes?.split(/\s*\n\s*/) ?? [],
     filters: filtersOf.get(book) ?? [],
   }));
-  return { statuses, groups, books };
+  return { statuses, groups: groups.filter(({ count }) => count > 0), books };
 }
 
 /** `lang` for a title, an author or notes: "bn" when the text has Bangla letters (font and screen readers). */

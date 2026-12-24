@@ -32,7 +32,7 @@ npm run dev        # http://localhost:4321
 | CV | add `public/cv.pdf`; the CV icon then appears by itself |
 
 Each YAML file starts with a comment that explains its fields. A list is shown in the order it is written.
-In `books.xlsx` keep the column headers (Title, Author, Status, Type, Genre, My notes, Link): they are how the site finds
+In `books.xlsx` keep the column headers (Title, Author, Status, Type, Genre, Translated, My notes, Link): they are how the site finds
 the columns. Reading shows books with notes first, then the last rows first. A mistake stops the build and names the row.
 
 Open a PR into `develop`; the site updates when `develop` is released to `main` (see `docs/GIT-WORKFLOW.md`).

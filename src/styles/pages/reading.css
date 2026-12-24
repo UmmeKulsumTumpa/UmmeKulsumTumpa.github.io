@@ -29,8 +29,9 @@
 .rd-genres + .rd-genres { margin-top: 8px; }
 
 /* ---------- table (src/components/reading/BookTable.astro) ---------- */
-.rd-list { position: sticky; top: 20px; min-width: 0; } /* a short list stays in view beside the filters */
-.rd-table { width: 100%; table-layout: fixed; border: 1px solid var(--border); border-radius: 8px; border-collapse: separate; border-spacing: 0; overflow: clip; }
+.rd-table {
+  position: sticky; top: 20px; /* a short list stays in view beside the filters */
+  width: 100%; table-layout: fixed; border: 1px solid var(--border); border-radius: 8px; border-collapse: separate; border-spacing: 0; overflow: clip; }
 .rd-table th, .rd-table td { padding: 7px 14px 8px; border-top: 1px solid var(--border); font-weight: 400; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 .rd-table tr > :last-child { border-left: 1px solid var(--border); }
 .rd-table thead th { width: 42%; padding: 5px 14px; border-top: 0; background: var(--field); font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted); }
@@ -45,12 +46,13 @@
 .rd-table p + p { margin-top: 4px; }
 
 /* ---------- what each filter shows ----------
-   A radio button's id is also the class of its books (src/lib/reading.ts). In print the read books show in full. */
+   A radio button's id is also the class of its books (src/lib/reading.ts). */
 .rd:has(#rd-in-progress:checked) .rd-book:not(.rd-in-progress),
 .rd:has(#rd-wish-list:checked) .rd-book:not(.rd-wish-list),
 .rd:has(#rd-read:checked, .rd-genres :checked) .rd-book:not(.rd-read),
 .rd:has(#rd-group-0:checked) .rd-book:not(.rd-group-0),
 .rd:has(#rd-group-1:checked) .rd-book:not(.rd-group-1),
+.rd:has(#rd-translated:checked) .rd-book:not(.rd-translated),
 .rd:has(#rd-genre-0:checked) .rd-book:not(.rd-genre-0),
 .rd:has(#rd-genre-1:checked) .rd-book:not(.rd-genre-1),
 .rd:has(#rd-genre-2:checked) .rd-book:not(.rd-genre-2),
@@ -81,10 +83,6 @@
 .rd:has(#rd-genre-27:checked) .rd-book:not(.rd-genre-27),
 .rd:has(#rd-genre-28:checked) .rd-book:not(.rd-genre-28),
 .rd:has(#rd-genre-29:checked) .rd-book:not(.rd-genre-29) { display: none; }
-@media screen {
-  .rd:has(#rd-read:checked):not(:has(.rd-all[open])) .rd-more { display: none; }
-}
-.rd:has(.rd-all):not(:has(#rd-read:checked)) .rd-all { display: none; }
 /* Without :has() (Safari before 15.4, Firefox before 121) nothing can be filtered: the whole list, no filters. */
 @supports not selector(:has(a)) {
   .rd-layout { display: block; }
@@ -97,7 +95,7 @@
 }
 @media (max-width: 760px) {
   .rd-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; min-height: 0; }
-  .rd-filters, .rd-list { position: static; }
+  .rd-filters, .rd-table { position: static; }
   .rd-filters { max-height: none; }
   .rd-options { display: flex; flex-wrap: wrap; gap: 0 18px; }
   .rd-option { align-items: center; justify-content: flex-start; gap: 6px; min-height: 44px; }

@@ -23,7 +23,7 @@ page at that width.
 | `experience-light-1440-certificate.jpg` | The certificate pop-up, opened with "See the certificate" (1440×900) |
 | `education-*` | Degrees (timeline), Honours and activities: Scholarships, Awards, Certificates, Hackathons and problem solving |
 | `projects-*` | Top projects, More AI and machine learning, Software engineering, with "Show N more" closed |
-| `reading-*` | Filters with their counts (sidebar, or rows above the list at 390) and the table with Book and My notes, "Show all N books" closed |
+| `reading-*` | Filters with their counts (sidebar, or rows above the list at 390) and the table with Book and My notes (the first books only: the page is long) |
 
 ## How to read them
 
@@ -33,8 +33,7 @@ page at that width.
   the background is stretched over the page height. The two `-view` captures show it as it really looks.
 - The dock and the back-to-top button are fixed to the screen. Whole-page captures draw them once, where they sit
   when the page is scrolled to its end. On the site the button stays hidden until the page has been scrolled a little.
-- The Reading captures were taken with 78 test books. The books on the site come from `src/content/books.xlsx`, which
-  is empty until the owner's list is in, so compare the look, not the titles and counts.
+- The Reading captures show the owner's first list. Books come and go, so compare the look, not the titles and counts.
 - The CV icon is in every capture. The site shows it only when `public/cv.pdf` exists (SPEC §5).
 - Widths between the two have no capture. The layout changes once, at 760px: wider screens follow the 1440
   captures, narrower ones the 390 captures.

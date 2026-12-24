@@ -4,25 +4,14 @@ import { getShelf } from '../../lib/reading';
 import BookTable from './BookTable.astro';
 import Filters from './Filters.astro';
 
-const FIRST = 20; // read books shown before "Show all"
 const { statuses, groups, books } = await getShelf();
-const read = statuses.find(({ id }) => id === 'rd-read')?.count ?? 0;
 ---
 
 <section class="container rd" aria-label="Books">
   {books.length > 0 ? (
     <div class="rd-layout">
       <Filters statuses={statuses} groups={groups} />
-      <div class="rd-list">
-        <BookTable books={books} first={FIRST} />
-        {read > FIRST && (
-          <details class="expand-toggle rd-all">
-            <summary class="expand-button expand-button-pill">
-              <span class="expand-more">Show all {read} books</span><span class="expand-less">Show fewer</span>
-            </summary>
-          </details>
-        )}
-      </div>
+      <BookTable books={books} />
     </div>
   ) : (
     <p>The list is on its way.</p>

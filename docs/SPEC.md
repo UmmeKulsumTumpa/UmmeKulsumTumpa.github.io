@@ -8,7 +8,7 @@ The approved visual design (the December 2026 redesign, Phase 9) lives in two pl
 - **Screenshots (in repo, open these first):** `docs/design/screenshots/v3/*.jpg`, captures of the approved prototype
   at 1440 and 390 wide, light and dark. Index and notes: `docs/design/README.md`. **Home, Research, Experience,
   Education, Projects and Reading must match these screenshots** (text, wrapping, spacing, type scale, colour); they
-  are the visual acceptance test for those pages. The books in the Reading captures are test data.
+  are the visual acceptance test for those pages. The list on Reading changes, so its books may differ.
 - **Interactive prototype:** a Design artifact on claude.ai, private to the owner. The repo does not hold its source.
 
 If this spec and the screenshots disagree, **this spec wins**; ask the owner when unsure.
@@ -187,7 +187,7 @@ and again when Back restores a page from the browser's memory. Without JavaScrip
 | Collection | Source | Shape |
 |---|---|---|
 | `writing` | `src/content/writing/*.md` | title, date, summary, tags[llm/engineering/notes/essays], featured, draft |
-| `reading` | `src/content/books.xlsx` | one row per book: title, author?, status[read/in-progress/wish-list], type?, genre?, link?, notes?, order (its place in the sheet) |
+| `reading` | `src/content/books.xlsx` | one row per book: title, author?, status[read/in-progress/wish-list], type?, genre?, translated, link?, notes?, order (its place in the sheet) |
 | `experience` | `src/content/experience.yaml` | one **step** per job or role: id, section[research/engineering], years, when[], current, title, org { name, url?, icon, place }, summary?, points[], links[], certificate? |
 | `education` | `src/content/education.yaml` | the same step shape without `section`; one step per degree |
 | `skills` | `src/content/skills.yaml` | Experience "Skills and tools" rows: id, area, text |
@@ -212,7 +212,7 @@ and again when Back restores a page from the browser's memory. Without JavaScrip
 - A YAML file with nothing to list must contain `[]`. With only comments left in it, the build stops.
 - **All books come from one Excel file**, `src/content/books.xlsx`, sheet "Books", read at build time by
   `src/lib/books-file.ts`; there is no conversion step. Columns are found by their header: Title, Author, Status
-  (Read / In progress / Wish list), Type, Genre, My notes, Link. All seven must be there; only Title and Status must be
+  (Read / In progress / Wish list), Type, Genre, Translated (yes or empty), My notes, Link. All eight must be there; only Title and Status must be
   filled in, and other columns are ignored. A mistake (no title, an unknown status, a link that is not http(s), a cell
   Excel turned into a date, the same title and author twice) stops the build and names the row. Text is shown as typed:
   [square brackets] are not placeholders here. Notes may use the small markup of `src/lib/inline.ts` and line breaks.
@@ -301,13 +301,14 @@ date, tags, reading time, `.prose` styles, previous/next. `/rss.xml` (`@astrojs/
 One page, books only: the page head, then a 200px sidebar with the filters on the left and a table on the right.
 
 - **Filters:** one group of radio buttons: Read, In progress, Wish list, then "Read, by genre" with Non-fiction and
-  Fiction and their genres in the owner's order. A genre shows only books that are read. Every line has its count. A
-  status or genre without a book is not shown.
+  Fiction and their genres in the owner's order, and last "Translations": books from another language, which also stay
+  in their own genre. These show only books that are read. Every line has its count. A status or genre without a book
+  is not shown.
 - **Table:** two columns, the same for every filter: "Book" (title, author and the link to the book's page, stacked)
-  and "My notes". Books with notes come first, then the last rows of the sheet first. Under Read, the rows after the
-  20th open with "Show all N books". "The list is on its way." when there are no books.
-- **Sidebar and short lists** stay in view while the page scrolls; a sidebar longer than the window scrolls by itself, and in windows lower than 680px it moves with the page.
-  In print the sidebar is left out and every read book shows.
+  and "My notes". Books with notes come first, then the last rows of the sheet first. Every filter shows its whole
+  list, without a "Show all" button. "The list is on its way." when there are no books.
+- **Sidebar and short lists** stay in view while the page scrolls. A sidebar longer than the window scrolls by itself,
+  and in windows lower than 680px it moves with the page. In print the sidebar is left out.
 - **Phones (≤ 760px):** the filters sit above the list as wrapped rows and each book is one block.
 - **No JavaScript:** filtering is CSS only (`:has()` on the radio buttons). Browsers without `:has()` get the whole
   list without the sidebar.
@@ -363,5 +364,4 @@ A card lifts 3px on hover. A card without action links carries the outside-link 
 
 ## 9. Open (owner to fill or decide)
 
-`public/cv.pdf` (the CV icon appears once it is there), first posts and the Writing design (#136), the owner's books in
-`src/content/books.xlsx` (empty until her list is in), a small parallax effect (#134).
+`public/cv.pdf` (the CV icon appears once it is there), first posts and the Writing design (#136), the owner's notes on her books, a small parallax effect (#134).

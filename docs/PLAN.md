@@ -30,7 +30,7 @@ the screenshots, components and content files they name were replaced in Phase 9
    Reading filters, by hand.
 5. Put the before/after list in the PR description.
 
-The Reading captures show 78 test books: compare the look, not the titles and counts. Writing, article pages and the
+On Reading compare the look, not the titles and counts: the list changes. Writing, article pages and the
 404 have no v3 capture (SPEC §5.5 and §5.7): check them against the type, colour and link rules of SPEC §3.1.
 
 ---
@@ -178,4 +178,4 @@ To do after v0.9.0 (the owner asked to leave these for later):
 |---|---|
 | #134 | One or two small parallax touches: subtle, off under reduced motion, text never fades while it can be read |
 | #136 | Writing section: design and first posts |
-| #135 | Reading section: built, one page from `src/content/books.xlsx` (SPEC §5.6). Left: the owner's books in that file |
+| #135 | Reading section: built, one page from `src/content/books.xlsx` (SPEC §5.6). The owner's first books: #153 |

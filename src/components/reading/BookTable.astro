@@ -5,9 +5,8 @@ import { parseInline } from '../../lib/inline';
 import { langOf, type Book } from '../../lib/reading';
 interface Props {
   books: Book[];
-  first: number; // how many read books show before "Show all"
 }
-const { books, first } = Astro.props;
+const { books } = Astro.props;
 ---
 
 <table class="rd-table" role="table" aria-label="Books">
@@ -15,8 +14,8 @@ const { books, first } = Astro.props;
     <tr role="row"><th scope="col" role="columnheader">Book</th><th scope="col" role="columnheader">My notes</th></tr>
   </thead>
   <tbody role="rowgroup">
-    {books.map(({ title, author, link, notes, filters }, i) => (
-      <tr role="row" class:list={['rd-book', filters, i >= first && filters.includes('rd-read') && 'rd-more']}>
+    {books.map(({ title, author, link, notes, filters }) => (
+      <tr role="row" class:list={['rd-book', filters]}>
         <th scope="row" role="rowheader">
           <span class="rd-title" lang={langOf(title)}>{title}</span>
           {author && <span class="rd-author" lang={langOf(author)}>{author}</span>}
