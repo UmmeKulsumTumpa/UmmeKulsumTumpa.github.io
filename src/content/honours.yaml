@@ -31,7 +31,7 @@
   group: award
   icon: book
   title: Best Reader (Sera Pathok), four years in a row
-  lines: ["2014 to 2017, Bishwo Shahitto Kendro", "The 2017 award was **presented by the Education Minister**"]
+  lines: ["2014 to 2017, Bishwo Shahitto Kendro", "The 2017 award was **presented by the Education Minister**."]
   photo: best-reader-2017
   home: { position: 3, title: "Best Reader, four years in a row", line: "Bishwo Shahitto Kendro, 2014 to 2017" }
 
