@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob, file, type Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { booksFile } from './lib/books-file';
 import { figureNames } from './lib/figures';
 import { iconNames } from './lib/icons';
 
@@ -17,22 +18,6 @@ const writing = defineCollection({
     summary: z.string(),
     tags: z.array(z.enum(WRITING_TAGS)).default([]),
     featured: z.boolean().default(false),
-    draft: z.boolean().default(false),
-  }),
-});
-
-const reading = defineCollection({
-  loader: glob({ base: './src/content/reading', pattern: '**/[^_]*.md' }),
-  schema: z.object({
-    title: z.string(),
-    author: z.string(),
-    kind: z.enum(['book', 'paper', 'article']),
-    status: z.enum(['reading', 'finished', 'queued']),
-    topic: z.string().optional(),
-    year: z.union([z.number(), z.string()]).optional(),
-    finished: z.coerce.date().optional(), // the day you finished it; books finished this year count in "books in <year>"
-    url: z.url().optional(),
-    why: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
@@ -217,6 +202,22 @@ const people = defineCollection({
 const news = defineCollection({
   loader: ordered('src/content/news.yaml'),
   schema: z.object({ id: z.string(), date: z.string(), text: z.string(), order }), // date as written, e.g. "Jul 2026"
+});
+
+/* The reading list: one Excel file, one row per book ---------------------- */
+
+const reading = defineCollection({
+  loader: booksFile('src/content/books.xlsx'),
+  schema: z.object({
+    title: z.string(),
+    author: z.string().optional(),
+    status: z.enum(['read', 'in-progress', 'wish-list']),
+    type: z.string().optional(), // Fiction, Non-fiction …: decides the group of a genre src/lib/reading.ts does not know
+    genre: z.string().optional(),
+    link: z.url().optional(),
+    notes: z.string().optional(), // may use the small markup too
+    order, // row in the sheet
+  }),
 });
 
 export const collections = {

@@ -1,0 +1,24 @@
+---
+// Radio buttons that filter the table (reading.css does it with :has(), no script). A genre is a filter over the read books.
+import type { Filter } from '../../lib/reading';
+import FilterOption from './FilterOption.astro';
+interface Props {
+  statuses: Filter[];
+  groups: (Filter & { genres: Filter[] })[];
+}
+const { statuses, groups } = Astro.props;
+---
+
+<fieldset class="rd-filters">
+  <legend class="visually-hidden">Show books</legend>
+  <div class="rd-options">
+    {statuses.map((filter, i) => <FilterOption {...filter} checked={i === 0} />)}
+  </div>
+  {groups.length > 0 && <p class="rd-caption" aria-hidden="true">Read, by genre</p>}
+  {groups.map(({ genres, ...group }) => (
+    <div class="rd-options rd-genres">
+      <FilterOption {...group} strong />
+      {genres.map((genre) => <FilterOption {...genre} />)}
+    </div>
+  ))}
+</fieldset>
