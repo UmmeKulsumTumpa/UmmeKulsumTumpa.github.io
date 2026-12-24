@@ -33,7 +33,8 @@ npm run dev        # http://localhost:4321
 
 Each YAML file starts with a comment that explains its fields. A list is shown in the order it is written.
 In `books.xlsx` keep the column headers (Title, Author, Status, Type, Genre, Translated, Translator, My notes, Link): they are how the site finds
-the columns. Reading shows the books in the order of the rows. A mistake stops the build and names the row.
+the columns. A book with several genres has them in one cell,
+separated by commas. Reading shows the books in the order of the rows. A mistake stops the build and names the row.
 
 Open a PR into `develop`; the site updates when `develop` is released to `main` (see `docs/GIT-WORKFLOW.md`).
 

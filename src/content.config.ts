@@ -215,7 +215,7 @@ const reading = defineCollection({
     author: z.string().optional(),
     status: z.enum(['read', 'in-progress', 'wish-list']),
     type: z.string().optional(), // Fiction, Non-fiction …: decides the group of a genre src/lib/genres.ts does not know
-    genre: z.string().optional(),
+    genre: z.string().optional(), // one or more, separated by commas: the book is listed under each
     translated: z.boolean(), // from another language: also listed under Translations
     translator: z.string().optional(),
     link: z.url().optional(),

@@ -37,14 +37,24 @@ export const groupNames = GROUPS.map(({ group }) => group);
 
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 
-/** The group of a book (undefined: only in the list of all read books) and its genre as the page shows it. "Other" is no genre. */
-export function placeOf({ genre, type }: { genre?: string; type?: string }): { group?: string; genre?: string } {
-  for (const { group, genres } of GROUPS) {
-    const known = genres.find(([, ...names]) => names.some((name) => same(name, genre ?? '')));
-    if (known) return { group, genre: known[0] };
-  }
-  const group = groupNames.find((name) => same(name.replace('-', ''), (type ?? '').replace(/[-\s]/g, '')));
-  return { group, genre: genre && !same(genre, 'Other') ? genre : undefined };
+interface Place { group?: string; genre?: string }
+
+/**
+ * Where a book is listed: one place for each genre in its Genre cell ("Science fiction, Novel"), as the page names it.
+ * The Type decides the group of a genre that is not in the list above, and of a book without a genre ("Other" is none).
+ * A place without a group: the book is only in the list of all read books, or, with a genre, the Type is missing.
+ */
+export function placesOf({ genre = '', type = '' }: { genre?: string; type?: string }): Place[] {
+  const byType = groupNames.find((name) => same(name.replace('-', ''), type.replace(/[-\s]/g, '')));
+  const names = genre.split(/[,;]/).map((name) => name.trim()).filter((name) => name && !same(name, 'Other'));
+  if (!names.length) return [{ group: byType }];
+  return names.map((name) => {
+    for (const { group, genres } of GROUPS) {
+      const known = genres.find(([, ...own]) => own.some((n) => same(n, name)));
+      if (known) return { group, genre: known[0] };
+    }
+    return { group: byType, genre: name };
+  });
 }
 
 /** Labels of a group in page order: the ones above, then new genres in the order they are met. */
